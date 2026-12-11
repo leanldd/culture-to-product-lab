@@ -726,6 +726,314 @@
     .route-preview::before{display:none}
   }
 
+
+  /* ============ 15. Diagram-first: flowcharts & animated diagrams ============ */
+  .label-details{margin-top:14px}
+  .label-details summary{cursor:pointer;list-style:none;font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--pine);min-height:36px;display:inline-flex;align-items:center;gap:8px}
+  .label-details summary::-webkit-details-marker{display:none}
+  .label-details summary::after{content:"+";font-family:var(--display);font-size:1.05rem}
+  .label-details[open] summary::after{content:"–"}
+  .label-details summary:hover{color:var(--ink)}
+  .one-line{font-size:.95rem;color:var(--ink-2);line-height:1.8;margin:12px 0 0;max-width:34em}
+  .flow-arrow{position:relative;flex:none;width:54px;height:2px;background:var(--line);align-self:center}
+  .flow-arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:8px solid var(--pine);border-right:none}
+  .flow-arrow::before{content:"";position:absolute;left:0;top:-2.5px;width:7px;height:7px;border-radius:50%;background:var(--pine);animation:flowDot 2.2s ease-in-out infinite}
+  @keyframes flowDot{0%{left:0;opacity:0}18%{opacity:1}82%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+  .flow-node{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+  .flow-node .fn-ring{width:76px;height:76px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+  .flow-node .fn-ring svg{width:48px;height:48px}
+  .flow-node .fn-lab{font-family:var(--serif);font-size:.92rem;color:var(--ink);line-height:1.5}
+  .route-diagram{position:relative;margin:46px 0 64px;padding:26px 0 6px}
+  .route-diagram .rd-path{position:absolute;left:2%;right:2%;top:8px;width:96%;height:120px;overflow:visible}
+  .route-diagram .rd-path path{fill:none;stroke:var(--pine);stroke-width:2.2;stroke-linecap:round}
+  .route-diagram .rd-path .rd-base{stroke-dasharray:1 9;opacity:.5}
+  .route-diagram .rd-path .rd-draw{stroke-dasharray:100;stroke-dashoffset:0;opacity:.85}
+  .screen.active .route-diagram .rd-path .rd-draw{animation:pathDraw 2.6s ease both}
+  @keyframes pathDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  .rd-nodes{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .rd-node{border:none;background:transparent;cursor:pointer;padding:0 4px;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+  .rd-node:nth-child(even){transform:translateY(34px)}
+  .rd-node .rd-ring{width:74px;height:74px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;transition:border-color .3s,transform .3s}
+  .rd-node .rd-ring svg{width:46px;height:46px}
+  .rd-node:hover .rd-ring{border-color:var(--pine);transform:translateY(-3px)}
+  .rd-node .rd-name{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--ink);letter-spacing:.1em;line-height:1.4}
+  .rd-node .rd-cap{font-size:.76rem;line-height:1.7;color:var(--ink-3);max-width:15em}
+  .rd-node .rd-verb{font-size:.64rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--pine)}
+  .el-motif{position:relative;overflow:hidden}
+  .el-motif .ripple{position:absolute;left:50%;bottom:12px;width:44px;height:12px;margin-left:-22px;border:1px solid var(--pine);border-radius:50%;opacity:0;animation:ripple 3.4s ease-out infinite}
+  @keyframes ripple{0%{transform:scale(.45);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+  .anim-sway svg{transform-origin:50% 92%;animation:sway 4.6s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+  .anim-shadow svg{animation:latticeShadow 5.2s ease-in-out infinite alternate}
+  @keyframes latticeShadow{from{transform:translate(-3px,0);filter:drop-shadow(7px 5px 0 var(--line))}to{transform:translate(3px,0);filter:drop-shadow(-7px 5px 0 var(--line))}}
+  .anim-drift svg{animation:motifDrift 5.6s ease-in-out infinite alternate}
+  @keyframes motifDrift{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+  .anim-breathe svg{animation:breathe 4.2s ease-in-out infinite alternate}
+  @keyframes breathe{from{transform:scale(.96)}to{transform:scale(1.04)}}
+  .element-label .one-line{min-height:3.4em}
+  .method-flow{display:flex;align-items:flex-start;gap:10px;margin-top:24px}
+  .method-flow .flow-node{flex:1}
+  .method-flow .flow-arrow{margin-top:37px;width:40px}
+  .method-flow .fn-ring.method-ring{border-color:var(--pine);border-width:1.5px}
+  .chain{align-items:flex-start}
+  .chain .flow-arrow{margin-top:28px;width:38px}
+  .chain .flow-node .fn-ring{width:58px;height:58px}
+  .chain .flow-node .fn-ring svg{width:38px;height:38px}
+  .chain .flow-node .fn-lab{font-size:.88rem;max-width:13em}
+  .lineage-chain{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .lineage-chain .lc-node{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:96px;text-align:center}
+  .lineage-chain .lc-ring{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+  .lineage-chain .lc-ring svg{width:34px;height:34px}
+  .lineage-chain .lc-ring.obj{border-color:var(--pine);border-width:1.5px}
+  .lineage-chain .lc-lab{font-size:.72rem;line-height:1.6;color:var(--ink-2)}
+  .lineage-chain .lc-method{align-self:center;border:1px solid var(--pine);color:var(--pine);font-family:var(--serif);font-size:.8rem;font-weight:600;padding:6px 10px;line-height:1.5;text-align:center}
+  .lineage-chain .flow-arrow{width:26px;margin-top:25px}
+  .card .lineage-chain{margin-top:14px}
+  .card .lineage-chain .lc-ring{width:42px;height:42px}
+  .card .lineage-chain .lc-ring svg{width:28px;height:28px}
+  .card .lineage-chain .flow-arrow{margin-top:20px}
+  .score-flow{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:28px 0 30px;margin:0 0 48px}
+  .score-flow h3{font-size:1.35rem;margin-bottom:6px}
+  .sf-grid{display:grid;grid-template-columns:minmax(0,1.5fr) 54px minmax(0,.62fr) 54px minmax(0,.62fr) 54px minmax(0,.62fr);align-items:center;gap:0 6px;margin-top:24px}
+  .sf-dims{display:grid;grid-template-columns:1fr 1fr;gap:9px 30px}
+  .sf-dim{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 10px;font-size:.76rem;color:var(--ink-2);line-height:1.5}
+  .sf-dim .sf-track{grid-column:1/-1;height:7px;background:var(--line-2);position:relative;overflow:hidden}
+  .sf-dim .sf-fill{position:absolute;inset:0 auto 0 0;background:var(--pine);width:0;transition:width 1s cubic-bezier(.22,.8,.3,1)}
+  .sf-dim.veto-dim .sf-fill{background:var(--seal)}
+  .sf-dim .sf-w{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;text-align:right}
+  .sf-stage{text-align:center;padding:0 4px}
+  .sf-stage .sf-big{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--pine)}
+  .sf-stage .sf-lab{font-family:var(--serif);font-size:1rem;color:var(--ink);margin-top:10px;line-height:1.55}
+  .sf-stage .sf-cap{font-size:.76rem;color:var(--ink-3);line-height:1.75;margin-top:6px}
+  .sf-gate{display:inline-block;background:var(--seal);color:#f8f1e0;font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.3em;padding:12px 10px 11px 16px;transform:rotate(-2deg)}
+  .sf-grid .flow-arrow{justify-self:center}
+  .line-card .shelf-motif{width:104px;height:104px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:20px 0 4px;background:var(--paper)}
+  .line-card .shelf-motif svg{width:66px;height:66px}
+  .decision-mock{margin-top:52px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+  .mock-doc{border:1px solid var(--ink);background:var(--inset);padding:30px 32px 26px;position:relative;box-shadow:10px 10px 0 var(--paper-2)}
+  .mock-doc::before{content:"借景";position:absolute;top:22px;right:24px;background:var(--seal);color:#f8f1e0;font-family:var(--serif);font-size:.78rem;font-weight:600;letter-spacing:.3em;padding:7px 6px 6px 11px;transform:rotate(-2deg)}
+  .mock-doc h4{font-family:var(--serif);font-size:1.3rem;margin:0 84px 4px 0;color:var(--ink);line-height:1.45}
+  .mock-doc .mock-sub{font-size:.76rem;color:var(--ink-3);line-height:1.8;margin:0 84px 0 0}
+  .mock-line{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding:14px 0;font-size:.9rem}
+  .mock-line .ml-role{flex:none;width:86px;font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--pine);line-height:1.7}
+  .mock-line .ml-name{font-family:var(--serif);color:var(--ink);flex:1;line-height:1.6}
+  .mock-line .ml-price{font-weight:700;white-space:nowrap}
+  .mock-line .ml-score{font-family:var(--display);font-size:1.35rem;color:var(--pine);width:52px;text-align:right}
+  .mock-weights{border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:7px 26px}
+  .mock-weights .mw{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:1px 8px;font-size:.7rem;color:var(--ink-2);line-height:1.5}
+  .mock-weights .mw-track{grid-column:1/-1;height:5px;background:var(--line-2);position:relative;overflow:hidden}
+  .mock-weights .mw-fill{position:absolute;inset:0 auto 0 0;background:var(--pine)}
+  .mock-note{font-size:.76rem;color:var(--ink-3);line-height:1.85;margin:16px 0 0}
+  .strip-plot{margin-top:40px;border-top:1px solid var(--line);padding-top:26px}
+  .strip-plot h4{font-family:var(--serif);font-size:1.2rem;margin:0 0 6px;color:var(--ink)}
+  .sp-track{position:relative;height:96px;margin:26px 8px 8px;border-bottom:2px solid var(--ink)}
+  .sp-core{position:absolute;top:0;bottom:0;background:var(--pine);opacity:.13}
+  .sp-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--pine);border:2px solid var(--paper);transform:translate(-50%,0)}
+  .sp-dot.outlier{background:var(--seal)}
+  .sp-dot.converted{background:var(--paper);border-color:var(--pine)}
+  .sp-range{position:absolute;height:5px;border-radius:3px;background:var(--pine);opacity:.55;transform:translateY(4px)}
+  .sp-axis{display:flex;justify-content:space-between;font-size:.76rem;color:var(--ink-3);margin:0 8px}
+  .strength-bars{display:grid;gap:0;margin-top:8px}
+  .sb-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.8fr) 92px;gap:14px 28px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line-2)}
+  .sb-row .sb-name{font-family:var(--serif);font-size:1.02rem;color:var(--ink);line-height:1.55}
+  .sb-row .sb-track{height:10px;background:var(--line-2);position:relative;overflow:hidden}
+  .sb-row .sb-fill{position:absolute;inset:0 auto 0 0;background:var(--pine);width:0;transition:width 1.1s cubic-bezier(.22,.8,.3,1)}
+  .sb-row.weak .sb-fill{background:var(--ink-3)}
+  .sb-row .sb-lvl{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--pine);text-align:right}
+  .sb-row .label-details{grid-column:1/-1;margin-top:0}
+  .method-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0 36px;position:relative;border-top:none;padding-top:34px}
+  .method-timeline::before{content:"";position:absolute;left:0;right:0;top:12px;border-top:2px solid var(--ink)}
+  .method-timeline .step{display:block;border-bottom:none;padding:0;position:relative}
+  .method-timeline .step::before{content:"";position:absolute;top:-29px;left:0;width:13px;height:13px;border-radius:50%;background:var(--pine);border:2px solid var(--paper)}
+  .method-timeline .step.pending::before{background:var(--paper);border-color:var(--ink-3)}
+  .method-timeline .step .no{font-size:1.5rem}
+  .method-timeline .step h3{margin:12px 0 4px;font-size:1.12rem}
+  .ifthen{display:grid;gap:0;border-top:2px solid var(--ink);margin-top:8px}
+  .ifthen-row{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;gap:6px;padding:18px 0;border-bottom:1px solid var(--line-2)}
+  .ifthen-row .it-if{font-family:var(--serif);color:var(--ink);line-height:1.75;font-size:.98rem}
+  .ifthen-row .it-then{color:var(--ink-2);line-height:1.75;font-size:.94rem}
+  .ifthen-row .it-tag{display:block;font-size:.64rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--pine);margin-bottom:5px}
+  .chart-caption{font-size:.8rem;color:var(--ink-3);line-height:1.85;max-width:52em}
+  @media (max-width:1020px){.sf-grid{grid-template-columns:minmax(0,1.3fr) 40px minmax(0,.6fr) 40px minmax(0,.6fr) 40px minmax(0,.6fr)}.sf-dims{grid-template-columns:1fr}.decision-mock{grid-template-columns:1fr;gap:40px}}
+  @media (max-width:920px){
+    .rd-nodes{grid-template-columns:1fr;gap:0;max-width:430px;margin:0 auto}
+    .route-diagram .rd-path{display:none}
+    .rd-node{flex-direction:row;text-align:left;gap:18px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+    .rd-node:nth-child(even){transform:none}
+    .rd-node .rd-ring{width:60px;height:60px;flex:none}.rd-node .rd-ring svg{width:38px;height:38px}
+    .rd-node .rd-cap{max-width:none}.route-diagram{margin-bottom:26px}
+    .sf-grid{grid-template-columns:1fr;gap:18px}
+    .sf-grid .flow-arrow{transform:rotate(90deg);margin:4px auto}
+    .sf-dims{grid-template-columns:1fr 1fr}
+    .method-timeline{grid-template-columns:1fr;gap:30px;padding:0 0 0 34px}
+    .method-timeline::before{left:6px;right:auto;top:0;bottom:0;border-top:none;border-left:2px solid var(--ink)}
+    .method-timeline .step::before{top:6px;left:-34px}
+    .ifthen-row{grid-template-columns:1fr;gap:10px}
+    .ifthen-row .flow-arrow{transform:rotate(90deg);margin:2px 0 2px 8px}
+    .sb-row{grid-template-columns:minmax(0,1fr) 84px}
+    .sb-row .sb-track{grid-column:1/-1;order:3}
+  }
+  @media (max-width:560px){
+    .sf-dims{grid-template-columns:1fr}.method-flow .flow-arrow{width:26px}
+    .flow-node .fn-ring{width:62px;height:62px}.flow-node .fn-ring svg{width:40px;height:40px}
+    .mock-doc{padding:24px 20px 20px}.mock-line{flex-wrap:wrap}.mock-line .ml-role{width:100%}
+    .mock-weights{grid-template-columns:1fr}.sp-track{height:84px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .flow-arrow::before,.el-motif .ripple,.anim-sway svg,.anim-shadow svg,.anim-drift svg,.anim-breathe svg,.screen.active .route-diagram .rd-path .rd-draw{animation:none!important}
+    .sf-dim .sf-fill,.sb-row .sb-fill{transition:none}
+  }
+
+
+  /* ============ 16. Identity: only this garden, only this person ============
+     粉墙 warm white · 黛瓦 blue-black · 石青 stone blue-grey · 松绿 pine ·
+     桂花 ochre · 朱砂 vermilion seal. Screens alternate light and shade
+     like courts in a garden; type is poster-scale Songti against tiny
+     catalogue annotations; texture is rice paper, roof tile and lattice
+     shadow. Nothing here could be a generic dashboard. */
+  :root{
+    --dai:#1c2429; --stone-blue:#5b7183; --osmanthus:#b07d2b;
+    --serif:"Songti SC","STSongti-SC","STSong","Hiragino Mincho ProN","Yu Mincho",
+      "Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
+  }
+  body{
+    background:
+      radial-gradient(circle at 18% 12%, rgba(91,113,131,.055) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 72% 64%, rgba(62,92,75,.05) 0 1px, transparent 1.6px),
+      repeating-linear-gradient(0deg, transparent 0 3px, rgba(36,42,45,.012) 3px 4px),
+      var(--paper);
+    background-size:23px 23px,29px 29px,auto,auto;
+  }
+  /* Poster-scale scene plaques, off-centre, ink-wash rule, seal signature */
+  .sec-head{position:relative;border-top:none;padding-top:34px;margin-bottom:20px;align-items:flex-end}
+  .sec-head::before{content:"";position:absolute;left:0;right:12%;top:0;height:3px;
+    background:linear-gradient(90deg,var(--ink) 0 62%,var(--stone-blue) 82%,transparent)}
+  .sec-head::after{content:"借景";position:absolute;right:2%;top:16px;background:var(--seal);color:#f8f1e0;
+    font-family:var(--serif);font-size:.8rem;font-weight:600;letter-spacing:.34em;
+    padding:8px 7px 7px 13px;transform:rotate(-3deg)}
+  .sec-head .no{font-size:clamp(3rem,6.4vw,5.2rem);line-height:1.05;letter-spacing:.14em}
+  .sec-head h2{font-size:.8rem;letter-spacing:.42em;padding-bottom:16px;color:var(--osmanthus)}
+  html[lang="zh-CN"] .sec-head{padding-left:104px;min-height:196px}
+  html[lang="zh-CN"] .sec-head .no{position:absolute;left:0;top:26px;writing-mode:vertical-rl;
+    font-size:clamp(2.6rem,5vw,4rem);letter-spacing:.3em;border:1.5px solid var(--ink);
+    padding:22px 12px 16px;background:var(--paper);box-shadow:6px 6px 0 var(--line-2)}
+  html[lang="zh-CN"] .chapter-intro,html[lang="zh-CN"] .sec-sub{padding-left:104px}
+  .screen{position:relative}
+  .screen::after{position:absolute;right:-6px;top:210px;writing-mode:vertical-rl;
+    font-size:.64rem;font-weight:700;letter-spacing:.5em;color:var(--ink-3);opacity:.55;pointer-events:none}
+  html[lang="en"] .screen::after{content:"BORROWED SCENERY · CATALOGUE"}
+  html[lang="zh-CN"] .screen::after{content:"借景 · 江南园林 · 图录";font-family:var(--serif);font-size:.82rem}
+  .screen-start::after{display:none}
+  /* Hanging plaque navigation: string, nail, board */
+  .journey-index{padding-top:22px}
+  .journey-index::before{top:8px;border-top:1px solid var(--stone-blue);opacity:.6}
+  .journey-index button{border:1.5px solid var(--ink);border-top-width:5px;padding:12px 18px 10px;
+    font-family:var(--serif);font-size:.92rem;letter-spacing:.22em;text-transform:none;
+    box-shadow:4px 4px 0 var(--line-2)}
+  .journey-index button::before{content:"";position:absolute;left:50%;top:-16px;width:1px;height:11px;background:var(--ink-3)}
+  .journey-index button::after{content:"";position:absolute;left:calc(50% - 3px);top:-19px;width:6px;height:6px;
+    border-radius:50%;background:var(--seal)}
+  .journey-index button.on{background:var(--dai);border-color:var(--dai);color:#f3efe2}
+  /* Hero: bigger characters breaking the circle, roof-tile arc hem */
+  .big-char{font-size:clamp(8rem,16vw,14.5rem);left:-3%;top:9%}
+  .moon-gate{right:4%;border-width:2px}
+  .hero{position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;pointer-events:none;opacity:.5;
+    background:radial-gradient(circle at 50% 0, transparent 17px, var(--stone-blue) 18px, transparent 19.5px);
+    background-size:44px 26px;background-repeat:repeat-x}
+  .hero h1{font-family:var(--serif);font-weight:600}
+  .kicker{color:var(--osmanthus)} .kicker::before{background:var(--seal)}
+  .rd-node .rd-verb{color:var(--osmanthus)}
+  .rd-node:nth-child(odd) .rd-ring{border-color:var(--stone-blue)}
+  /* Light and shade: full-bleed colour fields per court */
+  .screen[data-screen="methods"],.screen[data-screen="judging"],
+  .screen[data-screen="gallery"],.screen[data-screen="shop"],
+  .screen[data-screen="appendix"]{padding-left:36px;padding-right:36px;margin-left:-36px;margin-right:-36px}
+  .screen[data-screen="methods"]{
+    --paper:#2e4a3a;--paper-2:#27402f;--inset:#33523f;--ink:#f0ead8;--ink-2:#cfd8c8;
+    --ink-3:#a9bda6;--pine:#e0b96a;--line:#4c6a56;--line-2:#415e4b;
+    background:
+      radial-gradient(circle at 84% 8%, rgba(224,185,106,.14) 0 1.5px, transparent 2.4px),
+      linear-gradient(160deg,#33523f,#27402f 72%);
+    background-size:31px 31px,auto;color:var(--ink);
+    box-shadow:0 0 0 100vmax #2e4a3a;clip-path:inset(0 -100vmax)}
+  .screen[data-screen="judging"]{
+    --paper:#232d33;--paper-2:#1c2429;--inset:#263138;--ink:#ece9dd;--ink-2:#c3c9c0;
+    --ink-3:#97a29a;--pine:#a8c8b2;--line:#3d4a50;--line-2:#334046;
+    background:
+      repeating-linear-gradient(90deg,transparent 0 118px,rgba(91,113,131,.13) 118px 119px),
+      linear-gradient(175deg,#263138,#1c2429 68%);
+    color:var(--ink);box-shadow:0 0 0 100vmax #1c2429;clip-path:inset(0 -100vmax)}
+  .screen[data-screen="gallery"]{
+    background:linear-gradient(165deg,rgba(91,113,131,.14),transparent 58%);
+    box-shadow:0 0 0 100vmax rgba(91,113,131,.07);clip-path:inset(0 -100vmax)}
+  .screen[data-screen="shop"]{
+    background:linear-gradient(160deg,rgba(176,125,43,.15),transparent 55%);
+    box-shadow:0 0 0 100vmax rgba(176,125,43,.06);clip-path:inset(0 -100vmax)}
+  .screen[data-screen="appendix"]{
+    background:
+      repeating-linear-gradient(90deg,transparent 0 52px,rgba(91,113,131,.07) 52px 53px),
+      repeating-linear-gradient(0deg,transparent 0 52px,rgba(91,113,131,.07) 52px 53px);
+    box-shadow:0 0 0 100vmax rgba(91,113,131,.045);clip-path:inset(0 -100vmax)}
+  .screen[data-screen="elements"]::before{content:"";position:absolute;right:-30px;top:120px;
+    width:340px;height:520px;pointer-events:none;opacity:.16;transform:skewY(-6deg);
+    background:
+      repeating-linear-gradient(90deg,var(--stone-blue) 0 2px,transparent 2px 42px),
+      repeating-linear-gradient(0deg,var(--stone-blue) 0 2px,transparent 2px 42px)}
+  .screen[data-screen="methods"] .sec-head .no,
+  .screen[data-screen="judging"] .sec-head .no{color:var(--ink)}
+  .screen[data-screen="methods"] .screen-nav,
+  .screen[data-screen="judging"] .screen-nav{background:transparent}
+  .screen[data-screen="judging"] .btn{background:var(--ink);color:#1c2429;border-color:var(--ink)}
+  .screen[data-screen="judging"] .btn.ghost{background:transparent;color:var(--ink)}
+  .screen[data-screen="methods"] .btn{background:var(--ink);color:#27402f;border-color:var(--ink)}
+  .screen[data-screen="methods"] .btn.ghost{background:transparent;color:var(--ink)}
+  .screen[data-screen="judging"] .field select{color:var(--ink)}
+  .screen[data-screen="judging"] .toggle input{border-color:var(--ink)}
+  .screen[data-screen="judging"] .toggle input:checked{box-shadow:inset 0 0 0 3px #232d33}
+  .screen[data-screen="judging"] .wrow input[type=range]::-webkit-slider-thumb{background:var(--osmanthus)}
+  /* Broken grid: staggered walls and shelves */
+  @media (min-width:1021px){
+    .element-wall .element-label:nth-child(3n+2){transform:translateY(38px)}
+    .method-grid .method-panel:nth-child(3n+2){transform:translateY(30px)}
+    .works .work:nth-child(3n+2){transform:translateY(30px)}
+    .element-wall,.method-grid,.works{padding-bottom:44px}
+    .screen[data-screen="gallery"] .gallery-group:nth-child(even){margin-left:9%}
+    .screen[data-screen="appendix"] .insight:nth-child(even){margin-left:7%}
+  }
+  .tray{border-top-color:var(--osmanthus)}
+  .collect-btn{border-width:1.5px;font-family:var(--serif);letter-spacing:.24em}
+  .btn{font-family:var(--serif);letter-spacing:.26em}
+  .btn.primary{background:var(--seal);border-color:var(--seal);color:#f8f1e0}
+  .btn.primary:hover{background:var(--seal-deep);border-color:var(--seal-deep)}
+  .rank-no{font-family:var(--serif)}
+  .card.top .rank-no{color:var(--osmanthus)}
+  .sf-stage .sf-big{color:var(--osmanthus)}
+  @media (max-width:920px){
+    .screen::after{display:none}
+    .screen[data-screen="methods"],.screen[data-screen="judging"],
+    .screen[data-screen="gallery"],.screen[data-screen="shop"],
+    .screen[data-screen="appendix"]{padding-left:18px;padding-right:18px;margin-left:-18px;margin-right:-18px}
+    html[lang="zh-CN"] .sec-head{padding-left:76px;min-height:158px}
+    html[lang="zh-CN"] .chapter-intro,html[lang="zh-CN"] .sec-sub{padding-left:76px}
+    .sec-head .no{font-size:clamp(1.9rem,9.5vw,2.5rem);letter-spacing:.05em}
+    .sec-head::after{top:8px;right:0;font-size:.68rem;padding:6px 5px 5px 10px}
+    .journey-index button{font-size:.82rem;padding:10px 12px 9px}
+    .big-char{font-size:6.8rem}
+  }
+  @media (max-width:560px){
+    .journey-index{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:16px}
+    .journey-index button{font-size:.72rem;letter-spacing:.06em;padding:7px 6px 6px;min-height:38px;
+      border-top-width:3px;box-shadow:2px 2px 0 var(--line-2);line-height:1.35}
+    .journey-index button::before{top:-11px;height:7px}
+    .journey-index button::after{top:-14px;width:5px;height:5px}
+    .topbar-in{padding-top:4px;padding-bottom:2px}
+  }
+  @media (prefers-color-scheme:dark){
+    .screen[data-screen="gallery"]{box-shadow:0 0 0 100vmax rgba(91,113,131,.1)}
+    .screen[data-screen="shop"]{box-shadow:0 0 0 100vmax rgba(176,125,43,.08)}
+  }
+
 </style>
 </head>
 <body>
@@ -837,7 +1145,7 @@
       <button type="button" class="btn big ghost" data-go="appendix" data-i18n="viewMethod">Catalogue appendix</button>
       <span class="start-hint" data-i18n="startHint">Walk the route: collect elements, choose a translation, meet the concepts, judge them, then visit the shop.</span>
     </div>
-    <nav class="route-preview" id="route-preview" aria-label="Exhibition route"></nav>
+    <nav class="route-diagram" id="route-preview" aria-label="Exhibition route"></nav>
   </div>
 </section>
 
@@ -883,6 +1191,7 @@
   <!-- ================= Chapter 4: judging ================= -->
   <section class="screen screen-judging" data-screen="judging" aria-labelledby="bench-title">
     <div class="sec-head"><span class="no" data-i18n="benchNo">Connoisseurship</span><h2 id="bench-title" data-i18n="benchTitle">Judging: curatorial selection</h2></div>
+    <div class="score-flow" id="score-flow"></div>
     <p class="sec-sub" data-i18n="benchSub">Work through the steps: set constraints (01), read the ranking (02), inspect evidence (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk trips the veto gate: however high its total, it can only be “conditionally retained”.</p>
 
     <div class="judging-grid">
@@ -992,6 +1301,7 @@
           </div>
           <div class="line-grid" id="line-grid"></div>
           <div class="shelf" aria-hidden="true"></div>
+          <div class="decision-mock" id="decision-mock"></div>
           <p class="line-foot" id="line-foot"></p>
           <p class="shop-tray" id="shop-tray"></p>
         </div>
@@ -1013,17 +1323,17 @@
       <article class="insight">
         <div class="big" data-i18n="ins1Big">Fridge magnets ×6 · Plush ×5</div>
         <h3 data-i18n="ins1Title">The default categories are the most homogenised</h3>
-        <p data-i18n="ins1Body">Fridge magnets appear six times and plush toys five times across the 30 cases — the current “default categories” of museum merchandise. They are easy to enter but the most copycat-prone; one operator even replicates the same product across different gardens. The model therefore penalises concepts that could sell with any pattern swapped in.</p>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><p data-i18n="ins1Body">Fridge magnets appear six times and plush toys five times across the 30 cases — the current “default categories” of museum merchandise. They are easy to enter but the most copycat-prone; one operator even replicates the same product across different gardens. The model therefore penalises concepts that could sell with any pattern swapped in.</p></details>
       </article>
       <article class="insight">
         <div class="big" data-i18n="ins2Big">Structural / action translation</div>
         <h3 data-i18n="ins2Title">Category is not what sets products apart</h3>
-        <p data-i18n="ins2Body">The breakout cases work through structure and action: a Tiangong caisson fridge magnet that comes apart in layers, a Hengshan cup lifted and set down like a seal stamp, an archaeology blind box you dig into. The cultural element enters the act of using the product instead of sitting on its surface — the source of the second-highest-weighted dimension.</p>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><p data-i18n="ins2Body">The breakout cases work through structure and action: a Tiangong caisson fridge magnet that comes apart in layers, a Hengshan cup lifted and set down like a seal stamp, an archaeology blind box you dig into. The cultural element enters the act of using the product instead of sitting on its surface — the source of the second-highest-weighted dimension.</p></details>
       </article>
       <article class="insight">
         <div class="big" data-i18n="ins3Big">Real individual stories</div>
         <h3 data-i18n="ins3Title">Scarcity comes from story</h3>
-        <p data-i18n="ins3Body">Nearly a decade spent conserving the Baohua magnolia, the wisteria planted by Wen Zhengming himself, Nanjing Hongshan Zoo’s “Dudu” — tying a product to one real plant or individual creates a story that cannot be copied. Together with ritual design such as stamp passports, these form the other strong translation paths.</p>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><p data-i18n="ins3Body">Nearly a decade spent conserving the Baohua magnolia, the wisteria planted by Wen Zhengming himself, Nanjing Hongshan Zoo’s “Dudu” — tying a product to one real plant or individual creates a story that cannot be copied. Together with ritual design such as stamp passports, these form the other strong translation paths.</p></details>
       </article>
     </div>
 
@@ -1039,9 +1349,10 @@
       </div>
     </div>
 
+    <div class="strip-plot" id="strip-plot"></div>
     <div class="panel price-panel">
       <h3 data-i18n="pricePanelTitle">Price bands: verified {19-550}, core band {40-129}</h3>
-      <p class="small" style="margin:0" data-i18n="pricePanelBody">Verified China-market prices run from {19} (an openwork metal bookmark) to {550} (a Thousand Li of Rivers and Mountains storage box — a lone high-ticket outlier). Below {40}: entry stationery and small plush. {40-90}: the core band for blind boxes, plush and functional magnets. {100-180}: cups, fragrance and structural magnets. Around {249}: desk-and-home gift territory. Borrowed Scenery therefore uses three tiers, so the whole line does not crowd into fridge-magnet pricing:</p>
+      <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><p class="small" style="margin:0" data-i18n="pricePanelBody">Verified China-market prices run from {19} (an openwork metal bookmark) to {550} (a Thousand Li of Rivers and Mountains storage box — a lone high-ticket outlier). Below {40}: entry stationery and small plush. {40-90}: the core band for blind boxes, plush and functional magnets. {100-180}: cups, fragrance and structural magnets. Around {249}: desk-and-home gift territory. Borrowed Scenery therefore uses three tiers, so the whole line does not crowd into fridge-magnet pricing:</p></details>
       <div class="gradient">
         <div class="g1"><b data-price="29-49">A$6–10</b><span data-i18n="grad1">Entry · visit souvenir / stamp ritual</span></div>
         <div class="g2"><b data-price="69-129">A$14–27</b><span data-i18n="grad2">Core · everyday use / desk setting</span></div>
@@ -1050,14 +1361,7 @@
       <p class="fx-note" data-i18n="fxNote">Base prices are China-market demo prices in CNY. Other currencies are converted at fixed indicative demo rates (1 CNY ≈ 0.21 AUD ≈ 0.14 USD ≈ 0.13 EUR ≈ 0.11 GBP ≈ 21 JPY ≈ 1.09 HKD), rounded to whole numbers — not live FX.</p>
 
       <h3 style="margin-top:24px" data-i18n="translateTitle">Six ways culture is translated into product (strongest to weakest)</h3>
-      <ul class="translate-list">
-        <li data-i18n="tr1"><span class="lvl">Strongest</span><b>Structural / action translation</b> — layered assembly, opening a window, stamping, digging: culture enters the act of use</li>
-        <li data-i18n="tr2"><span class="lvl">Strong</span><b>Real individual / conservation story</b> — tied to one ancient tree or individual; a narrative that cannot be copied</li>
-        <li data-i18n="tr3"><span class="lvl">Strong</span><b>Ritual / task translation</b> — stamp passports, goshuin books; buying itself becomes a task</li>
-        <li data-i18n="tr4"><span class="lvl">Medium</span><b>Seasonal binding</b> — blossom-season editions, four-season editing, seasonal scents create a reason to buy now</li>
-        <li data-i18n="tr5"><span class="lvl">Medium</span><b>Anthropomorphic / cute translation</b> — the “chubby treasure sword”, bronze chicks: softening solemn objects into companions</li>
-        <li data-i18n="tr6"><span class="lvl">Weakest</span><b>Pattern pasting</b> — recognisability rests only on owning the motif; the easiest to substitute</li>
-      </ul>
+      <div class="strength-bars" id="strength-bars"></div>
     </div>
   </section>
 
@@ -1066,49 +1370,50 @@
     <div class="sec-head"><span class="no" data-i18n="methodNo">Continued</span><h2 id="method-title" data-i18n="methodTitle">Method &amp; decision log</h2></div>
     <p class="sec-sub" data-i18n="methodSub">This prototype shows a complete decision process, not a set of isolated scores. Every step is on the record — including the one not done yet.</p>
 
-    <div class="steps">
+    <div class="steps method-timeline">
       <article class="step">
         <div class="no" data-i18n="step1No">1</div><h3 data-i18n="step1Title">Case research</h3>
-        <p data-i18n="step1Body">30 real cultural products, recording category, price, materials, setting, cultural element and channel; the homogenisation problem and six translation methods were drawn from them.</p>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><p data-i18n="step1Body">30 real cultural products, recording category, price, materials, setting, cultural element and channel; the homogenisation problem and six translation methods were drawn from them.</p></details>
       </article>
       <article class="step">
         <div class="no" data-i18n="step2No">2</div><h3 data-i18n="step2Title">Scoring model v1</h3>
-        <p data-i18n="step2Body">Ten weighted dimensions, with production feasibility and low risk set as veto gates. Twelve Borrowed Scenery concepts were scored: Moon-Gate Bookends lead at 90.0, while the lattice-window lamp’s 84.4 is stopped by the veto gate.</p>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><p data-i18n="step2Body">Ten weighted dimensions, with production feasibility and low risk set as veto gates. Twelve Borrowed Scenery concepts were scored: Moon-Gate Bookends lead at 90.0, while the lattice-window lamp’s 84.4 is stopped by the veto gate.</p></details>
       </article>
       <article class="step">
         <div class="no" data-i18n="step3No">3</div><h3 data-i18n="step3Title">Web prototype (this page)</h3>
-        <p data-i18n="step3Body">Research, concepts and model turned into a tool with adjustable weights and constraints, live re-ranking, and a three-tier product-line recommendation.</p>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><p data-i18n="step3Body">Research, concepts and model turned into a tool with adjustable weights and constraints, live re-ranking, and a three-tier product-line recommendation.</p></details>
       </article>
       <article class="step pending">
         <div class="no" data-i18n="step4No">4</div><h3 data-i18n="step4Title">User validation · deferred</h3>
-        <p data-i18n="step4Body">A five-minute asynchronous survey is designed (ranking, price willingness and cultural-origin recognition for six concepts) with decision rules pre-registered. It will be fielded to strangers via survey platforms after the prototype; it has not been sent yet.</p>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><p data-i18n="step4Body">A five-minute asynchronous survey is designed (ranking, price willingness and cultural-origin recognition for six concepts) with decision rules pre-registered. It will be fielded to strangers via survey platforms after the prototype; it has not been sent yet.</p></details>
       </article>
     </div>
 
+    <div class="ifthen" id="validation-flow"></div>
     <div class="two-col">
       <div class="panel box">
         <h3 data-i18n="valTitle">What validation will test (pre-registered rules)</h3>
-        <ul>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><ul>
           <li data-i18n="val1">If neither of the model’s top two makes users’ top three → down-weight “structural translation / cultural recognisability” and record why;</li>
           <li data-i18n="val2">Purchase-intent average ≥4 and median acceptable price inside the recommended band → enters the first product line;</li>
           <li data-i18n="val3">If the lattice-window lamp is most loved but cannot support {199-249} → the veto gate stays shut (liking ≠ worth making);</li>
           <li data-i18n="val4">Concepts with cultural-origin recognition below 50% → recognisability score cut; no rescuing it with copywriting.</li>
-        </ul>
+        </ul></details>
       </div>
       <div class="panel box">
         <h3 data-i18n="frameworkTitle">One theme pack, a reusable route</h3>
-        <ul>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><ul>
           <li data-i18n="frameworkBody">This is one theme pack. The same route works for any exhibition or IP: swap the element wall, palette and scene names, keep the method.</li>
           <li data-i18n="frameworkBody2">The engine — collecting elements, translation approaches, concepts, judging, the shop and research notes — is theme-agnostic. The Jiangnan garden supplies only the current pack: its elements, concepts, motifs, colours and scene names. A museum exhibition, a game IP or a city could walk the same route with a different wall.</li>
-        </ul>
+        </ul></details>
       </div>
       <div class="panel box">
         <h3 data-i18n="attrTitle">Contribution &amp; attribution</h3>
-        <ul>
+        <details class="label-details"><summary data-i18n="labelDetails">Label details</summary><ul>
           <li data-i18n="attr1"><b>Dandan Lu is responsible for:</b> cultural research, defining the user problem, category research, scoring dimensions and weights, aesthetic judgement, testing and iteration;</li>
           <li data-i18n="attr2"><b>AI assisted with:</b> concept divergence, copy editing, the code prototype and visual drafts;</li>
           <li data-i18n="attr3">AI-generated material is not presented as entirely hand-made work; sources and usage rights for external material are checked.</li>
-        </ul>
+        </ul></details>
       </div>
     </div>
   </section>
@@ -1202,7 +1507,7 @@ en: {
   ins3Big:"Real individual stories",
   ins3Title:"Scarcity comes from story",
   ins3Body:"Nearly a decade spent conserving the Baohua magnolia, the wisteria planted by Wen Zhengming himself, Nanjing Hongshan Zoo’s “Dudu” — tying a product to one real plant or individual creates a story that cannot be copied. Together with ritual design such as stamp passports, these form the other strong translation paths.",
-  pricePanelTitle:"Price bands: verified {19-550}, core band {40-129}",
+  pricePanelTitle:"Price bands: verified {19-550}, main band {40-129}",
   pricePanelBody:"Verified China-market prices run from {19} (an openwork metal bookmark) to {550} (a Thousand Li of Rivers and Mountains storage box — a lone high-ticket outlier). Below {40}: entry stationery and small plush. {40-90}: the core band for blind boxes, plush and functional magnets. {100-180}: cups, fragrance and structural magnets. Around {249}: desk-and-home gift territory. Borrowed Scenery therefore uses three tiers, so the whole line does not crowd into fridge-magnet pricing:",
   grad1:"Entry · visit souvenir / stamp ritual", grad2:"Core · everyday use / desk setting",
   grad3:"Gift · aesthetic and story premium",
@@ -1278,7 +1583,7 @@ en: {
   dmBody:"Across the 30 cases, two default categories keep recurring. The rest is spread across stationery, fragrance, blind boxes and homeware — which is exactly why the model rewards structural translation over a swapped pattern.",
   dmMagnets:"Fridge magnets", dmPlush:"Plush toys",
   heroVertical:"Borrowed Scenery",
-  dmCoreLab:"Core price band", dmCoreNote:"within the full verified range — the three tiers sit inside it, not at the extremes."
+  dmCoreLab:"Main price band", dmCoreNote:"within the full verified range — the three tiers sit inside it, not at the extremes."
 },
 zh: {
   docTitle:"Culture-to-Product Lab｜文化产品实验室",
@@ -1735,6 +2040,199 @@ Object.assign(I18N.zh, {
   step1No:"研", step2No:"模", step3No:"器", step4No:"验"
 });
 
+
+/* ---------- Diagram-first layer: one-line captions, detail on tap ---------- */
+Object.assign(I18N.en, {
+  labelDetails:"Label details",
+  lede:"<strong>Collect an element, translate it, judge what it becomes, leave through the shop.</strong> The route below is the method.",
+  demoTag1:"Demo exhibition: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> (fictional).",
+  demoTag2:"Moon gates · openwork windows · corridors · Taihu stone · plum, lotus, osmanthus, bamboo",
+  honest:"<b>Scores are hypotheses</b> from thirty real cases, not yet validated with users.",
+  ch1Intro:"Gather what you would make from. Your tray travels with you.",
+  ch1Note:"Some elements have no concept yet — the wall is wider than the product line.",
+  ch2Intro:"An element is not yet an idea. Six ways meaning travels from garden to shelf.",
+  ch3Intro:"Twelve works, hung by source element. Judgement comes next.",
+  benchSub:"Set the brief; the twelve works re-rank live. The veto gate holds back production or risk scores of two or below.",
+  ch5Intro:"Three tiers on the shelf. Take the decision card with you.",
+  researchSub:"Thirty real products, every one verified; seventeen with verified prices. The charts are the findings.",
+  dmBody:"Two default categories keep recurring; the rest is spread thin.",
+  methodSub:"The whole route, on the record — including the step not done yet.",
+  routeStartD:"What this lab does.", routeElementsD:"Gather elements into your tray.",
+  routeMethodsD:"Six ways to translate.", routeGalleryD:"Twelve works and their lineage.",
+  routeJudgingD:"Rank, veto, select.", routeShopD:"Three tiers, one decision card.",
+  routeAppendixD:"The evidence ledger.",
+  sfTitle:"How judgement works", sfCap:"Ten dimensions, weighted — then a gate no total can buy past.",
+  sfDims:"Ten dimensions", sfWeighted:"Weighted total", sfWeightedCap:"Each concept scored one to five, weighted to one hundred.",
+  sfVeto:"Veto gate", sfVetoCap:"Production or low risk at two or below: held, however high the total.",
+  sfRank:"Ranking", sfRankCap:"What survives is ranked; the shelf takes the best of each tier.",
+  mockTitle:"Decision card", mockSub:"Borrowed Scenery · recommended line, ranking basis and weights",
+  mockHow:"How to read it", mockHowBody:"One work per price tier, each the highest-ranked survivor of judging. Weights show what the brief valued; the veto note shows what was held back and why. Copy or download it above — it updates with every change you make.",
+  spTitle:"Seventeen verified prices", spCap:"Each dot is one researched product (log scale). The shaded band is the main band {40-129}, where most verified prices sit — the label details below split it into sub-bands; the lone {550} box is an outlier. Hollow dots were priced in pounds, dollars or yen and are converted at the indicative rates below; one range is drawn as a span.",
+  sbNote:"Qualitative ranking from the thirty cases, strongest to weakest — bar length shows order, not a measured score.",
+  itIf:"If", itThen:"Then",
+  valFlow1If:"Neither model favourite reaches users’ top three", valFlow1Then:"Down-weight structure and recognisability; record why",
+  valFlow2If:"Purchase intent averages four or more, price inside the band", valFlow2Then:"Enters the first product line",
+  valFlow3If:"The lamp is most loved but cannot support {199-249}", valFlow3Then:"The veto gate stays shut — liking is not worth making",
+  valFlow4If:"Cultural-origin recognition below fifty per cent", valFlow4Then:"Cut the recognisability score; no copywriting rescue",
+  footerBody:"Culture-to-Product Lab · Dandan Lu. Fictional demo exhibition; scores are v1 hypotheses awaiting user validation.",
+  labNone:"No concept yet from this pairing — an open brief. Check the element’s boundary, then imagine the object."
+});
+Object.assign(I18N.zh, {
+  labelDetails:"展签详情",
+  lede:"<strong>采集一个元素、转译它、判断它成为什么、最后从商店离开。</strong>下面的路线就是方法。",
+  demoTag1:"演示展览 <b>《借景：江南园林的植物与四季》</b>（虚构）。",
+  demoTag2:"月洞门 · 漏窗 · 曲廊 · 太湖石 · 梅、荷、桂、竹",
+  honest:"<b>分数是假设</b>，来自三十个真实案例，尚未经用户验证。",
+  ch1Intro:"把想用来创作的元素采进篮里，采集篮会陪你走完全程。",
+  ch1Note:"有几个元素还没有概念——元素墙比产品线更宽。",
+  ch2Intro:"元素还不是想法。意义从园林到货架，有六种旅行方式。",
+  ch3Intro:"十二件作品，按来源元素悬挂。判断在下一景。",
+  benchSub:"设定简报，十二件作品实时重排。生产或低风险两分及以下，否决项直接拦下。",
+  ch5Intro:"货架上三级梯度。带走决策卡。",
+  researchSub:"三十个真实产品，全部核实存在，十七个核实到价格。图表就是结论。",
+  dmBody:"两个默认品类反复出现，其余分散得很薄。",
+  methodSub:"完整路线都有记录——包括还没做的那一步。",
+  routeStartD:"这个实验室做什么。", routeElementsD:"把元素采进采集篮。",
+  routeMethodsD:"六种转译方式。", routeGalleryD:"十二件作品与它们的谱系。",
+  routeJudgingD:"排名、否决、筛选。", routeShopD:"三级梯度，一张决策卡。",
+  routeAppendixD:"证据账本。",
+  sfTitle:"判断如何运作", sfCap:"十个维度加权——然后是一道总分买不过去的门。",
+  sfDims:"十个维度", sfWeighted:"加权总分", sfWeightedCap:"每件作品逐维度一到五分，加权到一百分。",
+  sfVeto:"否决项", sfVetoCap:"生产可行性或低风险性两分及以下：拦下，无论总分多高。",
+  sfRank:"排名", sfRankCap:"通过者参与排名；货架取每级最高分。",
+  mockTitle:"决策卡", mockSub:"《借景》· 推荐产品线、排名依据与权重",
+  mockHow:"如何读这张卡", mockHowBody:"每个价格带一件作品，都是通过品鉴的最高分。权重显示简报看重什么，否决说明显示什么被拦下、为什么。在上方复制或下载——你的每次调整都会更新它。",
+  spTitle:"十七个已核实价格", spCap:"每个点是一件被研究的产品（对数刻度）。阴影带是主力价格带 {40-129}，多数已核实价格落在这里——下方展签详情再把它拆成子带；孤零零的 {550} 是高客单孤例。空心点原价为英镑、美元或日元，按下方指示汇率换算；一个价格区间画成横段。",
+  sbNote:"来自三十个案例的定性排序，由强到弱——条长只表示顺序，不是测得的分数。",
+  itIf:"如果", itThen:"那么",
+  valFlow1If:"模型前两名都不进用户排序前三", valFlow1Then:"下调结构转译与文化辨识度权重，并记录原因",
+  valFlow2If:"购买意愿均分四分及以上，价格落在建议带内", valFlow2Then:"进入第一版产品线",
+  valFlow3If:"漏窗夜灯最受欢迎，却撑不起 {199-249}", valFlow3Then:"否决项保持关闭——喜欢不等于值得做",
+  valFlow4If:"文化出处识别率低于百分之五十", valFlow4Then:"下调辨识度分数，不靠文案硬救",
+  footerBody:"Culture-to-Product Lab · 陆丹丹。演示展览为虚构，分数为待用户验证的 v1 假设。",
+  labNone:"这个组合还没有概念——一个开放命题。看看元素的边界，再想象那件器物。"
+});
+var ELEMENT_SHORT = {
+ "moon-gate":{en:"A round doorway that frames the view beyond.",zh:"圆形门洞，把门外的景框成一幅画。",anim:"anim-breathe"},
+ "openwork-window":{en:"A perforated wall; light and glimpses leak through.",zh:"镂空的墙，光与景从纹样里漏过来。",anim:"anim-shadow"},
+ "winding-corridor":{en:"A roofed route that hides a view, then releases it.",zh:"有顶的折转路线，先藏一景，再放一景。",anim:"anim-drift"},
+ "taihu-stone":{en:"A porous rock: a mountain in miniature.",zh:"多孔的石头，一座微缩的山。",anim:"anim-breathe"},
+ "wall-and-tiles":{en:"White wall, dark roof — shadow’s screen, the skyline.",zh:"粉墙黛瓦：影子的幕布与天际线。",anim:"anim-shadow"},
+ "plum":{en:"Sparse blossom on gnarled branches, in the cold.",zh:"虬枝疏花，在寒冷中开放。",anim:"anim-sway"},
+ "lotus":{en:"Leaf, flower and seedpod rising from summer water.",zh:"荷叶、荷花、莲蓬依次出水。",anim:"anim-sway"},
+ "osmanthus":{en:"Tiny autumn flowers, smelled before they are seen.",zh:"秋日小花，香气先于形体抵达。",anim:"anim-sway"},
+ "bamboo":{en:"Segmented, upright, green through winter.",zh:"分节挺直，冬日仍青。",anim:"anim-sway"},
+ "banana-leaf":{en:"A broad ribbed leaf, famous for rain upon it.",zh:"宽肋大叶，以雨打芭蕉闻名。",anim:"anim-sway"},
+ "moss":{en:"Living green on shaded stone; time made visible.",zh:"阴湿石面的活绿，时间变得可见。",anim:"anim-breathe"},
+ "borrowed-scenery":{en:"A distant view composed into the garden.",zh:"把远景组织进园内，成为园的一部分。",anim:"anim-drift"},
+ "framed-scenery":{en:"An opening that edits a view into a picture.",zh:"一个洞口，把景编辑成有纵深的画。",anim:"anim-breathe"},
+ "ancient-tree":{en:"One named old tree, with a documented life.",zh:"一株有名古树，有据可查的一生。",anim:"anim-sway"}
+};
+var METHOD_PRODUCT = { structure:"gate", action:"corridor", narrative:"tree",
+  seasonal:"calendar", material:"leaf", pattern:"magnet" };
+var DIM_SHORT = [
+ {en:"Culture & story",zh:"文化与叙事"},{en:"Structure / action",zh:"结构 / 动作"},
+ {en:"Usefulness",zh:"日常实用"},{en:"Aesthetics",zh:"审美差异"},
+ {en:"Seasonal reach",zh:"季节延展"},{en:"Off-site story",zh:"离场叙事"},
+ {en:"Price fit",zh:"价格契合"},{en:"Shareability",zh:"传播分享"},
+ {en:"Production ⚑",zh:"生产可行 ⚑"},{en:"Low risk ⚑",zh:"低风险 ⚑"}
+];
+function flowNode(motif, label, ringCls){
+  return '<span class="flow-node"><span class="fn-ring ' + (ringCls||"") + '">' + motifSvg(motif) +
+    '</span><span class="fn-lab">' + label + '</span></span>';
+}
+function arrowHtml(){ return '<span class="flow-arrow" aria-hidden="true"></span>'; }
+function renderScoreFlow(){
+  var host = document.getElementById("score-flow");
+  if (!host) return;
+  var eff = effectiveWeights();
+  var dims = DIMENSIONS.map(function(d, i){
+    return '<div class="sf-dim' + (i >= 8 ? " veto-dim" : "") + '"><span>' +
+      (state.lang === "en" ? DIM_SHORT[i].en : DIM_SHORT[i].zh) + '</span>' +
+      '<span class="sf-w">' + eff[i].toFixed(1) + '%</span>' +
+      '<span class="sf-track"><span class="sf-fill" data-sfw="' + Math.min(100, eff[i] / 30 * 100) + '"></span></span></div>';
+  }).join("");
+  host.innerHTML = '<h3>' + t("sfTitle") + '</h3><p class="chart-caption" style="margin:0">' + t("sfCap") + '</p>' +
+    '<div class="sf-grid"><div><p class="step-marker">' + t("sfDims") + '</p><div class="sf-dims">' + dims + '</div></div>' +
+    arrowHtml() +
+    '<div class="sf-stage"><div class="sf-big">/100</div><div class="sf-lab">' + t("sfWeighted") + '</div><div class="sf-cap">' + t("sfWeightedCap") + '</div></div>' +
+    arrowHtml() +
+    '<div class="sf-stage"><span class="sf-gate">' + t("sfVeto") + '</span><div class="sf-cap" style="margin-top:14px">' + t("sfVetoCap") + '</div></div>' +
+    arrowHtml() +
+    '<div class="sf-stage"><div class="sf-big">→ ' + (state.lang === "en" ? "Shelf" : "货架") + '</div><div class="sf-lab">' + t("sfRank") + '</div><div class="sf-cap">' + t("sfRankCap") + '</div></div></div>';
+  requestAnimationFrame(function(){
+    host.querySelectorAll(".sf-fill").forEach(function(f){ f.style.width = f.getAttribute("data-sfw") + "%"; });
+  });
+}
+function renderDecisionMock(){
+  var host = document.getElementById("decision-mock");
+  if (!host) return;
+  var eff = effectiveWeights();
+  var lines = currentLine.map(function(item){
+    var role = state.lang === "en" ? item.band.roleEn : item.band.roleZh;
+    if (!item.pick) return '<div class="mock-line"><span class="ml-role">' + role + '</span><span class="ml-name">' + t("noPickTitle") + '</span></div>';
+    var c = item.pick.concept;
+    return '<div class="mock-line"><span class="ml-role">' + role + '</span>' +
+      '<span class="ml-name">' + pick(c, "name") + '</span>' +
+      '<span class="ml-price">' + fmtRange(c.priceMin, c.priceMax) + '</span>' +
+      '<span class="ml-score">' + item.pick.total.toFixed(1) + '</span></div>';
+  }).join("");
+  var weights = DIMENSIONS.map(function(d, i){
+    return '<div class="mw"><span>' + (state.lang === "en" ? DIM_SHORT[i].en : DIM_SHORT[i].zh) + '</span>' +
+      '<span style="text-align:right">' + eff[i].toFixed(1) + '%</span>' +
+      '<span class="mw-track"><span class="mw-fill" style="width:' + Math.min(100, eff[i] / 30 * 100) + '%"></span></span></div>';
+  }).join("");
+  host.innerHTML = '<div><h3 style="font-size:1.5rem">' + t("mockHow") + '</h3><p class="one-line">' + t("mockHowBody") + '</p></div>' +
+    '<div class="mock-doc" aria-label="' + t("mockTitle") + '"><h4>' + t("mockTitle") + '</h4>' +
+    '<p class="mock-sub">' + t("mockSub") + '</p>' + lines +
+    '<div class="mock-weights">' + weights + '</div>' +
+    '<p class="mock-note">' + t("honest").replace(/<\/?b>/g, "") + '</p></div>';
+}
+var VERIFIED_PRICES = [19,39,69,69,79,115.62,129,149,168,174,249,249,550];
+var CONVERTED_PRICES = [50,71,227];
+function renderAppendix(){
+  var sp = document.getElementById("strip-plot");
+  if (sp) {
+    var lo = Math.log(15), hi = Math.log(600);
+    function x(v){ return ((Math.log(v) - lo) / (hi - lo) * 100).toFixed(2) + "%"; }
+    var rows = [18, 40, 62];
+    var dots = VERIFIED_PRICES.map(function(v, i){
+      return '<span class="sp-dot' + (v >= 550 ? " outlier" : "") + '" title="' + fmtPrice(v) +
+        '" style="left:' + x(v) + ';top:' + rows[i % 3] + 'px"></span>';
+    }).join("") + CONVERTED_PRICES.map(function(v, i){
+      return '<span class="sp-dot converted" title="≈' + fmtPrice(v) + '" style="left:' + x(v) +
+        ';top:' + rows[(i + 1) % 3] + 'px"></span>';
+    }).join("") +
+    '<span class="sp-range" title="' + fmtRange(40, 90) + '" style="left:' + x(40) + ';width:calc(' + x(90) + ' - ' + x(40) + ');top:51px"></span>';
+    sp.innerHTML = '<h4>' + t("spTitle") + '</h4><p class="chart-caption" style="margin:0">' + fillPrices(t("spCap")) + '</p>' +
+      '<div class="sp-track"><span class="sp-core" style="left:' + x(40) + ';width:calc(' + x(129) + ' - ' + x(40) + ')"></span>' + dots + '</div>' +
+      '<div class="sp-axis"><span>' + fmtPrice(19) + '</span><span class="ps-core-lab">' + fmtRange(40, 129) + '</span><span>' + fmtPrice(550) + '</span></div>';
+  }
+  var sb = document.getElementById("strength-bars");
+  if (sb) {
+    var levels = [100, 84, 84, 62, 62, 34];
+    sb.innerHTML = METHODS.map(function(m, i){
+      var note = pick(m, "desc");
+      return '<div class="sb-row' + (i === 5 ? " weak" : "") + '"><span class="sb-name">' + pick(m, "name") + '</span>' +
+        '<span class="sb-track"><span class="sb-fill" data-sbw="' + levels[i] + '"></span></span>' +
+        '<span class="sb-lvl">' + pick(m, "strength") + '</span>' +
+        '<details class="label-details"><summary>' + t("labelDetails") + '</summary><p class="small" style="margin:6px 0 0">' + note + '</p></details></div>';
+    }).join("") + '<p class="chart-caption">' + t("sbNote") + '</p>';
+    requestAnimationFrame(function(){
+      sb.querySelectorAll(".sb-fill").forEach(function(f){ f.style.width = f.getAttribute("data-sbw") + "%"; });
+    });
+  }
+  var vf = document.getElementById("validation-flow");
+  if (vf) {
+    vf.innerHTML = [1,2,3,4].map(function(n){
+      return '<div class="ifthen-row"><div class="it-if"><span class="it-tag">' + t("itIf") + '</span>' +
+        fillPrices(t("valFlow" + n + "If")) + '</div>' + arrowHtml() +
+        '<div class="it-then"><span class="it-tag">' + t("itThen") + '</span>' +
+        fillPrices(t("valFlow" + n + "Then")) + '</div></div>';
+    }).join("");
+  }
+}
+
 /* ---------- 10 scoring dimensions & v1 default weights (total 100) ---------- */
 var DIMENSIONS = [
   { key:"culture",   weight:18, en:"Cultural recognisability & narrative exclusivity", zh:"文化辨识度与叙事独占性" },
@@ -2164,7 +2662,6 @@ function cardHtml(row, rank, eff){
         lineageHtml(c) +
         (fromTray(c) ? '<span class="tray-badge">' + t("trayBadge") + '</span>' : '') +
         '<p class="reason">' + fillPrices(pick(c, "reason")) + '</p>' +
-        '<p class="risk"><b>' + t("riskLabel") + '</b>' + fillPrices(pick(c, "risk")) + '</p>' +
       '</div>' +
       '<div class="score-box">' +
         '<div class="num" data-score="' + c.id + '" data-total="' + row.total + '">' + row.total.toFixed(1) + '</div><div class="of">' + t("of100") + '</div>' +
@@ -2199,15 +2696,15 @@ function renderResults(){
     var c = item.pick.concept;
     return '<div class="line-card"><div class="role">' + role + '</div>' +
       '<div class="score">' + item.pick.total.toFixed(1) + '</div>' +
+      '<div class="shelf-motif">' + motifSvg(c.motif) + '</div>' +
       '<h4>' + conceptNameHtml(c) + '</h4><div class="price">' + fmtRange(c.priceMin, c.priceMax) + '</div>' +
-      '<p>' + (state.lang === "en" ? item.band.noteEn : item.band.noteZh) + '</p>' +
-      '<p>' + fillPrices(pick(c, "reason")) + '</p></div>';
+      '<p>' + (state.lang === "en" ? item.band.noteEn : item.band.noteZh) + '</p></div>';
   }).join("");
   var vetoedTop = active.filter(function(r){ return isVetoed(r.concept); })[0];
   document.getElementById("line-foot").textContent = fillPrices(t("lineFootDefault")) +
     (vetoedTop ? t("lineFootVeto").replace("{name}", conceptNamePlain(vetoedTop.concept)).replace("{score}", vetoedTop.total.toFixed(1)) : "");
 
-  renderShopTray();
+  renderShopTray(); renderScoreFlow(); renderDecisionMock();
   document.getElementById("rank-note").textContent = t("rankNote")
     .replace("{active}", active.length)
     .replace("{excluded}", excluded.length ? t("rankNoteExcluded").replace("{n}", excluded.length) : "");
@@ -2337,21 +2834,27 @@ function renderConcept(animateBars){
 function relatedConcepts(elementId){
   return CONCEPTS.filter(function(c){ return lineageOf(c).elements.indexOf(elementId) >= 0; });
 }
+
 function renderElements(){
   var wall = document.getElementById("element-wall");
   if (!wall) return;
   wall.innerHTML = ELEMENTS.map(function(e){
     var inTray = state.collected.indexOf(e.id) >= 0;
     var rel = relatedConcepts(e.id);
+    var sh = ELEMENT_SHORT[e.id] || {en:"",zh:"",anim:""};
+    var ripple = (e.motif === "lotus" || e.motif === "borrowed" || e.motif === "moss")
+      ? '<span class="ripple" aria-hidden="true"></span>' : "";
     return '<article class="element-label' + (inTray ? " collected" : "") + '">' +
-      '<div class="el-top"><div class="el-motif">' + motifSvg(e.motif) + '</div></div>' +
+      '<div class="el-top"><div class="el-motif ' + sh.anim + '">' + motifSvg(e.motif) + ripple + '</div></div>' +
       '<h3>' + pick(e, "name") + '</h3><div class="el-pin">' + e.pin + '</div>' +
+      '<p class="one-line">' + (state.lang === "en" ? sh.en : sh.zh) + '</p>' +
+      '<details class="label-details"><summary>' + t("labelDetails") + '</summary>' +
       '<p class="el-row"><b>' + t("elWhat") + '</b>' + pick(e, "what") + '</p>' +
       '<p class="el-row"><b>' + t("elMean") + '</b>' + pick(e, "mean") + '</p>' +
       '<p class="el-row el-boundary"><b>' + t("elBound") + '</b>' + pick(e, "bound") + '</p>' +
       '<p class="el-related">' + (rel.length
         ? t("elRelated") + rel.map(function(c){ return pick(c, "name"); }).join(state.lang === "en" ? " · " : "、")
-        : t("elNoConcept")) + '</p>' +
+        : t("elNoConcept")) + '</p></details>' +
       '<button type="button" class="collect-btn" data-collect="' + e.id + '" aria-pressed="' + inTray + '">' +
         (inTray ? t("collected") : t("collect")) + '</button>' +
     '</article>';
@@ -2378,19 +2881,24 @@ function renderElements(){
 }
 
 /* ---------- Render: translation methods & bench ---------- */
-function chainHtml(elementId, methodId, ideaHtml){
-  return '<div class="chain"><span class="node">' + pick(elementById(elementId), "name") + '</span>' +
-    '<span class="arrow">→</span><span class="node method">' + pick(methodById(methodId), "name") + '</span>' +
-    '<span class="arrow">→</span><span class="node">' + ideaHtml + '</span></div>';
+
+function chainHtml(elementId, methodId, ideaHtml, ideaMotif){
+  var e = elementById(elementId), m = methodById(methodId);
+  return '<div class="chain">' + flowNode(e.motif, pick(e, "name")) + arrowHtml() +
+    flowNode(METHOD_PRODUCT[methodId] || "gate", pick(m, "name"), "method-ring") + arrowHtml() +
+    flowNode(ideaMotif || METHOD_PRODUCT[methodId] || "gate", ideaHtml) + '</div>';
 }
 function renderMethods(){
   var grid = document.getElementById("method-grid");
   if (!grid) return;
   grid.innerHTML = METHODS.map(function(m){
+    var ex = elementById(m.exElement);
     return '<article class="method-panel"><h3>' + pick(m, "name") + '</h3>' +
       '<div class="m-strength">' + pick(m, "strength") + '</div>' +
-      '<p>' + pick(m, "desc") + '</p>' +
-      chainHtml(m.exElement, m.id, pick(m, "exIdea")) + '</article>';
+      '<div class="method-flow">' + flowNode(ex.motif, pick(ex, "name")) + arrowHtml() +
+      flowNode(METHOD_PRODUCT[m.id], pick(m, "exIdea"), "method-ring") + '</div>' +
+      '<details class="label-details"><summary>' + t("labelDetails") + '</summary><p>' + pick(m, "desc") + '</p></details>' +
+      '</article>';
   }).join("");
   var lab = document.getElementById("translation-lab");
   var generated = CONCEPTS.filter(function(c){
@@ -2410,11 +2918,12 @@ function renderMethods(){
       }).join("") + '</div></div>' +
     '<div class="lab-result"><p class="step-marker">' + t("labResult") + '</p>' +
       chainHtml(state.labElement, state.labMethod,
-        generated.length ? generated.map(function(c){ return pick(c, "name"); }).join(state.lang === "en" ? " · " : "、") : "？") +
+        generated.length ? generated.map(function(c){ return pick(c, "name"); }).join(state.lang === "en" ? " · " : "、") : "？",
+        generated.length ? generated[0].motif : "framed") +
       (generated.length
         ? '<div class="lab-concepts">' + generated.map(function(c){
             return '<button type="button" class="lab-concept" data-open-concept="' + c.id + '"><h4>' + conceptNameHtml(c) + '</h4>' +
-              '<span>' + fillPrices(pick(c, "reason")) + '</span><span>' + fmtRange(c.priceMin, c.priceMax) + ' · ' + t("labOpen") + '</span></button>';
+              '<span>' + fmtRange(c.priceMin, c.priceMax) + ' · ' + t("labOpen") + '</span></button>';
           }).join("") + '</div>'
         : '<p>' + t("labNone") + '</p>') +
     '</div>';
@@ -2430,12 +2939,23 @@ function renderMethods(){
 }
 
 /* ---------- Render: gallery of works, grouped by source element ---------- */
+
 function lineageHtml(c){
   var lin = lineageOf(c);
-  var els = lin.elements.map(function(id){ return pick(elementById(id), "name"); }).join(" · ");
+  var els = lin.elements.slice(0, 3).map(function(id){
+    var e = elementById(id);
+    return '<span class="lc-node"><span class="lc-ring">' + motifSvg(e.motif) + '</span>' +
+      '<span class="lc-lab">' + pick(e, "name") + '</span></span>';
+  }).join("");
+  if (lin.elements.length > 3) els += '<span class="lc-node"><span class="lc-ring"><span aria-hidden="true">+' +
+    (lin.elements.length - 3) + '</span></span><span class="lc-lab">' +
+    lin.elements.slice(3).map(function(id){ return pick(elementById(id), "name"); }).join(" · ") + '</span></span>';
   var ms = lin.methods.map(function(id){ return pick(methodById(id), "name"); }).join(" · ");
-  return '<div class="lineage"><b>' + els + '</b><span class="arrow">→</span>' + ms +
-    '<span class="arrow">→</span>' + pick(c, "name") + '</div>';
+  return '<div class="lineage-chain" aria-label="' +
+    lin.elements.map(function(id){ return pick(elementById(id), "name"); }).join(", ") + ' → ' + ms + ' → ' + pick(c, "name") + '">' +
+    els + arrowHtml() + '<span class="lc-method">' + ms + '</span>' + arrowHtml() +
+    '<span class="lc-node"><span class="lc-ring obj">' + motifSvg(c.motif) + '</span>' +
+    '<span class="lc-lab">' + pick(c, "name") + '</span></span></div>';
 }
 function renderGallery(){
   var host = document.getElementById("gallery-groups");
@@ -2449,7 +2969,6 @@ function renderGallery(){
           '<h4>' + conceptNameHtml(c) + '</h4>' + lineageHtml(c) +
           (fromTray(c) ? '<span class="tray-badge">' + t("trayBadge") + '</span>' : '') +
           '<div class="w-price">' + fmtRange(c.priceMin, c.priceMax) + '</div>' +
-          '<p class="small" style="margin:10px 0 0">' + fillPrices(pick(c, "reason")) + '</p>' +
           '<div class="w-open">' + t("openEvidence") + ' →</div></article>';
       }).join("") + '</div></div>';
   }).join("");
@@ -2481,6 +3000,7 @@ function renderAll(){
   renderSeason();
   renderPresets();
   renderWeightRows();
+  renderAppendix();
   renderResults();
   if (state.screen === "concept") renderConcept(true);
 }
@@ -2504,14 +3024,23 @@ function renderJourney(){
     b.addEventListener("click", function(){ navigate(b.getAttribute("data-nav")); });
   });
 }
+
 function renderRoutePreview(){
   var host = document.getElementById("route-preview");
   if (!host) return;
-  host.innerHTML = ROUTE.map(function(sc){
-    var d = ROUTE_DESC[sc];
-    return '<button type="button" data-route="' + sc + '"><span class="rp-no">' + t(NAV_KEYS[sc]) + '</span>' +
-      '<span class="rp-t">' + t(d[0]) + '</span><span class="rp-d">' + t(d[1]) + '</span></button>';
-  }).join("");
+  var MOTIF = { start:"borrowed", elements:"lattice", methods:"corridor", gallery:"gate",
+    judging:"stone", shop:"screen", appendix:"framed" };
+  host.innerHTML = '<svg class="rd-path" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path class="rd-base" d="M40 62 C 200 6, 300 118, 460 62 S 720 6, 880 62 S 1080 112, 1160 62"/>' +
+    '<path class="rd-draw" pathLength="100" d="M40 62 C 200 6, 300 118, 460 62 S 720 6, 880 62 S 1080 112, 1160 62"/></svg>' +
+    '<div class="rd-nodes">' + ROUTE.map(function(sc){
+      var d = ROUTE_DESC[sc];
+      return '<button type="button" class="rd-node" data-route="' + sc + '">' +
+        '<span class="rd-ring">' + motifSvg(MOTIF[sc]) + '</span>' +
+        '<span><span class="rd-name">' + t(NAV_KEYS[sc]) + '</span><br>' +
+        '<span class="rd-verb">' + t(d[0]) + '</span><br>' +
+        '<span class="rd-cap">' + t(d[1]) + '</span></span></button>';
+    }).join("") + '</div>';
   host.querySelectorAll("[data-route]").forEach(function(b){
     b.addEventListener("click", function(){ navigate(b.getAttribute("data-route")); });
   });
