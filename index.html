@@ -810,7 +810,7 @@
   .sf-grid .flow-arrow{justify-self:center}
   .line-card .shelf-motif{width:104px;height:104px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:20px 0 4px;background:var(--paper)}
   .line-card .shelf-motif svg{width:66px;height:66px}
-  .decision-mock{margin-top:52px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+  .decision-mock{margin-top:52px;display:grid;grid-template-columns:minmax(0,820px);align-items:start}
   .mock-doc{border:1px solid var(--ink);background:var(--inset);padding:30px 32px 26px;position:relative;box-shadow:10px 10px 0 var(--paper-2)}
   .mock-doc::before{content:"借景";position:absolute;top:22px;right:24px;background:var(--seal);color:#f8f1e0;font-family:var(--serif);font-size:.78rem;font-weight:600;letter-spacing:.3em;padding:7px 6px 6px 11px;transform:rotate(-2deg)}
   .mock-doc h4{font-family:var(--serif);font-size:1.3rem;margin:0 84px 4px 0;color:var(--ink);line-height:1.45}
@@ -1064,13 +1064,8 @@
   <div class="wrap">
     <div class="hero-in">
       <div>
-        <div class="kicker" data-i18n="kicker">CULTURAL PRODUCT DECISION TOOL · PROTOTYPE V1</div>
         <h1 data-i18n="heroTitle">Culture-to-Product Lab<span class="en">Cultural-Creative Products &amp; Museum Merchandise</span></h1>
         <p class="lede" data-i18n="lede">Cultural product development rarely lacks ideas. The hard part is judgement: <strong>which cultural element is worth making, in what category, at what price, and without ending up with dead stock.</strong> This tool structures cultural meaning, user context, pricing, production feasibility and risk, so small museums, exhibition teams, independent cultural brands and IP merchandise developers can work it through before prototyping or committing to inventory. It is not an AI image generator, and AI is not the final judge.</p>
-        <div class="demo-tag">
-          <span data-i18n="demoTag1">Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> (a fictional exhibition). “Borrowed scenery” — <i>jiejing</i> — is the classical garden principle of framing a distant view as part of the garden; the vermilion seal in the composition carries the two characters.</span>
-          <span data-i18n="demoTag2">Core elements: openwork (lattice) windows · moon gates · winding covered corridors · Taihu stone · seasonal plants</span>
-        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <!-- Moon gate as negative space: oversized 借景 over a thin circle,
@@ -1115,13 +1110,7 @@
         <svg class="water-lines" viewBox="0 0 300 44" fill="none" aria-hidden="true">
           <path d="M30 4 H270 M70 14 H250 M16 24 H210 M96 34 H286 M140 42 H230" stroke="var(--ink-3)" stroke-width="1" opacity=".65"/>
         </svg>
-        <div class="hero-caption">Borrowed Scenery<br/>Demo Exhibition</div>
       </div>
-    </div>
-    <div class="hero-stats">
-      <div><b>12</b><span data-i18n="stat2">candidate product concepts</span></div>
-      <div><b>10</b><span data-i18n="stat3">scoring dimensions (including veto gates)</span></div>
-      <div><b>3</b><span data-i18n="stat4">price tiers, {29-249}</span></div>
     </div>
     <div class="season-bar" role="group" aria-label="Seasons">
       <span class="sb-label" data-i18n="seasonLabel">Four seasons</span>
@@ -1133,7 +1122,6 @@
     </div>
     <div class="start-actions">
       <button type="button" class="btn big" data-go="elements" data-i18n="startDecision">Enter the exhibition →</button>
-      <span class="start-hint" data-i18n="startHint">Walk the route: collect elements, choose a translation, meet the concepts, judge them, then visit the shop.</span>
     </div>
     <nav class="route-diagram" id="route-preview" aria-label="Exhibition route"></nav>
   </div>
@@ -1143,7 +1131,6 @@
   <section class="screen" data-screen="elements" aria-labelledby="elements-title">
     <div class="sec-head"><span class="no" data-i18n="ch1No">Gathering Views</span><h2 id="elements-title" data-i18n="ch1Title">Collecting elements</h2></div>
     <p class="chapter-intro" data-i18n="ch1Intro"></p>
-    <p class="wall-note" data-i18n="ch1Note"></p>
     <div class="element-wall" id="element-wall"></div>
     <div class="tray" id="tray"></div>
     <nav class="screen-nav">
@@ -1181,7 +1168,6 @@
   <!-- ================= Chapter 4: judging ================= -->
   <section class="screen screen-judging" data-screen="judging" aria-labelledby="bench-title">
     <div class="sec-head"><span class="no" data-i18n="benchNo">Connoisseurship</span><h2 id="bench-title" data-i18n="benchTitle">Judging: curatorial selection</h2></div>
-    <div class="score-flow" id="score-flow"></div>
     <p class="sec-sub" data-i18n="benchSub">Work through the steps: set constraints (01), read the ranking (02), inspect the scores (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk trips the veto gate: however high its total, it can only be “conditionally retained”.</p>
 
     <div class="judging-grid">
@@ -1189,7 +1175,6 @@
       <aside class="panel controls" id="step-constraints" aria-label="Inputs and controls">
         <p class="step-marker" data-i18n="marker1">Step 01 · Set constraints</p>
         <h3 data-i18n="controlsTitle">Inputs</h3>
-        <p class="small" style="margin:0" data-i18n="controlsSub">The exhibition theme is locked to the Borrowed Scenery demo case; everything below is adjustable.</p>
 
         <div class="field">
           <label for="audience" data-i18n="audienceLabel">Target audience</label>
@@ -1205,7 +1190,7 @@
         <div class="field">
           <label for="priceFocus" data-i18n="priceLabel">Price-band focus</label>
           <select id="priceFocus">
-            <option value="all" data-i18n="priceAll">All three tiers</option>
+            <option value="all" data-i18n="priceAll">All price bands</option>
             <option value="entry" data-i18n="priceEntry">Entry {29-49}</option>
             <option value="main" data-i18n="priceMain">Core {69-129}</option>
             <option value="gift" data-i18n="priceGift">Gift {199-249}</option>
@@ -1220,7 +1205,6 @@
             <option value="online" data-i18n="chanOnline">Online retail</option>
           </select>
         </div>
-        <p class="tiny" style="margin:8px 0 0" data-i18n="controlsNote">Audience, price and channel tag the concepts that fit; they do not change model scores. Constraints and weights are what actually move the ranking.</p>
 
         <div class="field field-wide">
           <label data-i18n="constraintsLabel">Production constraints (switching one on excludes related concepts)</label>
@@ -1246,7 +1230,7 @@
         </div>
 
         <details class="weights" id="weights-box">
-          <summary data-i18n="weightsSummary">Adjust the 10 dimension weights</summary>
+          <summary data-i18n="weightsSummary">Adjust dimension weights</summary>
           <div id="weight-rows"></div>
           <p class="w-note" data-i18n="weightsNote">Sliders are raw weights; the percentage is the normalised weight actually used (totalling 100%). By default, cultural recognisability and structural translation weigh most; production and risk act mainly as veto gates.</p>
         </details>
@@ -1256,7 +1240,7 @@
         <div class="rank-head" id="step-ranking">
           <div>
             <p class="step-marker" data-i18n="marker2">The selection, ranked — and why</p>
-            <h3 data-i18n="rankTitle">Ranking of the 12 candidate concepts</h3>
+            <h3 data-i18n="rankTitle">Ranked works</h3>
             <p class="small" style="margin:8px 0 0" data-i18n="marker3">Open any concept to inspect its dimension-by-dimension scores and next step.</p>
           </div>
           <span class="small" id="rank-note"></span>
@@ -1280,9 +1264,7 @@
         <div class="panel line-panel" id="step-line">
           <div class="line-head">
             <div>
-              <p class="step-marker" data-i18n="marker4">On the shelf</p>
               <h3 data-i18n="lineTitle">On the shelf: the recommended line</h3>
-              <p class="small" style="margin:2px 0 0" data-i18n="lineSub">Each price tier takes its highest-scoring concept that is neither held by the veto gate nor excluded by constraints, updating live with weights and constraints.</p>
             </div>
             <div class="line-actions">
               <button class="btn ghost" id="copy-summary" type="button" data-i18n="copyBtn">Copy decision summary</button>
@@ -1342,33 +1324,31 @@ en: {
   lede:"Cultural product development rarely lacks ideas. The hard part is judgement: <strong>which cultural element is worth making, in what category, at what price, and without ending up with dead stock.</strong> This tool structures cultural meaning, user context, pricing, production feasibility and risk, so small museums, exhibition teams, independent cultural brands and IP merchandise developers can work it through before prototyping or committing to inventory. It is not an AI image generator, and AI is not the final judge.",
   demoTag1:"Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> (a fictional exhibition). “Borrowed scenery” — <i>jiejing</i> — is the classical garden principle of framing a distant view as part of the garden; the vermilion seal in the composition carries the two characters.",
   demoTag2:"Core elements: openwork (lattice) windows · moon gates · winding covered corridors · Taihu stone · seasonal plants",
-    stat2:"candidate product concepts",
-  stat3:"scoring dimensions (including veto gates)", stat4:"price tiers, {29-249}",
   benchNo:"Steps 01–04", benchTitle:"Decision bench",
       marker1:"Step 01 · Set constraints", marker2:"Step 02 · Ranked concepts — and why",
   marker3:"Step 03 · Open any concept to inspect its dimension-by-dimension scores and next step.",
   marker4:"Step 04 · Product line & decision card",
-  benchSub:"Work through the steps: set constraints (01), read the ranking (02), inspect the scores (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk trips the veto gate: however high its total, it can only be “conditionally retained”.",
+  benchSub:"设定简报，排名实时移动。",
   controlsTitle:"Inputs",
   controlsSub:"The exhibition theme is locked to the Borrowed Scenery demo case; everything below is adjustable.",
   audienceLabel:"Target audience", audAll:"Balanced (no single audience)",
   audVisitor:"Museum / exhibition visitors", audStationery:"Stationery & planner users",
   audHome:"Home & desk users", audGift:"Gift buyers",
-  priceLabel:"Price-band focus", priceAll:"All three tiers",
+  priceLabel:"Price-band focus", priceAll:"All price bands",
   priceEntry:"Entry {29-49}", priceMain:"Core {69-129}", priceGift:"Gift {199-249}",
   channelLabel:"Sales channel", chanAll:"No channel specified",
   chanOnsite:"Museum / exhibition shop", chanOnline:"Online retail",
   controlsNote:"Audience, price and channel tag the concepts that fit; they do not change model scores. Constraints and weights are what actually move the ranking.",
-  constraintsLabel:"Production constraints (switching one on excludes related concepts)",
+  constraintsLabel:"Production constraints",
   tgElec:"No electronics", tgElecSmall:"Excludes the lattice-window lamp (lighting / heat / maintenance)",
   tgLive:"No living plants", tgLiveSmall:"Excludes the ancient-tree gift box and moss kit",
   tgStock:"Low inventory risk first", tgStockSmall:"Excludes concepts scoring 3 or below on low risk",
-  presetsLabel:"Weight presets", weightsSummary:"Adjust the 10 dimension weights",
-  weightsNote:"Sliders are raw weights; the percentage is the normalised weight actually used (totalling 100%). By default, cultural recognisability and structural translation weigh most; production and risk act mainly as veto gates.",
+  presetsLabel:"Weight presets", weightsSummary:"Adjust dimension weights",
+  weightsNote:"Percentages are normalised to total 100%.",
   lineTitle:"Recommended product line",
   lineSub:"Each price tier takes its highest-scoring concept that is neither held by the veto gate nor excluded by constraints, updating live with weights and constraints.",
   copyBtn:"Copy decision summary", downloadBtn:"Download decision card (.md)",
-  rankTitle:"Ranking of the 12 candidate concepts",
+  rankTitle:"Ranked works",
                                 fxNote:"Base prices are China-market demo prices in CNY. Other currencies are converted at fixed indicative demo rates (1 CNY ≈ 0.21 AUD ≈ 0.14 USD ≈ 0.13 EUR ≈ 0.11 GBP ≈ 21 JPY ≈ 1.09 HKD), rounded to whole numbers — not live FX.",
                                                         footerBody:"Culture-to-Product Lab · Borrowed Scenery demo",
   /* dynamic strings */
@@ -1379,9 +1359,8 @@ en: {
   weightWord:"weight", excludedHead:"Excluded by current constraints (scores still shown for reference)",
   noPickTitle:"No concept available",
   noPickBody:"Under the current constraints, every concept in this tier is held by the veto gate or excluded. Relax a constraint or adjust the weights.",
-  lineFootDefault:"The v1 default line is: entry — Winding Covered Corridor Stamp Scroll {29-49} · core — Moon-Gate Bookends {69-129} · gift — Borrowed-Scenery Desktop Screen {199-249}.",
   lineFootVeto:" Note: {name} ({score}) ranks highly but trips the production/risk veto gate, so it stays out of the product line.",
-  rankNote:"{active} concepts ranked under the current weights{excluded}.",
+  rankNote:"Ranked under the current brief{excluded}.",
   rankNoteExcluded:", {n} excluded by constraints",
   verdictVeto:"Conditionally retained (veto gate)", verdictPriority:"Top priority",
   verdictWatch:"Keep under review", verdictHold:"On hold",
@@ -1420,8 +1399,6 @@ zh: {
   lede:"文创开发不缺想法，难的是判断：<strong>哪个文化元素值得做、做成什么品类、定价多少、会不会压库存。</strong>这个工具把文化理解、用户场景、价格、生产可行性与风险结构化，帮助小型博物馆、展览团队、独立文创品牌和 IP 周边开发者，在打样和投入库存之前先算清楚。它不是 AI 图片生成器，AI 也不做最终裁判。",
   demoTag1:"演示案例 <b>《借景：江南园林的植物与四季》</b> Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons（虚构展览）",
   demoTag2:"核心元素：漏窗 · 月洞门 · 曲廊 · 太湖石 · 四季植物",
-    stat2:"个候选产品概念",
-  stat3:"个评分维度（含否决项）", stat4:"级价格梯度 {29-249}",
   benchNo:"第一至四步", benchTitle:"决策工作台",
       marker1:"第一步 · 设定约束", marker2:"第二步 · 概念排名与理由",
   marker3:"第三步 · 展开任一概念，查看逐维度分数与下一步。",
@@ -1432,21 +1409,21 @@ zh: {
   audienceLabel:"目标人群", audAll:"综合平衡（不限定）",
   audVisitor:"博物馆 / 展览游客", audStationery:"文具与手账用户",
   audHome:"家居与桌面用户", audGift:"礼赠人群",
-  priceLabel:"价格带侧重", priceAll:"三级梯度全覆盖",
+  priceLabel:"价格带侧重", priceAll:"全部价格带",
   priceEntry:"入门款 {29-49}", priceMain:"主力款 {69-129}", priceGift:"礼品款 {199-249}",
   channelLabel:"销售渠道", chanAll:"不限定渠道",
   chanOnsite:"馆内 / 展览商店", chanOnline:"线上电商",
   controlsNote:"人群、价格与渠道用于标注适配概念，不改变模型分；真正改变排名的是下面的约束与权重。",
-  constraintsLabel:"生产约束（开启后排除相关概念）",
+  constraintsLabel:"生产约束",
   tgElec:"无电子件", tgElecSmall:"排除漏窗光影夜灯（灯具 / 发热 / 维护）",
   tgLive:"无活体植物", tgLiveSmall:"排除古树礼盒、青苔微景观材料包",
   tgStock:"低库存风险优先", tgStockSmall:"排除低风险性 ≤3 分的概念",
-  presetsLabel:"权重预设", weightsSummary:"调整 10 个维度权重",
-  weightsNote:"滑杆为原始权重，右侧百分比为归一化后的实际权重（合计 100%）。默认权重中文化辨识度与结构转译最高，生产与风险主要作否决项。",
+  presetsLabel:"权重预设", weightsSummary:"调整维度权重",
+  weightsNote:"百分比归一化后合计 100%。",
   lineTitle:"当前推荐产品线",
   lineSub:"每个价格带取未被否决、未被约束排除的最高分概念，随权重与约束实时更新。",
   copyBtn:"复制决策摘要", downloadBtn:"下载决策卡 .md",
-  rankTitle:"12 个候选概念排名",
+  rankTitle:"作品排名",
                                 fxNote:"基准价为中国市场演示价（人民币）。其他币种按固定指示汇率换算（1 CNY ≈ 0.21 AUD ≈ 0.14 USD ≈ 0.13 EUR ≈ 0.11 GBP ≈ 21 JPY ≈ 1.09 HKD），四舍五入到整数——非实时汇率。",
                                                         footerBody:"Culture-to-Product Lab · 《借景》演示",
   rawWeight:"原始", actualWeight:"实际", weightAria:"权重",
@@ -1456,9 +1433,8 @@ zh: {
   weightWord:"权重", excludedHead:"被当前约束排除（仍显示分数供参考）",
   noPickTitle:"暂无可选概念",
   noPickBody:"当前约束下该价格带概念全部被否决或排除，请放宽约束或调整权重。",
-  lineFootDefault:"v1 默认推荐为：入门 曲廊集章长卷 {29-49} · 主力 月洞门书立 {69-129} · 礼品 借景桌面屏风 {199-249}。",
   lineFootVeto:" 注意：{name}（{score} 分）虽排名靠前，但触发生产/风险否决项，不进入产品线。",
-  rankNote:"当前权重下共 {active} 个概念参与排名{excluded}。",
+  rankNote:"按当前简报排名{excluded}。",
   rankNoteExcluded:"，{n} 个被约束排除",
   verdictVeto:"有条件保留（触发否决项）", verdictPriority:"优先入选",
   verdictWatch:"保留观察", verdictHold:"暂缓",
@@ -1702,40 +1678,40 @@ Object.assign(I18N.en, {
   navGallery:"Becoming Objects", navJudging:"Connoisseurship", navConcept:"One Work",
   navShop:"The Collection",   routeStartT:"Entrance", routeStartD:"The curatorial statement: what this lab does, and the fictional exhibition it walks through.",
   routeElementsT:"Collecting elements", routeElementsD:"An element wall from the garden. Read each label, then gather what you would make from into your tray.",
-  routeMethodsT:"Translation approaches", routeMethodsD:"Six ways an element becomes a product. Try an element against a method and see what it generates.",
-  routeGalleryT:"Concepts in the gallery", routeGalleryD:"Twelve candidate works, grouped by source element, each showing its lineage: element, method, object.",
+  routeMethodsT:"Translation approaches", routeMethodsD:"Try an element against a method and see what it generates.",
+  routeGalleryT:"Concepts in the gallery", routeGalleryD:"Works grouped by source element, each showing its lineage: element, method, object.",
   routeJudgingT:"Judging", routeJudgingD:"Curatorial selection: set constraints and weights, watch the ranking move, and see what the veto gate holds back.",
-  routeShopT:"The exhibition shop", routeShopD:"Three tiers on the shelf, and a decision card to take away.",
+  routeShopT:"The exhibition shop", routeShopD:"The shelf, and a decision card to take away.",
     ch1No:"Gathering Views", ch1Title:"Collecting elements",
   ch1Intro:"Every cultural-creative product begins before the product: with an element noticed, understood and gathered. Walk the wall slowly. Each label says what the element is, what it means, and — just as important — what must not be distorted when it becomes an object. Gather the elements you would make from; your tray travels through the rest of the exhibition and marks the works that grow from them.",
   ch1Note:"A note on honesty: some elements on this wall have no concept yet. That is the point of collecting first — the wall is wider than the current product line.",
   elWhat:"What it is", elMean:"What it means", elBound:"Must not be distorted",
   elRelated:"Grows into: ", elNoConcept:"No concept yet — an open brief.",
   collect:"Gather into tray", collected:"In your tray ✓",
-  trayTitle:"Your collection tray", trayEmpty:"Nothing gathered yet. Choose an element above — or walk on empty-handed; the exhibition still works.",
+  trayTitle:"Your collection tray", trayEmpty:"Nothing gathered yet.",
   trayClear:"Empty the tray", trayCount:"{n} gathered",
   toMethods:"Round the corridor → Transforming Views", backElements:"← Gathering Views",
   ch2No:"Transforming Views", ch2Title:"Translation approaches",
-  ch2Intro:"An element is not yet an idea. Between the garden and the shelf sits a translation: a decision about how meaning travels. There are six recurring approaches, from structure — where the element becomes how the product works — down to pattern, where it merely decorates the surface. Read the panels, then try the bench below: pick an element and a method, and see which concepts that pairing generates.",
+  ch2Intro:"元素还不是想法——试试意义如何从园林抵达货架。",
   labTitle:"The translation bench", labElement:"Element", labMethod:"Method",
   labResult:"What this pairing generates",
-  labNone:"No concept in the current twelve grows from this pairing. That is not a failure — it is an open brief, and exactly the kind of gap collecting first is meant to reveal. Check the element's boundary on its label, then ask what object could honour it through this method.",
+  labNone:"No concept yet from this pairing — an open brief. Check the element’s boundary, then imagine the object.",
   labOpen:"Open the work →",
   backMethods:"← Transforming Views", toGallery:"Through the moon gate → Becoming Objects",
   ch3No:"Becoming Objects", ch3Title:"Concepts in the gallery",
-  ch3Intro:"Twelve candidate works, hung by source element rather than by score — judgement comes later, in the next scene. Each label shows the lineage in full: the element it was gathered from, the translation that carried it, and the object it became. Works marked with a vermilion dot grow from elements in your tray. Open any work to inspect it closely.",
+  ch3Intro:"按来源元素悬挂。判断在下一景。",
   trayBadge:"● From your tray",
   backGallery:"← Becoming Objects", toJudging:"Into the quiet room → Connoisseurship",
   benchNo:"Connoisseurship", benchTitle:"Judging: curatorial selection",
-  benchSub:"Now judgement. Set the brief on the left — audience, price, channel, production constraints and the weight given to each dimension — and the twelve works re-rank beside it, live. Anything scoring two or below on production feasibility or low risk trips the veto gate: however loved, it is held from the final line until the risk is answered. Concepts from your tray are marked; affection is noted, but it does not move the score.",
+  benchSub:"Set the brief; the ranking moves live.",
   marker1:"The brief", marker2:"The selection, ranked — and why",
-  marker3:"Open any work to inspect its dimension-by-dimension scores and next step.",
+  marker3:"Open any work to see its scores.",
   controlsTitle:"Set the brief",
   controlsSub:"The exhibition is fixed; the brief is yours. Everything below is adjustable.",
-  rankTitle:"The twelve works, ranked",
+  rankTitle:"Ranked works",
   backJudging:"← Connoisseurship", toLine:"Out through the shop → The Collection",
   ch5No:"The Collection", ch5Title:"The exhibition shop",
-  ch5Intro:"Every exhibition ends in the shop, and this one is honest about it. Three tiers sit on the shelf — an entry piece for the visit, a core object for everyday use, a gift that carries the story — each the highest-ranked work in its band that survived judging. Take the decision card with you: it records the line, the ranking and the weights behind them.",
+  ch5Intro:"带走决策卡。",
   marker4:"On the shelf", lineTitle:"The recommended line",
   backShop:"← The Collection", restartDecision:"Walk the exhibition again →",
   shopTray:"From your tray ({list}), the shelf holds: {names}.",
@@ -1753,40 +1729,40 @@ Object.assign(I18N.zh, {
   navGallery:"成器", navJudging:"品鉴", navConcept:"一器",
   navShop:"归藏",   routeStartT:"序厅 · 策展陈述", routeStartD:"这个实验室做什么，以及我们将走完的这座虚构展览。",
   routeElementsT:"采集元素", routeElementsD:"一面园林元素墙。读每张展签，把想用来做文创的元素采进采集篮。",
-  routeMethodsT:"转译思路", routeMethodsD:"元素变成产品的六种方式。任选一个元素配一种方法，看它生成什么。",
-  routeGalleryT:"概念陈列", routeGalleryD:"十二件候选作品，按来源元素分组，每件都标明谱系：元素、方法、器物。",
+  routeMethodsT:"转译思路", routeMethodsD:"任选一个元素配一种方法，看它生成什么。",
+  routeGalleryT:"概念陈列", routeGalleryD:"按来源元素分组，每件都标明谱系：元素、方法、器物。",
   routeJudgingT:"筛选判断", routeJudgingD:"策展式筛选：设定约束与权重，看排名移动，看否决项拦下什么。",
-  routeShopT:"展览商店", routeShopD:"货架上的三级梯度，和一张可以带走的决策卡。",
+  routeShopT:"展览商店", routeShopD:"货架，和一张可以带走的决策卡。",
     ch1No:"采景", ch1Title:"采集元素",
   ch1Intro:"每一件文创都始于产品之前：始于一个被注意到、被理解、被采集的元素。请慢慢走过这面墙。每张展签写明元素是什么、意味着什么——以及同样重要的，做成器物时什么不可歪曲。把你想用来创作的元素采进篮里；采集篮会陪你走完后面的展览，并标出由它们生长出的作品。",
   ch1Note:"先说清：墙上有几个元素还没有对应的概念。这正是先采集的意义——元素墙比当前的产品线更宽。",
   elWhat:"是什么", elMean:"意味着什么", elBound:"不可歪曲之处",
   elRelated:"生长为：", elNoConcept:"尚无概念——这是一个开放命题。",
   collect:"采入篮中", collected:"已在篮中 ✓",
-  trayTitle:"你的采集篮", trayEmpty:"篮子还是空的。在上方选一个元素——或者空手继续走，展览一样成立。",
+  trayTitle:"你的采集篮", trayEmpty:"篮子还是空的。",
   trayClear:"清空采集篮", trayCount:"已采集 {n} 件",
   toMethods:"转过曲廊 → 化景", backElements:"← 采景",
   ch2No:"化景", ch2Title:"转译思路",
-  ch2Intro:"元素还不是想法。在园林与货架之间隔着一次转译：意义如何旅行的一次决定。这里有六种反复出现的方式——从结构转译（元素成为产品的工作方式），到纹样转译（元素只装饰表面）。读完展板，再到下面的工作台试一试：选一个元素、一种方法，看这个组合生成哪些概念。",
+  ch2Intro:"元素还不是想法——试试意义如何从园林抵达货架。",
   labTitle:"转译工作台", labElement:"元素", labMethod:"方法",
   labResult:"这个组合生成什么",
-  labNone:"当前十二个概念里，没有一件由这个组合生长出来。这不是失败，而是一个开放命题——正是先采集所要揭示的空白。回到展签上看这个元素的边界，再想：什么器物能通过这种方法尊重它？",
+  labNone:"这个组合还没有概念——一个开放命题。看看元素的边界，再想象那件器物。",
   labOpen:"打开这件作品 →",
   backMethods:"← 化景", toGallery:"穿过月洞门 → 成器",
   ch3No:"成器", ch3Title:"概念陈列",
-  ch3Intro:"十二件候选作品，按来源元素而非分数悬挂——判断在下一景。此刻每张展签完整呈现谱系：它采集自哪个元素、经哪种转译、成为什么器物。带朱砂点的作品生长自你篮中的元素。打开任意一件，细看它。",
+  ch3Intro:"按来源元素悬挂。判断在下一景。",
   trayBadge:"● 来自你的采集篮",
   backGallery:"← 成器", toJudging:"步入静室 → 品鉴",
   benchNo:"品鉴", benchTitle:"筛选判断 · 策展式选择",
-  benchSub:"现在进入判断。在左侧设定简报——人群、价格、渠道、生产约束与每个维度的权重——十二件作品会在右侧实时重新排名。生产可行性或低风险性在两分及以下的概念触发否决项：无论多受欢迎，在风险被回应之前都不能进入最终产品线。来自你采集篮的概念会被标出；喜爱会被记录，但不会移动分数。",
+  benchSub:"设定简报，排名实时移动。",
   marker1:"设定简报", marker2:"筛选结果 · 排名与理由",
-  marker3:"打开任意一件作品，查看逐维度分数与下一步。",
+  marker3:"打开任意一件作品查看分数。",
   controlsTitle:"设定简报",
   controlsSub:"展览是固定的，简报是你的。以下条件可自由调整。",
-  rankTitle:"十二件作品排名",
+  rankTitle:"作品排名",
   backJudging:"← 品鉴", toLine:"经商店而出 → 归藏",
   ch5No:"归藏", ch5Title:"展览商店",
-  ch5Intro:"每座展览都结束于商店，这一座也不回避。货架上有三级梯度——承接游览的入门款、进入日常的主力款、承载叙事的礼品款——每一级都是该价格带中通过品鉴的最高分作品。带走决策卡：它记录产品线、排名与背后的权重。",
+  ch5Intro:"带走决策卡。",
   marker4:"货架之上", lineTitle:"当前推荐产品线",
   backShop:"← 归藏", restartDecision:"再走一遍展览 →",
   shopTray:"你的采集篮（{list}）中，登上货架的是：{names}。",
@@ -1799,47 +1775,37 @@ Object.assign(I18N.zh, {
 /* ---------- Diagram-first layer: one-line captions, detail on tap ---------- */
 Object.assign(I18N.en, {
   labelDetails:"Label details",
-  lede:"<strong>Collect an element, translate it, judge what it becomes, leave through the shop.</strong> The route below is the method.",
+  lede:"In <strong>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</strong> — collect an element, translate it, judge what it becomes, and leave through the shop.",
   demoTag1:"Demo exhibition: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> (fictional).",
   demoTag2:"Moon gates · openwork windows · corridors · Taihu stone · plum, lotus, osmanthus, bamboo",
     ch1Intro:"Gather what you would make from. Your tray travels with you.",
   ch1Note:"Some elements have no concept yet — the wall is wider than the product line.",
-  ch2Intro:"An element is not yet an idea. Six ways meaning travels from garden to shelf.",
-  ch3Intro:"Twelve works, hung by source element. Judgement comes next.",
-  benchSub:"Set the brief; the twelve works re-rank live. The veto gate holds back production or risk scores of two or below.",
-  ch5Intro:"Three tiers on the shelf. Take the decision card with you.",
+  ch2Intro:"An element is not yet an idea — try how meaning travels from garden to shelf.",
+  ch3Intro:"Works hung by source element. Judgement comes next.",
+  benchSub:"Set the brief; the ranking moves live.",
+  ch5Intro:"Take the decision card with you.",
         routeStartD:"What this lab does.", routeElementsD:"Gather elements into your tray.",
-  routeMethodsD:"Six ways to translate.", routeGalleryD:"Twelve works and their lineage.",
-  routeJudgingD:"Rank, veto, select.", routeShopD:"Three tiers, one decision card.",
-    sfTitle:"How judgement works", sfCap:"Ten dimensions, weighted — then a gate no total can buy past.",
-  sfDims:"Ten dimensions", sfWeighted:"Weighted total", sfWeightedCap:"Each concept scored one to five, weighted to one hundred.",
-  sfVeto:"Veto gate", sfVetoCap:"Production or low risk at two or below: held, however high the total.",
-  sfRank:"Ranking", sfRankCap:"What survives is ranked; the shelf takes the best of each tier.",
+  routeMethodsD:"Try an element against a method.", routeGalleryD:"Works and their lineage.",
+  routeJudgingD:"Rank, veto, select.", routeShopD:"The shelf, and a decision card.",
   mockTitle:"Decision card", mockSub:"Borrowed Scenery · recommended line, ranking basis and weights",
-  mockHow:"How to read it", mockHowBody:"One work per price tier, each the highest-ranked survivor of judging. Weights show what the brief valued; the veto note shows what was held back and why. Copy or download it above — it updates with every change you make.",
                 footerBody:"Culture-to-Product Lab · Borrowed Scenery demo",
   labNone:"No concept yet from this pairing — an open brief. Check the element’s boundary, then imagine the object."
 });
 Object.assign(I18N.zh, {
   labelDetails:"展签详情",
-  lede:"<strong>采集一个元素、转译它、判断它成为什么、最后从商店离开。</strong>下面的路线就是方法。",
+  lede:"在<strong>《借景：江南园林的植物与四季》</strong>里，采集一个元素、转译它、判断它成为什么，最后从商店离开。",
   demoTag1:"演示展览 <b>《借景：江南园林的植物与四季》</b>（虚构）。",
   demoTag2:"月洞门 · 漏窗 · 曲廊 · 太湖石 · 梅、荷、桂、竹",
     ch1Intro:"把想用来创作的元素采进篮里，采集篮会陪你走完全程。",
   ch1Note:"有几个元素还没有概念——元素墙比产品线更宽。",
-  ch2Intro:"元素还不是想法。意义从园林到货架，有六种旅行方式。",
-  ch3Intro:"十二件作品，按来源元素悬挂。判断在下一景。",
-  benchSub:"设定简报，十二件作品实时重排。生产或低风险两分及以下，否决项直接拦下。",
-  ch5Intro:"货架上三级梯度。带走决策卡。",
+  ch2Intro:"元素还不是想法——试试意义如何从园林抵达货架。",
+  ch3Intro:"按来源元素悬挂。判断在下一景。",
+  benchSub:"设定简报，排名实时移动。",
+  ch5Intro:"带走决策卡。",
         routeStartD:"这个实验室做什么。", routeElementsD:"把元素采进采集篮。",
-  routeMethodsD:"六种转译方式。", routeGalleryD:"十二件作品与它们的谱系。",
-  routeJudgingD:"排名、否决、筛选。", routeShopD:"三级梯度，一张决策卡。",
-    sfTitle:"判断如何运作", sfCap:"十个维度加权——然后是一道总分买不过去的门。",
-  sfDims:"十个维度", sfWeighted:"加权总分", sfWeightedCap:"每件作品逐维度一到五分，加权到一百分。",
-  sfVeto:"否决项", sfVetoCap:"生产可行性或低风险性两分及以下：拦下，无论总分多高。",
-  sfRank:"排名", sfRankCap:"通过者参与排名；货架取每级最高分。",
+  routeMethodsD:"元素配方法，看它生成什么。", routeGalleryD:"作品与它们的谱系。",
+  routeJudgingD:"排名、否决、筛选。", routeShopD:"货架与一张决策卡。",
   mockTitle:"决策卡", mockSub:"《借景》· 推荐产品线、排名依据与权重",
-  mockHow:"如何读这张卡", mockHowBody:"每个价格带一件作品，都是通过品鉴的最高分。权重显示简报看重什么，否决说明显示什么被拦下、为什么。在上方复制或下载——你的每次调整都会更新它。",
                 footerBody:"Culture-to-Product Lab · 《借景》演示",
   labNone:"这个组合还没有概念——一个开放命题。看看元素的边界，再想象那件器物。"
 });
@@ -1873,28 +1839,6 @@ function flowNode(motif, label, ringCls){
     '</span><span class="fn-lab">' + label + '</span></span>';
 }
 function arrowHtml(){ return '<span class="flow-arrow" aria-hidden="true"></span>'; }
-function renderScoreFlow(){
-  var host = document.getElementById("score-flow");
-  if (!host) return;
-  var eff = effectiveWeights();
-  var dims = DIMENSIONS.map(function(d, i){
-    return '<div class="sf-dim' + (i >= 8 ? " veto-dim" : "") + '"><span>' +
-      (state.lang === "en" ? DIM_SHORT[i].en : DIM_SHORT[i].zh) + '</span>' +
-      '<span class="sf-w">' + eff[i].toFixed(1) + '%</span>' +
-      '<span class="sf-track"><span class="sf-fill" data-sfw="' + Math.min(100, eff[i] / 30 * 100) + '"></span></span></div>';
-  }).join("");
-  host.innerHTML = '<h3>' + t("sfTitle") + '</h3><p class="chart-caption" style="margin:0">' + t("sfCap") + '</p>' +
-    '<div class="sf-grid"><div><p class="step-marker">' + t("sfDims") + '</p><div class="sf-dims">' + dims + '</div></div>' +
-    arrowHtml() +
-    '<div class="sf-stage"><div class="sf-big">/100</div><div class="sf-lab">' + t("sfWeighted") + '</div><div class="sf-cap">' + t("sfWeightedCap") + '</div></div>' +
-    arrowHtml() +
-    '<div class="sf-stage"><span class="sf-gate">' + t("sfVeto") + '</span><div class="sf-cap" style="margin-top:14px">' + t("sfVetoCap") + '</div></div>' +
-    arrowHtml() +
-    '<div class="sf-stage"><div class="sf-big">→ ' + (state.lang === "en" ? "Shelf" : "货架") + '</div><div class="sf-lab">' + t("sfRank") + '</div><div class="sf-cap">' + t("sfRankCap") + '</div></div></div>';
-  requestAnimationFrame(function(){
-    host.querySelectorAll(".sf-fill").forEach(function(f){ f.style.width = f.getAttribute("data-sfw") + "%"; });
-  });
-}
 function renderDecisionMock(){
   var host = document.getElementById("decision-mock");
   if (!host) return;
@@ -1913,8 +1857,7 @@ function renderDecisionMock(){
       '<span style="text-align:right">' + eff[i].toFixed(1) + '%</span>' +
       '<span class="mw-track"><span class="mw-fill" style="width:' + Math.min(100, eff[i] / 30 * 100) + '%"></span></span></div>';
   }).join("");
-  host.innerHTML = '<div><h3 style="font-size:1.5rem">' + t("mockHow") + '</h3><p class="one-line">' + t("mockHowBody") + '</p></div>' +
-    '<div class="mock-doc" aria-label="' + t("mockTitle") + '"><h4>' + t("mockTitle") + '</h4>' +
+  host.innerHTML = '<div class="mock-doc" aria-label="' + t("mockTitle") + '"><h4>' + t("mockTitle") + '</h4>' +
     '<p class="mock-sub">' + t("mockSub") + '</p>' + lines +
     '<div class="mock-weights">' + weights + '</div>' +
     '<p class="mock-note">' + t("fxNoteShort") + '</p></div>';
@@ -1958,7 +1901,7 @@ var CONCEPTS = [
     riskEn:"Load-bearing stability has to be proven, or it is just a moon-gate-shaped board.",
     riskZh:"需证明承重与稳定性，避免只是一块月洞门造型板。",
     nextEn:"Build a load-bearing mock-up (card / 3D print) to test stability, then test willingness to pay at {79} / {99} / {139}.",
-    nextZh:"做承重样机（纸板 / 3D 打印）测稳定性，再测 {79} / {99} / {139} 三档价格意愿。" },
+    nextZh:"做承重样机（纸板 / 3D 打印）测稳定性，再测 {79} / {99} / {139} 的价格意愿。" },
   { id:"corridor-stamp-scroll", priceMin:29, priceMax:49, band:"entry", motif:"corridor",
     nameEn:"Winding Covered Corridor Stamp Scroll", nameZh:"曲廊集章长卷",
     elementEn:"Winding covered corridor · seasonal plants", elementZh:"曲廊 · 植物季相",
@@ -2070,7 +2013,7 @@ var CONCEPTS = [
     translateEn:"Real individual narrative", translateZh:"真实个体叙事",
     audience:["gift","visitor"], channel:["onsite"], flags:["live"],
     scores:[5,3,3,4,4,3,3,4,2,3],
-    reasonEn:"Tied to the conservation story of one real ancient tree — the strongest narrative exclusivity of all twelve.",
+    reasonEn:"Tied to the conservation story of one real ancient tree — the strongest narrative exclusivity of the set.",
     reasonZh:"绑定一株真实古树的保育故事，叙事独占性最强。",
     riskEn:"A fictional exhibition has no real ancient tree or partner institution, so it cannot stand; living plants add care and transport risk.",
     riskZh:"虚构展览没有真实古树与合作机构时不成立；活体植物还有养护与运输风险。",
@@ -2387,10 +2330,10 @@ function renderResults(){
       '<p>' + (state.lang === "en" ? item.band.noteEn : item.band.noteZh) + '</p></div>';
   }).join("");
   var vetoedTop = active.filter(function(r){ return isVetoed(r.concept); })[0];
-  document.getElementById("line-foot").textContent = fillPrices(t("lineFootDefault")) +
-    (vetoedTop ? t("lineFootVeto").replace("{name}", conceptNamePlain(vetoedTop.concept)).replace("{score}", vetoedTop.total.toFixed(1)) : "");
+  document.getElementById("line-foot").textContent = vetoedTop ?
+    t("lineFootVeto").replace("{name}", conceptNamePlain(vetoedTop.concept)).replace("{score}", vetoedTop.total.toFixed(1)).trim() : "";
 
-  renderShopTray(); renderScoreFlow(); renderDecisionMock();
+  renderShopTray(); renderDecisionMock();
   document.getElementById("rank-note").textContent = t("rankNote")
     .replace("{active}", active.length)
     .replace("{excluded}", excluded.length ? t("rankNoteExcluded").replace("{n}", excluded.length) : "");
