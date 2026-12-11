@@ -445,6 +445,142 @@
     .translate-list .lvl{width:76px}
     .step{grid-template-columns:48px 1fr;column-gap:18px}
   }
+
+  /* ============ 12. Multi-screen journey + living garden ============ */
+  :root{--season:#3e5c4b}
+  .hero[data-season="0"]{--season:#a85751} .hero[data-season="1"]{--season:#4a7a5c}
+  .hero[data-season="2"]{--season:#b07d2b} .hero[data-season="3"]{--season:#3e5c4b}
+  .journey-index{display:flex;flex-wrap:wrap;gap:2px 26px;border-top:1px solid var(--line-2);padding:6px 0 8px}
+  .journey-index button{border:none;background:transparent;color:var(--ink-3);cursor:pointer;padding:6px 0;min-height:36px;
+    font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:8px;align-items:baseline}
+  .journey-index button span{font-family:var(--display);font-size:1rem;color:var(--ink-3);letter-spacing:0}
+  .journey-index button:hover{color:var(--ink)}
+  .journey-index button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--pine)}
+  .journey-index button.on span{color:var(--pine)}
+  .screen{display:none;padding:40px 0 0}
+  .screen-start{padding:0}
+  .screen.active{display:block;animation:screenIn .65s cubic-bezier(.22,.8,.3,1) both}
+  @keyframes screenIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+  .screen-start.active{animation-name:gateIn}
+  @keyframes gateIn{from{opacity:0;transform:scale(.992)}to{opacity:1;transform:none}}
+  .screen-nav{position:sticky;bottom:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+    background:var(--paper);border-top:1px solid var(--line);margin-top:56px;
+    padding:16px 0 max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .screen-nav .spacer{flex:1}
+  .btn.primary{padding:15px 26px;font-size:.78rem}
+  .btn.big{padding:17px 32px;font-size:.82rem}
+  .start-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:34px 0 8px}
+  .start-hint{font-size:.82rem;color:var(--ink-3);font-family:var(--serif)}
+  /* living hero */
+  .hero-art{--px:0;--py:0}
+  .moon-gate{transform:translate(calc(var(--px)*10px),calc(var(--py)*8px));transition:transform .6s ease-out;border-color:var(--season)}
+  .big-char{transform:translate(calc(var(--px)*-16px),calc(var(--py)*-10px));transition:transform .6s ease-out}
+  .big-char .dot{color:var(--season);transition:color 1.2s ease}
+  .lattice-strip{transform:translate(calc(var(--px)*22px),calc(var(--py)*6px));transition:transform .6s ease-out}
+  .water-lines{transform:translate(calc(var(--px)*14px),0);transition:transform .6s ease-out}
+  .hero-seal{transform:rotate(-2deg) translate(calc(var(--px)*-8px),calc(var(--py)*6px));transition:transform .6s ease-out}
+  .season-layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+  .season-layer.on{opacity:1}
+  .season-bar{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:baseline;padding:18px 0 4px}
+  .season-bar .sb-label{font-size:.66rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3)}
+  .season-btn{border:none;border-bottom:2px solid transparent;background:transparent;color:var(--ink-3);cursor:pointer;
+    font-family:var(--serif);font-size:1.02rem;font-weight:600;padding:8px 2px;min-height:42px}
+  .season-btn:hover{color:var(--ink)}
+  .season-btn.on{color:var(--season);border-bottom-color:var(--season)}
+  .season-caption{font-family:var(--serif);color:var(--ink-2);font-size:.95rem;margin-left:auto}
+  .drift{animation:drift 9s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+  /* constraints screen */
+  .screen-constraints .controls{position:static;border-right:none;padding-right:0;max-width:880px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  .screen-constraints .controls>.step-marker,.screen-constraints .controls>h3,
+  .screen-constraints .controls>.small,.screen-constraints .controls>.tiny,
+  .screen-constraints .controls>.field-wide,.screen-constraints .controls>details{grid-column:1/-1}
+  .choice-summary{grid-column:1/-1;border-top:2px solid var(--ink);margin-top:38px;padding-top:18px}
+  .choice-summary h4{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--pine);margin:0 0 8px}
+  .choice-summary p{margin:0;font-family:var(--serif);font-size:1.05rem;line-height:1.9;color:var(--ink)}
+  /* ranking living data */
+  .rank-wrap{max-width:1080px;margin:0 auto}
+  .card{position:relative;cursor:pointer}
+  .card:hover h4{color:var(--pine)}
+  .card.vetoed .card-main{opacity:.62}
+  .seal-mark{position:absolute;right:118px;top:34px;z-index:2;background:var(--seal);color:#f8f1e0;
+    font-family:var(--serif);font-weight:600;font-size:.95rem;letter-spacing:.34em;padding:9px 7px 8px 12px;
+    writing-mode:vertical-rl;transform:rotate(3deg);pointer-events:none}
+  .card .open-hint{margin:16px 0 0 172px;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--pine)}
+  .card .open-hint::after{content:"  →"}
+  /* concept detail */
+  .concept-wrap{max-width:1080px;margin:0 auto}
+  .concept-hero{display:grid;grid-template-columns:200px 1fr 170px;gap:44px;align-items:start;border-top:2px solid var(--ink);padding-top:36px}
+  .concept-motif{width:190px;height:190px;border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .concept-motif svg{width:118px;height:118px}
+  .concept-hero h2{font-size:clamp(2rem,4vw,3.1rem)}
+  .concept-score{text-align:right}
+  .concept-score .num{font-family:var(--display);font-size:4.6rem;line-height:.95;color:var(--pine)}
+  .concept-body{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;margin-top:52px}
+  .concept-body h3{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--pine);margin:0 0 20px}
+  .concept-notes p{font-size:1rem;line-height:1.95;color:var(--ink-2);margin:0 0 26px}
+  .concept-notes b.lab{display:block;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--pine);margin-bottom:6px}
+  .bar-fill{width:0;transition:width .9s cubic-bezier(.22,.8,.3,1)}
+  /* product line assemble */
+  .screen.active .line-card{animation:assemble .8s cubic-bezier(.22,.8,.3,1) both}
+  .screen.active .line-card:nth-child(2){animation-delay:.14s}
+  .screen.active .line-card:nth-child(3){animation-delay:.28s}
+  @keyframes assemble{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .shelf{height:2px;background:var(--ink);margin-top:6px}
+  /* research data moment */
+  .data-moment{margin:64px 0 8px;border-top:2px solid var(--ink);padding-top:28px}
+  .data-moment h3{font-size:1.5rem;margin-bottom:8px}
+  .dm-row{display:grid;grid-template-columns:250px 1fr 64px;gap:22px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line-2)}
+  .dm-row .dm-lab{font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
+  .dm-track{height:10px;background:var(--line-2);position:relative;overflow:hidden}
+  .dm-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--pine);transition:width 1.2s cubic-bezier(.22,.8,.3,1)}
+  .dm-row.alt .dm-fill{background:var(--ink)}
+  .data-moment.in .dm-fill{width:var(--w)}
+  .dm-num{font-family:var(--display);font-size:1.7rem;color:var(--pine);text-align:right}
+  .price-scale{margin-top:34px}
+  .ps-track{position:relative;height:2px;background:var(--line);margin:26px 0 12px}
+  .ps-core{position:absolute;top:-5px;height:12px;background:var(--pine);width:0;transition:width 1.2s cubic-bezier(.22,.8,.3,1) .2s}
+  .data-moment.in .ps-core{width:var(--w)}
+  .ps-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-3);letter-spacing:.06em}
+  .ps-core-lab{color:var(--pine);font-weight:700}
+  /* scroll reveal — 移步换景 */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:920px){
+    .screen-constraints .controls{grid-template-columns:1fr}
+    .concept-hero{grid-template-columns:1fr;gap:26px}
+    .concept-motif{width:140px;height:140px}.concept-motif svg{width:88px;height:88px}
+    .concept-score{text-align:left}
+    .concept-body{grid-template-columns:1fr;gap:44px}
+    .seal-mark{right:96px}
+    .journey-index{gap:2px 16px}
+    .journey-index button{font-size:.64rem;letter-spacing:.08em}
+  }
+  @media (max-width:560px){
+    .card .open-hint{margin-left:0}
+    .seal-mark{right:78px;top:22px;font-size:.8rem}
+    .dm-row{grid-template-columns:118px 1fr 44px;gap:12px}
+    .dm-row .dm-lab{font-size:.92rem}
+    .screen-nav .btn{flex:1;text-align:center}
+    .start-actions .btn{flex:1;text-align:center}
+    .season-caption{margin-left:0;width:100%}
+    .card-main{grid-template-columns:42px minmax(0,1fr);gap:8px 14px}
+    .score-box{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+    .score-box .num{font-size:2.2rem}
+    .score-box .of{margin-top:0}
+    .verdict{margin-top:0}
+    .price-line{margin-top:0}
+    .seal-mark{right:6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .screen.active,.screen.active .line-card,.drift{animation:none!important}
+    .reveal{opacity:1;transform:none;transition:none}
+    .season-layer,.bar-fill,.dm-fill,.ps-core{transition:none}
+    .moon-gate,.big-char,.lattice-strip,.water-lines,.hero-seal{transform:none;transition:none}
+    .hero-seal{transform:rotate(-2deg)}
+  }
+
 </style>
 </head>
 <body>
@@ -473,18 +609,20 @@
     </div>
     <p class="tb-note" data-i18n="fxNoteShort">Prices are China-market demo prices in CNY, converted at fixed indicative rates — not live FX.</p>
   </div>
+  <div class="wrap"><nav class="journey-index" id="journey-index" aria-label="Journey"></nav></div>
 </div>
 
 <!-- ================= Hero: positioning + demo case ================= -->
-<header class="hero">
+<main class="wrap" id="app">
+<section class="screen screen-start hero" data-screen="start" data-season="3" id="hero">
   <div class="wrap">
     <div class="hero-in">
       <div>
         <div class="kicker" data-i18n="kicker">CULTURAL PRODUCT DECISION TOOL · PROTOTYPE V1</div>
-        <h1 data-i18n="heroTitle">Culture-to-Product Lab<span class="en">Wenchuang · Cultural-Creative Products</span></h1>
+        <h1 data-i18n="heroTitle">Culture-to-Product Lab<span class="en">Cultural-Creative Products &amp; Museum Merchandise</span></h1>
         <p class="lede" data-i18n="lede">Cultural product development rarely lacks ideas. The hard part is judgement: <strong>which cultural element is worth making, in what category, at what price, and without ending up with dead stock.</strong> This tool structures cultural meaning, user context, pricing, production feasibility and risk, so small museums, exhibition teams, independent cultural brands and IP merchandise developers can work it through before prototyping or committing to inventory. It is not an AI image generator, and AI is not the final judge.</p>
         <div class="demo-tag">
-          <span data-i18n="demoTag1">Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> 《借景：江南园林的植物与四季》 (fictional exhibition; 借景 is borrowed scenery, jiejing — the vermilion seal in the composition)</span>
+          <span data-i18n="demoTag1">Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> (a fictional exhibition). “Borrowed scenery” — <i>jiejing</i> — is the classical garden principle of framing a distant view as part of the garden; the vermilion seal in the composition carries the two characters.</span>
           <span data-i18n="demoTag2">Core elements: openwork (lattice) windows · moon gates · winding covered corridors · Taihu stone · seasonal plants</span>
         </div>
         <div class="honest" data-i18n="honest"><b>Up front:</b> the scores on this page are <b>hypotheses built from research into 30 real cases; they have not yet been validated with users.</b> The validation survey is designed but not yet fielded. Rankings are for discussion and calibration, not market conclusions.</div>
@@ -503,10 +641,31 @@
             </g>
             <circle cx="252" cy="52" r="4" fill="var(--seal)"/>
           </svg>
+          <svg class="season-layer" data-season-layer="0" viewBox="0 0 320 320" fill="none" stroke-linecap="round" aria-hidden="true">
+            <path d="M40 90 q90-40 170-18 q60 16 84-22" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M120 66 q10-26 34-34 M205 70 q22-18 48-14" stroke="var(--ink)" stroke-width="1.4"/>
+            <g fill="var(--season)" opacity=".85"><circle cx="86" cy="74" r="7"/><circle cx="128" cy="58" r="6"/><circle cx="158" cy="38" r="6"/><circle cx="212" cy="62" r="7"/><circle cx="252" cy="56" r="6"/><circle cx="288" cy="48" r="5"/></g>
+            <g fill="var(--paper)"><circle cx="86" cy="74" r="2.4"/><circle cx="212" cy="62" r="2.4"/></g>
+          </svg>
+          <svg class="season-layer" data-season-layer="1" viewBox="0 0 320 320" fill="none" stroke-linecap="round" aria-hidden="true">
+            <path d="M160 268 q-6-70 4-118 M118 268 q2-44 22-74 M206 268 q-4-40-24-66" stroke="var(--season)" stroke-width="1.8"/>
+            <path d="M164 150 q-34-8-44-42 q34-4 48 24 q10-30 44-32 q-6 38-48 50Z" fill="var(--season)" fill-opacity=".22" stroke="var(--season)" stroke-width="1.8"/>
+            <path d="M86 268 q34-26 74-8 q-30 22-74 8Z M238 268 q-30-24-64-10 q26 20 64 10Z" fill="var(--season)" fill-opacity=".18" stroke="var(--season)" stroke-width="1.6"/>
+          </svg>
+          <svg class="season-layer" data-season-layer="2" viewBox="0 0 320 320" fill="none" stroke-linecap="round" aria-hidden="true">
+            <path d="M52 70 q110-34 216 6" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M110 58 q6 26-6 44 M196 54 q10 24 2 46 M252 66 q4 22-8 38" stroke="var(--season)" stroke-width="1.4"/>
+            <g fill="var(--season)"><circle cx="100" cy="106" r="4"/><circle cx="112" cy="114" r="3.4"/><circle cx="94" cy="118" r="3"/><circle cx="196" cy="104" r="4"/><circle cx="208" cy="112" r="3.4"/><circle cx="190" cy="116" r="3"/><circle cx="242" cy="108" r="3.6"/><circle cx="252" cy="118" r="3"/></g>
+            <path d="M70 150 q18-14 36-6 q-14 16-36 6Z M226 150 q20-12 36-2 q-16 14-36 2Z" fill="var(--season)" fill-opacity=".2" stroke="var(--season)"/>
+          </svg>
+          <svg class="season-layer" data-season-layer="3" viewBox="0 0 320 320" fill="none" stroke-linecap="round" aria-hidden="true">
+            <path d="M96 300 V70 M96 140 h-14 M96 210 h-14 M132 300 V44 M132 120 h-14 M132 196 h-14 M228 300 V88 M228 160 h-14" stroke="var(--season)" stroke-width="2.4"/>
+            <path d="M96 96 q-34-20-58-12 q22 24 58 12Z M132 74 q36-22 62-12 q-24 26-62 12Z M228 118 q34-18 56-8 q-22 22-56 8Z" fill="var(--season)" fill-opacity=".2" stroke="var(--season)" stroke-width="1.6"/>
+          </svg>
         </div>
         <div class="big-char">借<span class="dot">景</span></div>
-        <div class="hero-vertical">江南园林 · 植物与四季</div>
-        <div class="lattice-strip"></div>
+        <div class="hero-vertical" data-i18n="heroVertical">Borrowed Scenery</div>
+        <div class="lattice-strip drift"></div>
         <div class="hero-seal">借景</div>
         <svg class="water-lines" viewBox="0 0 300 44" fill="none" aria-hidden="true">
           <path d="M30 4 H270 M70 14 H250 M16 24 H210 M96 34 H286 M140 42 H230" stroke="var(--ink-3)" stroke-width="1" opacity=".65"/>
@@ -517,27 +676,30 @@
     <div class="hero-stats">
       <div><b>30</b><span data-i18n="stat1">real cultural-product cases researched</span></div>
       <div><b>12</b><span data-i18n="stat2">candidate product concepts</span></div>
-      <div><b>10</b><span data-i18n="stat3">scoring dimensions (incl. veto rules)</span></div>
+      <div><b>10</b><span data-i18n="stat3">scoring dimensions (including veto gates)</span></div>
       <div><b>3</b><span data-i18n="stat4">price tiers, {29-249}</span></div>
     </div>
-    <nav class="journey" aria-label="Steps">
-      <a href="#step-constraints"><span>01</span><em data-i18n="journey1">Set constraints</em></a>
-      <a href="#step-ranking"><span>02</span><em data-i18n="journey2">See the ranking, and why</em></a>
-      <a href="#step-ranking"><span>03</span><em data-i18n="journey3">Inspect one concept's evidence</em></a>
-      <a href="#step-line"><span>04</span><em data-i18n="journey4">Get the product line &amp; decision card</em></a>
-      <a href="#step-method"><span>05</span><em data-i18n="journey5">Method &amp; research</em></a>
-    </nav>
+    <div class="season-bar" role="group" aria-label="Seasons">
+      <span class="sb-label" data-i18n="seasonLabel">Four seasons</span>
+      <button type="button" class="season-btn" data-season-btn="0" data-i18n="seasonSpring">Spring</button>
+      <button type="button" class="season-btn" data-season-btn="1" data-i18n="seasonSummer">Summer</button>
+      <button type="button" class="season-btn" data-season-btn="2" data-i18n="seasonAutumn">Autumn</button>
+      <button type="button" class="season-btn" data-season-btn="3" data-i18n="seasonWinter">Winter</button>
+      <span class="season-caption" id="season-caption"></span>
+    </div>
+    <div class="start-actions">
+      <button type="button" class="btn big" data-go="constraints" data-i18n="startDecision">Start a decision →</button>
+      <button type="button" class="btn big ghost" data-go="method" data-i18n="viewMethod">Method &amp; research</button>
+      <span class="start-hint" data-i18n="startHint">Five steps, about two minutes. Change your mind at any point — the ranking follows.</span>
+    </div>
   </div>
-</header>
-
-<main class="wrap">
+</section>
 
   <!-- ================= Decision bench ================= -->
-  <section aria-labelledby="bench-title">
+  <section class="screen screen-constraints" data-screen="constraints" aria-labelledby="bench-title">
     <div class="sec-head"><span class="no" data-i18n="benchNo">01</span><h2 id="bench-title" data-i18n="benchTitle">Decision bench</h2></div>
-    <p class="sec-sub" data-i18n="benchSub">Work through the steps: set constraints (01), read the ranking (02), inspect evidence (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk triggers a veto: however high its total, it can only be “conditionally retained”.</p>
+    <p class="sec-sub" data-i18n="benchSub">Work through the steps: set constraints (01), read the ranking (02), inspect evidence (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk trips the veto gate: however high its total, it can only be “conditionally retained”.</p>
 
-    <div class="bench">
       <!-- Left: inputs & controls -->
       <aside class="panel controls" id="step-constraints" aria-label="Inputs and controls">
         <p class="step-marker" data-i18n="marker1">Step 01 · Set constraints</p>
@@ -575,7 +737,7 @@
         </div>
         <p class="tiny" style="margin:8px 0 0" data-i18n="controlsNote">Audience, price and channel tag the concepts that fit; they do not change model scores. Constraints and weights are what actually move the ranking.</p>
 
-        <div class="field">
+        <div class="field field-wide">
           <label data-i18n="constraintsLabel">Production constraints (switching one on excludes related concepts)</label>
           <div class="toggles">
             <label class="toggle" id="tg-no-elec-wrap">
@@ -593,7 +755,7 @@
           </div>
         </div>
 
-        <div class="field">
+        <div class="field field-wide">
           <label data-i18n="presetsLabel">Weight presets</label>
           <div class="presets" id="presets"></div>
         </div>
@@ -601,12 +763,19 @@
         <details class="weights" id="weights-box">
           <summary data-i18n="weightsSummary">Adjust the 10 dimension weights</summary>
           <div id="weight-rows"></div>
-          <p class="w-note" data-i18n="weightsNote">Sliders are raw weights; the percentage is the normalised weight actually used (totalling 100%). The v1 defaults come from the 30-case research: cultural recognisability and structural translation weigh most; production and risk act mainly as vetoes.</p>
+          <p class="w-note" data-i18n="weightsNote">Sliders are raw weights; the percentage is the normalised weight actually used (totalling 100%). The v1 defaults come from the 30-case research: cultural recognisability and structural translation weigh most; production and risk act mainly as veto gates.</p>
         </details>
+        <div class="choice-summary"><h4 data-i18n="summaryTitle">Your current brief</h4><p id="choice-summary"></p></div>
       </aside>
+    <nav class="screen-nav">
+      <button type="button" class="btn ghost" data-go="start" data-i18n="backStart">← Entrance</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" data-go="ranking" data-i18n="toRanking">See the ranking →</button>
+    </nav>
+  </section>
+  <section class="screen" data-screen="ranking" aria-label="Ranking">
+    <div class="rank-wrap">
 
-      <!-- Right: product line + ranking -->
-      <div>
         <div class="rank-head" id="step-ranking">
           <div>
             <p class="step-marker" data-i18n="marker2">Step 02 · Ranked concepts — and why</p>
@@ -617,12 +786,23 @@
         </div>
         <div class="cards" id="cards"></div>
         <div id="excluded-zone"></div>
+    <nav class="screen-nav">
+      <button type="button" class="btn ghost" data-go="constraints" data-i18n="backConstraints">← Adjust constraints</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" data-go="line" data-i18n="toLine">Product line →</button>
+    </nav>
+    </div>
+  </section>
+  <section class="screen" data-screen="concept" aria-label="Concept">
+    <div class="concept-wrap" id="concept-detail"></div>
+  </section>
+  <section class="screen" data-screen="line" aria-label="Product line">
         <div class="panel line-panel" id="step-line">
           <div class="line-head">
             <div>
               <p class="step-marker" data-i18n="marker4">Step 04 · Product line &amp; decision card</p>
               <h3 data-i18n="lineTitle">Recommended product line</h3>
-              <p class="small" style="margin:2px 0 0" data-i18n="lineSub">Each price tier takes its highest-scoring concept that is neither vetoed nor excluded by constraints, updating live with weights and constraints.</p>
+              <p class="small" style="margin:2px 0 0" data-i18n="lineSub">Each price tier takes its highest-scoring concept that is neither held by the veto gate nor excluded by constraints, updating live with weights and constraints.</p>
             </div>
             <div class="line-actions">
               <button class="btn ghost" id="copy-summary" type="button" data-i18n="copyBtn">Copy decision summary</button>
@@ -630,13 +810,19 @@
             </div>
           </div>
           <div class="line-grid" id="line-grid"></div>
+          <div class="shelf" aria-hidden="true"></div>
           <p class="line-foot" id="line-foot"></p>
         </div>
-      </div>
-    </div>
+    <nav class="screen-nav">
+      <button type="button" class="btn ghost" data-go="ranking" data-i18n="backRanking">← Back to ranking</button>
+      <button type="button" class="btn ghost" data-go="method" data-i18n="viewMethod">Method &amp; research</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" data-go="constraints" data-i18n="restartDecision">Start another decision →</button>
+    </nav>
   </section>
 
   <!-- ================= Research insights ================= -->
+  <section class="screen" data-screen="method" aria-label="Method and research">
   <section aria-labelledby="research-title" id="step-method">
     <div class="sec-head"><span class="no" data-i18n="researchNo">02</span><h2 id="research-title" data-i18n="researchTitle">Insights from 30 cases</h2></div>
     <p class="sec-sub" data-i18n="researchSub">The scoring model is not guesswork. First, 30 real products from museums, gardens, botanic gardens and IP merchandise were researched (five in each of six categories, every product verified to exist; prices verified for 17, with nothing invented to fill the gaps). The findings were then turned into dimensions and weights.</p>
@@ -657,6 +843,18 @@
         <h3 data-i18n="ins3Title">Scarcity comes from story</h3>
         <p data-i18n="ins3Body">Nearly a decade spent conserving the Baohua magnolia, the wisteria planted by Wen Zhengming himself, Nanjing Hongshan Zoo’s “Dudu” — tying a product to one real plant or individual creates a story that cannot be copied. Together with ritual design such as stamp passports, these form the other strong translation paths.</p>
       </article>
+    </div>
+
+    <div class="data-moment" id="data-moment">
+      <h3 data-i18n="dmTitle">Homogenisation, made visible</h3>
+      <p class="small" style="margin:0" data-i18n="dmBody">Across the 30 cases, two default categories keep recurring. Everything else is spread across magnets, plush, stationery, fragrance, blind boxes and homeware — which is exactly why the model rewards structural translation over a swapped pattern.</p>
+      <div class="dm-row"><span class="dm-lab" data-i18n="dmMagnets">Fridge magnets</span><span class="dm-track"><span class="dm-fill" style="--w:100%"></span></span><span class="dm-num">×6</span></div>
+      <div class="dm-row alt"><span class="dm-lab" data-i18n="dmPlush">Plush toys</span><span class="dm-track"><span class="dm-fill" style="--w:83%"></span></span><span class="dm-num">×5</span></div>
+      <div class="price-scale">
+        <p class="small" style="margin:0"><span class="ps-core-lab" data-i18n="dmCoreLab">Core price band</span> <span data-i18n="dmCoreNote">within the full verified range — the three tiers sit inside it, not at the extremes.</span></p>
+        <div class="ps-track"><span class="ps-core" style="left:4%;--w:17%"></span></div>
+        <div class="ps-labels"><span data-price="19-19"></span><span class="ps-core-lab" data-price="40-129"></span><span data-price="550-550"></span></div>
+      </div>
     </div>
 
     <div class="panel price-panel">
@@ -693,7 +891,7 @@
       </article>
       <article class="step">
         <div class="no" data-i18n="step2No">2</div><h3 data-i18n="step2Title">Scoring model v1</h3>
-        <p data-i18n="step2Body">Ten weighted dimensions, with production feasibility and low risk set as vetoes. Twelve Borrowed Scenery concepts were scored: Moon-Gate Bookends lead at 90.0, while the lattice-window lamp’s 84.4 is stopped by the veto.</p>
+        <p data-i18n="step2Body">Ten weighted dimensions, with production feasibility and low risk set as veto gates. Twelve Borrowed Scenery concepts were scored: Moon-Gate Bookends lead at 90.0, while the lattice-window lamp’s 84.4 is stopped by the veto gate.</p>
       </article>
       <article class="step">
         <div class="no" data-i18n="step3No">3</div><h3 data-i18n="step3Title">Web prototype (this page)</h3>
@@ -711,7 +909,7 @@
         <ul>
           <li data-i18n="val1">If neither of the model’s top two makes users’ top three → down-weight “structural translation / cultural recognisability” and record why;</li>
           <li data-i18n="val2">Purchase-intent average ≥4 and median acceptable price inside the recommended band → enters the first product line;</li>
-          <li data-i18n="val3">If the lattice-window lamp is most loved but cannot support {199-249} → the veto stands (liking ≠ worth making);</li>
+          <li data-i18n="val3">If the lattice-window lamp is most loved but cannot support {199-249} → the veto gate stays shut (liking ≠ worth making);</li>
           <li data-i18n="val4">Concepts with cultural-origin recognition below 50% → recognisability score cut; no rescuing it with copywriting.</li>
         </ul>
       </div>
@@ -725,14 +923,19 @@
       </div>
     </div>
   </section>
-</main>
-
 <footer>
   <div class="wrap">
     <p class="sig" data-i18n="footerSig">“I’m not a product person who relies on bursts of inspiration. I’m better at finding a problem, breaking it down, and moving an idea step by step into something real.”</p>
-    <p data-i18n="footerBody">Culture-to-Product Lab · Dandan Lu （陆丹丹） — landscape architecture and information systems background; a research-led product person. The demo exhibition is fictional, and concepts and scores are v1 hypotheses awaiting user validation. Prices are China-market demo prices in CNY, converted at fixed indicative rates when another currency is selected. This page is a single-file static prototype with no backend or external dependencies, deployable directly to GitHub Pages.</p>
+    <p data-i18n="footerBody">Culture-to-Product Lab · Dandan Lu — landscape architecture and information systems background; a research-led product person. The demo exhibition is fictional, and concepts and scores are v1 hypotheses awaiting user validation. Prices are China-market demo prices in CNY, converted at fixed indicative rates when another currency is selected. This page is a single-file static prototype with no backend or external dependencies, deployable directly to GitHub Pages.</p>
   </div>
 </footer>
+    <nav class="screen-nav">
+      <button type="button" class="btn ghost" data-go="start" data-i18n="backStart">← Entrance</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" data-go="constraints" data-i18n="startDecision">Start a decision →</button>
+    </nav>
+  </section>
+</main>
 
 <script>
 /* ================================================================
@@ -765,20 +968,20 @@ en: {
   topLang:"Language", topCurrency:"Currency",
   fxNoteShort:"Prices are China-market demo prices in CNY, converted at fixed indicative rates — not live FX.",
   kicker:"CULTURAL PRODUCT DECISION TOOL · PROTOTYPE V1",
-  heroTitle:'Culture-to-Product Lab<span class="en">Wenchuang · Cultural-Creative Products</span>',
+  heroTitle:'Culture-to-Product Lab<span class="en">Cultural-Creative Products &amp; Museum Merchandise</span>',
   lede:"Cultural product development rarely lacks ideas. The hard part is judgement: <strong>which cultural element is worth making, in what category, at what price, and without ending up with dead stock.</strong> This tool structures cultural meaning, user context, pricing, production feasibility and risk, so small museums, exhibition teams, independent cultural brands and IP merchandise developers can work it through before prototyping or committing to inventory. It is not an AI image generator, and AI is not the final judge.",
-  demoTag1:"Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> 《借景：江南园林的植物与四季》 (fictional exhibition; 借景 is borrowed scenery, jiejing — the vermilion seal in the composition)",
+  demoTag1:"Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> (a fictional exhibition). “Borrowed scenery” — <i>jiejing</i> — is the classical garden principle of framing a distant view as part of the garden; the vermilion seal in the composition carries the two characters.",
   demoTag2:"Core elements: openwork (lattice) windows · moon gates · winding covered corridors · Taihu stone · seasonal plants",
   honest:"<b>Up front:</b> the scores on this page are <b>hypotheses built from research into 30 real cases; they have not yet been validated with users.</b> The validation survey is designed but not yet fielded. Rankings are for discussion and calibration, not market conclusions.",
   stat1:"real cultural-product cases researched", stat2:"candidate product concepts",
-  stat3:"scoring dimensions (incl. veto rules)", stat4:"price tiers, {29-249}",
+  stat3:"scoring dimensions (including veto gates)", stat4:"price tiers, {29-249}",
   benchNo:"Steps 01–04", benchTitle:"Decision bench",
   journey1:"Set constraints", journey2:"See the ranking, and why", journey3:"Inspect one concept's evidence",
   journey4:"Get the product line & decision card", journey5:"Method & research",
   marker1:"Step 01 · Set constraints", marker2:"Step 02 · Ranked concepts — and why",
   marker3:"Step 03 · Open any concept to inspect its dimension-by-dimension evidence and next validation step.",
   marker4:"Step 04 · Product line & decision card",
-  benchSub:"Work through the steps: set constraints (01), read the ranking (02), inspect evidence (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk triggers a veto: however high its total, it can only be “conditionally retained”.",
+  benchSub:"Work through the steps: set constraints (01), read the ranking (02), inspect evidence (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk trips the veto gate: however high its total, it can only be “conditionally retained”.",
   controlsTitle:"Inputs",
   controlsSub:"The exhibition theme is locked to the Borrowed Scenery demo case; everything below is adjustable.",
   audienceLabel:"Target audience", audAll:"Balanced (no single audience)",
@@ -794,9 +997,9 @@ en: {
   tgLive:"No living plants", tgLiveSmall:"Excludes the ancient-tree gift box and moss kit",
   tgStock:"Low inventory risk first", tgStockSmall:"Excludes concepts scoring 3 or below on low risk",
   presetsLabel:"Weight presets", weightsSummary:"Adjust the 10 dimension weights",
-  weightsNote:"Sliders are raw weights; the percentage is the normalised weight actually used (totalling 100%). The v1 defaults come from the 30-case research: cultural recognisability and structural translation weigh most; production and risk act mainly as vetoes.",
+  weightsNote:"Sliders are raw weights; the percentage is the normalised weight actually used (totalling 100%). The v1 defaults come from the 30-case research: cultural recognisability and structural translation weigh most; production and risk act mainly as veto gates.",
   lineTitle:"Recommended product line",
-  lineSub:"Each price tier takes its highest-scoring concept that is neither vetoed nor excluded by constraints, updating live with weights and constraints.",
+  lineSub:"Each price tier takes its highest-scoring concept that is neither held by the veto gate nor excluded by constraints, updating live with weights and constraints.",
   copyBtn:"Copy decision summary", downloadBtn:"Download decision card (.md)",
   rankTitle:"Ranking of the 12 candidate concepts",
   researchNo:"Step 05 · Credibility", researchTitle:"Insights from 30 cases",
@@ -827,7 +1030,7 @@ en: {
   step1No:"1", step1Title:"Case research",
   step1Body:"30 real cultural products, recording category, price, materials, setting, cultural element and channel; the homogenisation problem and six translation methods were drawn from them.",
   step2No:"2", step2Title:"Scoring model v1",
-  step2Body:"Ten weighted dimensions, with production feasibility and low risk set as vetoes. Twelve Borrowed Scenery concepts were scored: Moon-Gate Bookends lead at 90.0, while the lattice-window lamp’s 84.4 is stopped by the veto.",
+  step2Body:"Ten weighted dimensions, with production feasibility and low risk set as veto gates. Twelve Borrowed Scenery concepts were scored: Moon-Gate Bookends lead at 90.0, while the lattice-window lamp’s 84.4 is stopped by the veto gate.",
   step3No:"3", step3Title:"Web prototype (this page)",
   step3Body:"Research, concepts and model turned into a tool with adjustable weights and constraints, live re-ranking, and a three-tier product-line recommendation.",
   step4No:"4", step4Title:"User validation · deferred",
@@ -835,7 +1038,7 @@ en: {
   valTitle:"What validation will test (pre-registered rules)",
   val1:"If neither of the model’s top two makes users’ top three → down-weight “structural translation / cultural recognisability” and record why;",
   val2:"Purchase-intent average ≥4 and median acceptable price inside the recommended band → enters the first product line;",
-  val3:"If the lattice-window lamp is most loved but cannot support {199-249} → the veto stands (liking ≠ worth making);",
+  val3:"If the lattice-window lamp is most loved but cannot support {199-249} → the veto gate stays shut (liking ≠ worth making);",
   val4:"Concepts with cultural-origin recognition below 50% → recognisability score cut; no rescuing it with copywriting.",
   attrTitle:"Contribution & attribution",
   attr1:"<b>Dandan Lu is responsible for:</b> cultural research, defining the user problem, category research, scoring dimensions and weights, aesthetic judgement, testing and iteration;",
@@ -850,17 +1053,43 @@ en: {
   of100:"/ 100", expandOpen:"Hide dimension detail", expandClosed:"View dimension detail & next validation step",
   weightWord:"weight", excludedHead:"Excluded by current constraints (scores still shown for reference)",
   noPickTitle:"No concept available",
-  noPickBody:"Under the current constraints, every concept in this tier is vetoed or excluded. Relax a constraint or adjust the weights.",
+  noPickBody:"Under the current constraints, every concept in this tier is held by the veto gate or excluded. Relax a constraint or adjust the weights.",
   lineFootDefault:"The v1 default line is: entry — Winding Covered Corridor Stamp Scroll {29-49} · core — Moon-Gate Bookends {69-129} · gift — Borrowed-Scenery Desktop Screen {199-249}.",
-  lineFootVeto:" Note: {name} ({score}) ranks highly but triggers the production/risk veto, so it stays out of the product line.",
+  lineFootVeto:" Note: {name} ({score}) ranks highly but trips the production/risk veto gate, so it stays out of the product line.",
   rankNote:"{active} concepts ranked under the current weights{excluded}. Scores are hypotheses, awaiting user validation.",
   rankNoteExcluded:", {n} excluded by constraints",
-  verdictVeto:"Conditionally retained (veto triggered)", verdictPriority:"Validate first",
+  verdictVeto:"Conditionally retained (veto gate)", verdictPriority:"Validate first",
   verdictWatch:"Keep under review", verdictHold:"On hold",
   exclElectronics:"Excluded · contains electronics", exclLive:"Excluded · contains living plants",
   exclLowRisk:"Excluded · low-risk score ≤3",
   copied:"Copied ✓", copyFail:"Copy failed — use download instead",
-  bandEntry:"Entry", bandMain:"Core", bandGift:"Gift"
+  bandEntry:"Entry", bandMain:"Core", bandGift:"Gift",
+  navStart:"Entrance", navConstraints:"Constraints", navRanking:"Ranking", navConcept:"Concept",
+  navLine:"Product line", navMethod:"Method",
+  startDecision:"Start a decision →", viewMethod:"Method & research",
+  startHint:"Five steps, about two minutes. Change your mind at any point — the ranking follows.",
+  backStart:"← Entrance", toRanking:"See the ranking →", backConstraints:"← Adjust constraints",
+  toLine:"Product line →", backRanking:"← Back to ranking", restartDecision:"Start another decision →",
+  prevConcept:"← Previous concept", nextConcept:"Next concept →",
+  seasonLabel:"Four seasons", seasonSpring:"Spring", seasonSummer:"Summer",
+  seasonAutumn:"Autumn", seasonWinter:"Winter",
+  seasonCap0:"Spring · plum blossom", seasonCap1:"Summer · lotus",
+  seasonCap2:"Autumn · osmanthus", seasonCap3:"Winter · bamboo",
+  summaryTitle:"Your current brief",
+  summaryTpl:"For {audience}, focused on {price}, sold through {channel}. {constraints} Weights: {preset}.",
+  summaryNoConstraints:"No production constraints switched on.",
+  summaryConstraints:"Constraints on: {list}.",
+  summaryCustomWeights:"custom (adjusted by hand)",
+  openEvidence:"Inspect the evidence",
+  holdSeal:"On hold",
+  detailDims:"Dimension by dimension", detailNotes:"Why it ranks here",
+  detailReason:"The case for it", detailRisk:"Main risk", detailNext:"Next validation step",
+  detailRank:"Ranked #{rank} of {total} under the current brief",
+  dmTitle:"Homogenisation, made visible",
+  dmBody:"Across the 30 cases, two default categories keep recurring. The rest is spread across stationery, fragrance, blind boxes and homeware — which is exactly why the model rewards structural translation over a swapped pattern.",
+  dmMagnets:"Fridge magnets", dmPlush:"Plush toys",
+  heroVertical:"Borrowed Scenery",
+  dmCoreLab:"Core price band", dmCoreNote:"within the full verified range — the three tiers sit inside it, not at the extremes."
 },
 zh: {
   docTitle:"Culture-to-Product Lab｜文化产品实验室",
@@ -962,7 +1191,33 @@ zh: {
   exclElectronics:"约束排除 · 含电子件", exclLive:"约束排除 · 含活体植物",
   exclLowRisk:"约束排除 · 低风险性 ≤3",
   copied:"已复制 ✓", copyFail:"复制失败，请用下载",
-  bandEntry:"入门款", bandMain:"主力款", bandGift:"礼品款"
+  bandEntry:"入门款", bandMain:"主力款", bandGift:"礼品款",
+  navStart:"入口", navConstraints:"设定约束", navRanking:"排名", navConcept:"概念详情",
+  navLine:"产品线", navMethod:"方法研究",
+  startDecision:"开始一次决策 →", viewMethod:"查看方法与研究",
+  startHint:"五步走完，约两分钟。任何一步改主意，排名都会跟着变。",
+  backStart:"← 回到入口", toRanking:"查看排名 →", backConstraints:"← 返回调整约束",
+  toLine:"查看产品线 →", backRanking:"← 返回排名", restartDecision:"再做一次决策 →",
+  prevConcept:"← 上一个概念", nextConcept:"下一个概念 →",
+  seasonLabel:"四季", seasonSpring:"春", seasonSummer:"夏",
+  seasonAutumn:"秋", seasonWinter:"冬",
+  seasonCap0:"春 · 梅", seasonCap1:"夏 · 荷",
+  seasonCap2:"秋 · 桂", seasonCap3:"冬 · 竹",
+  summaryTitle:"当前决策简报",
+  summaryTpl:"面向{audience}，侧重{price}，渠道为{channel}。{constraints}权重：{preset}。",
+  summaryNoConstraints:"未开启生产约束。",
+  summaryConstraints:"已开启约束：{list}。",
+  summaryCustomWeights:"自定义（手动调整）",
+  openEvidence:"查看证据详情",
+  holdSeal:"暂缓",
+  detailDims:"逐维度评分", detailNotes:"为什么排在这里",
+  detailReason:"入选理由", detailRisk:"主要风险", detailNext:"下一步验证",
+  detailRank:"当前简报下排名第 {rank} / {total}",
+  dmTitle:"同质化，一眼可见",
+  dmBody:"30 个案例里，两个默认品类反复出现；其余分散在文具、香氛、盲盒与家居中——这正是模型奖励结构转译、惩罚换图案的原因。",
+  dmMagnets:"冰箱贴", dmPlush:"毛绒玩具",
+  heroVertical:"江南园林 · 植物与四季",
+  dmCoreLab:"主力价格带", dmCoreNote:"位于已核实价格全距之内——三级梯度落在带内，而非两端。"
 }
 };
 
@@ -976,8 +1231,8 @@ var DIMENSIONS = [
   { key:"offsite",   weight:8,  en:"Narrative survival away from the original site",   zh:"离开原址后的叙事存活度" },
   { key:"pricefit",  weight:8,  en:"Price-band fit",                                   zh:"价格带契合度" },
   { key:"share",     weight:6,  en:"Shareability",                                     zh:"传播与分享性" },
-  { key:"production",weight:6,  en:"Production feasibility (veto)",                    zh:"生产可行性（否决项）" },
-  { key:"lowrisk",   weight:6,  en:"Low risk · inventory / IP / accuracy (veto)",      zh:"低风险性 · 库存/版权/准确性（否决项）" }
+  { key:"production",weight:6,  en:"Production feasibility (veto gate)",                    zh:"生产可行性（否决项）" },
+  { key:"lowrisk",   weight:6,  en:"Low risk · inventory / IP / accuracy (veto gate)",      zh:"低风险性 · 库存/版权/准确性（否决项）" }
 ];
 
 /* ---------- Weight presets ---------- */
@@ -1030,7 +1285,7 @@ var CONCEPTS = [
     reasonZh:"把漏窗纹样投射到墙面，光影本身就是框景，结构转译强。",
     riskEn:"Electronics, heat and maintenance risk are high, and it must avoid copying existing glowing-window novelty products.",
     riskZh:"电子件、发热与维护风险高，且须避开现成的流麻发光窗组合。",
-    nextEn:"First validate how much people want it and their price ceiling, then decide whether the electronics are worth prototyping. The veto stands until costs are controlled.",
+    nextEn:"First validate how much people want it and their price ceiling, then decide whether the electronics are worth prototyping. The veto gate stays shut until costs are controlled.",
     nextZh:"先验证用户想要的程度与价格上限，再决定是否投入电子方案打样；维持否决直到成本可控。" },
   { id:"taihu-rock-set", priceMin:69, priceMax:129, band:"main", motif:"stone",
     nameEn:"Taihu Stone Building Set", nameZh:"太湖石可拼搭摆件",
@@ -1147,7 +1402,7 @@ var CONCEPTS = [
     reasonZh:"动手组装过程有体验感，连接园林微缩景观。",
     riskEn:"Care failure, germination rates and seasonal limits directly damage the experience.",
     riskZh:"活体养护失败、发芽率与季节限制会直接伤害体验。",
-    nextEn:"Run a small-sample care-failure test first; if expectations cannot be managed, the veto stands.",
+    nextEn:"Run a small-sample care-failure test first; if expectations cannot be managed, the veto gate stays shut.",
     nextZh:"先做养护失败率小样本测试；预期管理做不到则维持否决。" }
 ];
 
@@ -1219,8 +1474,11 @@ var state = {
   preset: 0,
   audience: "all", priceFocus: "all", channel: "all",
   noElectronics: false, noLive: false, lowStock: false,
-  expanded: {}
+  expanded: {},
+  screen: "start", conceptId: null, season: 3
 };
+var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var prevScores = {};
 function t(key){ return I18N[state.lang][key] || I18N.en[key] || key; }
 function pick(obj, base){ return obj[base + (state.lang === "en" ? "En" : "Zh")]; }
 
@@ -1230,7 +1488,7 @@ function fmtPrice(cny){
   var v = Math.round(cny * cur.rate / cur.roundTo) * cur.roundTo;
   return cur.symbol + v.toLocaleString("en-AU");
 }
-function fmtRange(min, max){ return fmtPrice(min) + "–" + fmtPrice(max).replace(/^[^0-9]+/, ""); }
+function fmtRange(min, max){ return min === max ? fmtPrice(min) : fmtPrice(min) + "–" + fmtPrice(max).replace(/^[^0-9]+/, ""); }
 /* Replace {29-49} / {249} CNY tokens in a string with formatted prices. */
 function fillPrices(str){
   return String(str).replace(/\{(\d+)(?:-(\d+))?\}/g, function(m, a, b){
@@ -1366,7 +1624,8 @@ function cardHtml(row, rank, eff){
       '<span class="bv"><b>' + s + '</b>/5 · ' + t("weightWord") + ' ' + eff[i].toFixed(1) + '%</span>' +
       '<span class="bar-track"><span class="bar-fill' + (s <= 2 ? " low" : "") + '" style="width:' + (s / 5 * 100) + '%"></span></span></div>';
   }).join("");
-  return '<article class="card' + (rank <= 3 && !row.excluded ? " top" : "") + (row.excluded ? " excluded" : "") + '">' +
+  return '<article class="card' + (rank <= 3 && !row.excluded ? " top" : "") + (row.excluded ? " excluded" : "") + (isVetoed(c) ? " vetoed" : "") + '" data-card="' + c.id + '" tabindex="0" role="button" aria-label="' + conceptNamePlain(c) + '">' +
+    (isVetoed(c) ? '<span class="seal-mark" aria-hidden="true">' + t("holdSeal") + '</span>' : '') +
     '<div class="card-main">' +
       '<div class="rank-no">' + rank + '</div>' +
       '<div class="motif">' + motifSvg(c.motif) + '</div>' +
@@ -1383,22 +1642,23 @@ function cardHtml(row, rank, eff){
         '<p class="risk"><b>' + t("riskLabel") + '</b>' + fillPrices(pick(c, "risk")) + '</p>' +
       '</div>' +
       '<div class="score-box">' +
-        '<div class="num">' + row.total.toFixed(1) + '</div><div class="of">' + t("of100") + '</div>' +
+        '<div class="num" data-score="' + c.id + '" data-total="' + row.total + '">' + row.total.toFixed(1) + '</div><div class="of">' + t("of100") + '</div>' +
         '<span class="verdict ' + row.verdict.cls + '">' + row.verdict.label + '</span>' +
         '<div class="price-line">' + fmtRange(c.priceMin, c.priceMax) + '</div>' +
       '</div>' +
     '</div>' +
-    '<button type="button" class="expand-btn" data-expand="' + c.id + '" aria-expanded="' + open + '">' +
-      (open ? t("expandOpen") : t("expandClosed")) + '</button>' +
-    '<div class="detail"' + (open ? "" : " hidden") + '>' +
-      '<div class="bars">' + bars + '</div>' +
-      '<div class="next-step"><b>' + t("nextLabel") + '</b>' + fillPrices(pick(c, "next")) + '</div>' +
-    '</div>' +
+    '<div class="open-hint">' + t("openEvidence") + '</div>' +
   '</article>';
 }
 
 var currentLine = [];
 function renderResults(){
+  var flipFrom = {};
+  if (state.screen === "ranking" && !REDUCED) {
+    document.querySelectorAll("[data-card]").forEach(function(el){
+      flipFrom[el.getAttribute("data-card")] = el.getBoundingClientRect().top;
+    });
+  }
   var data = rankedConcepts();
   var eff = data.eff, rows = data.rows;
   var active = rows.filter(function(r){ return !r.excluded; });
@@ -1432,20 +1692,201 @@ function renderResults(){
       excluded.map(function(r, i){ return cardHtml(r, active.length + i + 1, eff); }).join("") + '</div>'
     : "";
 
-  document.querySelectorAll("[data-expand]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var id = btn.dataset.expand;
-      state.expanded[id] = !state.expanded[id];
-      renderResults();
+  document.querySelectorAll("[data-card]").forEach(function(el){
+    el.addEventListener("click", function(){ navigate("concept", el.getAttribute("data-card")); });
+    el.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate("concept", el.getAttribute("data-card")); }
+    });
+  });
+  /* FLIP: rows glide to their new rank so cause and effect are visible */
+  if (Object.keys(flipFrom).length) {
+    document.querySelectorAll("[data-card]").forEach(function(el){
+      var from = flipFrom[el.getAttribute("data-card")];
+      if (from == null) return;
+      var dy = from - el.getBoundingClientRect().top;
+      if (!dy) return;
+      el.style.transform = "translateY(" + dy + "px)";
+      el.style.transition = "none";
+      requestAnimationFrame(function(){
+        el.style.transition = "transform .7s cubic-bezier(.22,.8,.3,1)";
+        el.style.transform = "";
+        setTimeout(function(){ el.style.transition = ""; }, 760);
+      });
+    });
+  }
+  countScores();
+  renderSummary();
+  if (state.screen === "concept") renderConcept(false);
+}
+function countScores(){
+  document.querySelectorAll("[data-score]").forEach(function(el){
+    var id = el.getAttribute("data-score"), to = Number(el.getAttribute("data-total"));
+    var from = prevScores[id];
+    prevScores[id] = to;
+    if (REDUCED || from == null || from === to || state.screen !== "ranking") { el.textContent = to.toFixed(1); return; }
+    var t0 = null;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (from + (to - from) * e).toFixed(1);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+function renderSummary(){
+  var el = document.getElementById("choice-summary");
+  if (!el) return;
+  var aud = document.querySelector("#audience option[value='" + state.audience + "']");
+  var pri = document.querySelector("#priceFocus option[value='" + state.priceFocus + "']");
+  var cha = document.querySelector("#channel option[value='" + state.channel + "']");
+  var cons = [];
+  if (state.noElectronics) cons.push(t("tgElec"));
+  if (state.noLive) cons.push(t("tgLive"));
+  if (state.lowStock) cons.push(t("tgStock"));
+  el.textContent = fillPrices(t("summaryTpl")
+    .replace("{audience}", aud ? aud.textContent : "")
+    .replace("{price}", pri ? pri.textContent : "")
+    .replace("{channel}", cha ? cha.textContent : "")
+    .replace("{constraints}", cons.length ? t("summaryConstraints").replace("{list}", cons.join(state.lang === "en" ? ", " : "、")) : t("summaryNoConstraints"))
+    .replace("{preset}", state.preset >= 0 ? (state.lang === "en" ? PRESETS[state.preset].en : PRESETS[state.preset].zh) : t("summaryCustomWeights")));
+}
+function renderConcept(animateBars){
+  var data = rankedConcepts();
+  var rows = data.rows;
+  var idx = rows.findIndex(function(r){ return r.concept.id === state.conceptId; });
+  if (idx < 0) idx = 0;
+  var row = rows[idx], c = row.concept, eff = data.eff;
+  state.conceptId = c.id;
+  var bars = DIMENSIONS.map(function(d, i){
+    var sc = c.scores[i];
+    return '<div class="bar-row"><span class="bl">' + (state.lang === "en" ? d.en : d.zh) + '</span>' +
+      '<span class="bv"><b>' + sc + '</b>/5 · ' + t("weightWord") + ' ' + eff[i].toFixed(1) + '%</span>' +
+      '<span class="bar-track"><span class="bar-fill' + (sc <= 2 ? " low" : "") + '" data-w="' + (sc / 5 * 100) + '"></span></span></div>';
+  }).join("");
+  var prev = rows[(idx - 1 + rows.length) % rows.length].concept;
+  var next = rows[(idx + 1) % rows.length].concept;
+  document.getElementById("concept-detail").innerHTML =
+    '<p class="step-marker">' + t("marker3").split("·")[0] + '· ' + t("navConcept") + '</p>' +
+    '<div class="concept-hero">' +
+      '<div class="concept-motif">' + motifSvg(c.motif) + '</div>' +
+      '<div><h2>' + conceptNameHtml(c) + '</h2>' +
+        '<div class="meta"><span class="tag">' + pick(c, "element") + '</span>' +
+        '<span class="tag">' + pick(c, "category") + '</span>' +
+        '<span class="tag">' + pick(c, "translate") + '</span>' + fitTags(c) +
+        (row.excluded ? '<span class="tag warn">' + row.excluded + '</span>' : '') + '</div>' +
+        '<p class="small" style="margin:16px 0 0">' + t("detailRank").replace("{rank}", idx + 1).replace("{total}", rows.length) +
+        ' · ' + fmtRange(c.priceMin, c.priceMax) + '</p>' +
+        '<span class="verdict ' + row.verdict.cls + '">' + row.verdict.label + '</span>' +
+      '</div>' +
+      '<div class="concept-score"><div class="num">' + row.total.toFixed(1) + '</div><div class="of">' + t("of100") + '</div></div>' +
+    '</div>' +
+    '<div class="concept-body">' +
+      '<div><h3>' + t("detailDims") + '</h3><div class="bars" style="grid-template-columns:1fr">' + bars + '</div></div>' +
+      '<div class="concept-notes"><h3>' + t("detailNotes") + '</h3>' +
+        '<p><b class="lab">' + t("detailReason") + '</b>' + fillPrices(pick(c, "reason")) + '</p>' +
+        '<p><b class="lab">' + t("detailRisk") + '</b>' + fillPrices(pick(c, "risk")) + '</p>' +
+        '<p><b class="lab">' + t("detailNext") + '</b>' + fillPrices(pick(c, "next")) + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<nav class="screen-nav">' +
+      '<button type="button" class="btn ghost" data-go="ranking">' + t("backRanking") + '</button>' +
+      '<span class="spacer"></span>' +
+      '<button type="button" class="btn ghost" data-concept-go="' + prev.id + '">' + t("prevConcept") + '</button>' +
+      '<button type="button" class="btn primary" data-concept-go="' + next.id + '">' + t("nextConcept") + '</button>' +
+    '</nav>';
+  bindNavButtons(document.getElementById("concept-detail"));
+  requestAnimationFrame(function(){
+    document.querySelectorAll("#concept-detail .bar-fill").forEach(function(b){
+      b.style.width = b.getAttribute("data-w") + "%";
     });
   });
 }
 
 function renderAll(){
   renderStatic();
+  renderJourney();
+  renderSeason();
   renderPresets();
   renderWeightRows();
   renderResults();
+  if (state.screen === "concept") renderConcept(true);
+}
+var SCREENS = ["start","constraints","ranking","concept","line","method"];
+var NAV_KEYS = { start:"navStart", constraints:"navConstraints", ranking:"navRanking",
+  concept:"navConcept", line:"navLine", method:"navMethod" };
+function renderJourney(){
+  var nav = document.getElementById("journey-index");
+  nav.innerHTML = SCREENS.map(function(sc, i){
+    return '<button type="button" data-nav="' + sc + '"' + (state.screen === sc ? ' class="on" aria-current="step"' : '') +
+      '><span>' + (i) + '</span>' + t(NAV_KEYS[sc]) + '</button>';
+  }).join("");
+  nav.querySelectorAll("[data-nav]").forEach(function(b){
+    b.addEventListener("click", function(){ navigate(b.getAttribute("data-nav")); });
+  });
+}
+function showScreen(sc){
+  state.screen = sc;
+  document.querySelectorAll(".screen").forEach(function(el){
+    el.classList.toggle("active", el.getAttribute("data-screen") === sc);
+  });
+  renderJourney();
+  if (sc === "concept") renderConcept(true);
+  if (sc === "line") { /* restart shelf assembly */
+    var grid = document.getElementById("line-grid");
+    grid.querySelectorAll(".line-card").forEach(function(card){
+      card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+    });
+  }
+  window.scrollTo(0, 0);
+}
+function navigate(sc, conceptId){
+  if (conceptId) state.conceptId = conceptId;
+  var hash = sc === "concept" ? "#/concept/" + (state.conceptId || CONCEPTS[0].id) : "#/" + sc;
+  if (window.location.hash === hash) { applyRoute(); }
+  else window.location.hash = hash;
+}
+function applyRoute(){
+  var h = (window.location.hash || "").replace(/^#\//, "");
+  var parts = h.split("/");
+  var sc = SCREENS.indexOf(parts[0]) >= 0 ? parts[0] : "start";
+  if (sc === "concept" && parts[1]) state.conceptId = parts[1];
+  showScreen(sc);
+}
+function bindNavButtons(root){
+  (root || document).querySelectorAll("[data-go]").forEach(function(b){
+    if (b.dataset.bound) return; b.dataset.bound = "1";
+    b.addEventListener("click", function(){ navigate(b.getAttribute("data-go")); });
+  });
+  (root || document).querySelectorAll("[data-concept-go]").forEach(function(b){
+    b.addEventListener("click", function(){ navigate("concept", b.getAttribute("data-concept-go")); });
+  });
+}
+/* Seasons: plum / lotus / osmanthus / bamboo crossfade inside the moon gate */
+var seasonTimer = null;
+function renderSeason(){
+  var hero = document.getElementById("hero");
+  hero.setAttribute("data-season", state.season);
+  document.querySelectorAll("[data-season-layer]").forEach(function(el){
+    el.classList.toggle("on", Number(el.getAttribute("data-season-layer")) === state.season);
+  });
+  document.querySelectorAll("[data-season-btn]").forEach(function(b){
+    var on = Number(b.getAttribute("data-season-btn")) === state.season;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.getElementById("season-caption").textContent = t("seasonCap" + state.season);
+}
+function setSeason(i, manual){
+  state.season = i; renderSeason();
+  if (manual && seasonTimer) { clearInterval(seasonTimer); seasonTimer = null;
+    setTimeout(startSeasonCycle, 30000); }
+}
+function startSeasonCycle(){
+  if (REDUCED || seasonTimer) return;
+  seasonTimer = setInterval(function(){
+    if (state.screen === "start") setSeason((state.season + 1) % 4, false);
+  }, 6500);
 }
 
 /* ---------- Decision summary: copy / download (current language + currency) ---------- */
@@ -1456,7 +1897,7 @@ function summaryText(){
   var lines = [];
   lines.push(en ? "# Culture-to-Product Lab — Decision Card" : "# Culture-to-Product Lab 决策卡");
   lines.push(en
-    ? "Demo case: Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons 《借景：江南园林的植物与四季》 (fictional exhibition)"
+    ? "Demo case: Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons (fictional exhibition)"
     : "演示案例：《借景：江南园林的植物与四季》 Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons（虚构展览）");
   lines.push(en
     ? "Note: scores are hypotheses from 30-case research, not yet validated with users. Prices are China-market demo prices in CNY" +
@@ -1470,7 +1911,7 @@ function summaryText(){
     if (item.pick) lines.push("- " + role + (en ? ": " : "：") + conceptNamePlain(item.pick.concept) + " " +
       fmtRange(item.pick.concept.priceMin, item.pick.concept.priceMax) +
       " (" + item.pick.total.toFixed(1) + (en ? " pts) — " : " 分）— ") + fillPrices(pick(item.pick.concept, "reason")));
-    else lines.push("- " + role + (en ? ": no concept available (all vetoed/excluded under current constraints)" : "：暂无可选概念（约束下全部被否决/排除）"));
+    else lines.push("- " + role + (en ? ": no concept available (all held by the veto gate or excluded under the current constraints)" : "：暂无可选概念（约束下全部被否决/排除）"));
   });
   lines.push("");
   lines.push(en ? "## Top five" : "## 排名前五");
@@ -1490,7 +1931,7 @@ function summaryText(){
   lines.push("");
   lines.push((en ? "Production constraints: " : "生产约束：") + (cons.length ? cons.join(en ? ", " : "、") : (en ? "none" : "无")));
   lines.push(en
-    ? "Veto rule: production feasibility or low risk ≤2 → conditionally retained, kept out of the product line."
+    ? "Veto gate: production feasibility or low risk ≤2 → conditionally retained, kept out of the product line."
     : "否决规则：生产可行性或低风险性 ≤2 分 → 有条件保留，不进入产品线。");
   return lines.join("\n");
 }
@@ -1539,7 +1980,7 @@ bindToggle("tg-low-stock", "tg-low-stock-wrap", "lowStock");
 
 /* Keep the URL in sync (?lang=en&currency=AUD) so the link can go on a CV. */
 function syncUrl(){
-  try { window.history.replaceState(null, "", "?lang=" + state.lang + "&currency=" + state.currency); } catch (e) {}
+  try { window.history.replaceState(null, "", "?lang=" + state.lang + "&currency=" + state.currency + window.location.hash); } catch (e) {}
 }
 function setLanguage(lang){
   state.lang = lang;
@@ -1556,8 +1997,56 @@ document.getElementById("currency").addEventListener("change", function(){
   renderAll();
 });
 
-/* ---------- Init: weights open on desktop, collapsed on phones ---------- */
+/* ---------- Init ---------- */
+bindNavButtons(document);
+document.querySelectorAll("[data-season-btn]").forEach(function(b){
+  b.addEventListener("click", function(){ setSeason(Number(b.getAttribute("data-season-btn")), true); });
+});
+if (window.innerWidth > 920) document.getElementById("weights-box").open = true;
 renderAll();
+applyRoute();
+window.addEventListener("hashchange", applyRoute);
+startSeasonCycle();
+/* Gentle parallax: the view outside the gate drifts into the frame */
+(function(){
+  if (REDUCED) return;
+  var art = document.querySelector(".hero-art"), raf = null;
+  function set(px, py){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      art.style.setProperty("--px", px); art.style.setProperty("--py", py); raf = null;
+    });
+  }
+  document.getElementById("hero").addEventListener("mousemove", function(e){
+    set(((e.clientX / window.innerWidth) - .5).toFixed(3), ((e.clientY / window.innerHeight) - .5).toFixed(3));
+  });
+  window.addEventListener("scroll", function(){
+    if (state.screen === "start") set(0, Math.min(.6, window.scrollY / 900).toFixed(3));
+  }, { passive:true });
+})();
+/* Scroll narrative: sections reveal like changing views, step by step */
+(function(){
+  var targets = document.querySelectorAll(".sec-head,.insight,.step,.box,.price-panel,.data-moment,.translate-list li");
+  if (REDUCED || !("IntersectionObserver" in window)) {
+    targets.forEach(function(el){ el.classList.add("in"); });
+    var dm = document.getElementById("data-moment"); if (dm) dm.classList.add("in");
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold:.12 });
+  targets.forEach(function(el){ el.classList.add("reveal"); io.observe(el); });
+})();
+/* Keyboard: arrow keys walk the journey */
+document.addEventListener("keydown", function(e){
+  var tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "select" || tag === "textarea") return;
+  var i = SCREENS.indexOf(state.screen);
+  if (e.key === "ArrowRight" && i < SCREENS.length - 1) navigate(SCREENS[i + 1]);
+  if (e.key === "ArrowLeft" && i > 0) navigate(SCREENS[i - 1]);
+});
 </script>
 </body>
 </html>
