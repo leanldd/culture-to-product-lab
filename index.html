@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="Culture-to-Product Lab: a decision-support prototype that helps small museums, exhibition teams and independent cultural brands decide what a cultural element should become as a product. Demo: Borrowed Scenery — Jiangnan Gardens, Plants and the Four Seasons." />
 <link rel="icon" href="data:," />
-<title>Culture-to-Product Lab | 文化产品实验室</title>
+<title>Culture-to-Product Lab</title>
 <!--
   Culture-to-Product Lab — single-file static prototype / 单文件静态原型
   No backend, no build step, no external CDN / fonts / images / APIs.
@@ -15,32 +15,35 @@
   Currency selector converts from CNY base prices at fixed indicative
   demo rates (see CURRENCIES in the script); ?currency=AUD overrides.
   Deploys as-is to GitHub Pages (relative paths, repo sub-path safe).
+  Design: museum exhibition poster / editorial journal — rice paper, ink,
+  vermilion seal accent, hairline rules, oversized type, no cards/shadows.
   Structure: 1) styles  2) page skeleton  3) i18n + data  4) scoring/rendering
 -->
 <style>
-  /* ============ 1. Design tokens: ink green / warm paper / muted gold ============ */
+  /* ============ 1. Design tokens — colours taken from Suzhou gardens ============
+     粉墙 whitewashed garden walls (ground) · 黛瓦 dark grey roof tiles &
+     timber (text) · 石 stone grey (rules) · 松竹 pine/bamboo green (living
+     accent, used sparingly) · 水 water (reflection lines) · vermilion only
+     where a seal stamp would sit. Museum poster meets editorial journal:
+     留白 negative space, hairlines, oversized type — no cards, no shadows,
+     no gradients, no pills. */
   :root{
-    --paper:#f6f1e6; --paper-2:#efe6d4; --card:#fffdf7; --card-2:#faf5ea;
-    --ink:#22312a; --ink-2:#5c6d62; --ink-3:#8a968c;
-    --green:#1f4d3a; --green-2:#2e6b52; --green-soft:#e2ead9;
-    --gold:#a9823f; --gold-soft:#ecdfc2;
-    --line:#ddd0b8; --line-2:#e9dfca;
-    --red:#9c3d2e; --red-soft:#f3e0d9;
-    --amber:#8a5f0e; --amber-soft:#f1e6c8;
-    --shadow:0 1px 2px rgba(60,48,20,.06),0 8px 24px rgba(60,48,20,.07);
-    --serif:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
-    --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --paper:#f8f6ef; --paper-2:#efede3; --inset:#f2f0e6;
+    --ink:#242a2d; --ink-2:#4e565a; --ink-3:#8a918c;
+    --pine:#3e5c4b;
+    --seal:#b23a26; --seal-deep:#93301f;
+    --line:#d8d5c9; --line-2:#e6e3d7;
+    --serif:"Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
+    --display:Didot,"Bodoni MT","Songti SC","STSong",Georgia,"Times New Roman",serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   }
   @media (prefers-color-scheme:dark){
     :root{
-      --paper:#121e18; --paper-2:#18261f; --card:#1b2a22; --card-2:#16231c;
-      --ink:#ece4d0; --ink-2:#b3bfae; --ink-3:#84937f;
-      --green:#7fc7a4; --green-2:#9fd8ba; --green-soft:#22392c;
-      --gold:#d3ab63; --gold-soft:#3a3120;
-      --line:#33463a; --line-2:#2a3b31;
-      --red:#e8a08d; --red-soft:#3d2721;
-      --amber:#e3c07a; --amber-soft:#38301c;
-      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+      --paper:#1d2124; --paper-2:#242a2d; --inset:#22282b;
+      --ink:#ece9dd; --ink-2:#bcc0b6; --ink-3:#8b938c;
+      --pine:#93bda6;
+      --seal:#d96a52; --seal-deep:#e07c64;
+      --line:#394144; --line-2:#2d3437;
     }
   }
   *{box-sizing:border-box}
@@ -48,212 +51,399 @@
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
   body{
     margin:0;background:var(--paper);color:var(--ink);
-    font-family:var(--sans);font-size:16px;line-height:1.65;
+    font-family:var(--sans);font-size:16px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   button,select,input{font-family:inherit}
   button,select{min-height:40px}
-  a{color:var(--green-2)}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3;margin:0}
+  a{color:var(--pine)}
+  ::selection{background:var(--pine);color:var(--paper)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0}
   .small{font-size:.86rem;color:var(--ink-2)}
-  .tiny{font-size:.78rem;color:var(--ink-3)}
+  .tiny{font-size:.78rem;color:var(--ink-3);line-height:1.7}
 
-  /* ============ 2. Language / currency toolbar ============ */
-  .topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 10px rgba(60,48,20,.08)}
-  .topbar-in{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-  .tb-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .tb-label{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink-2);text-transform:uppercase}
-  .lang-toggle{display:inline-flex;border:1.5px solid var(--green);border-radius:999px;overflow:hidden}
-  .lang-toggle button{border:none;background:transparent;color:var(--green);font-size:.95rem;font-weight:700;padding:8px 20px;cursor:pointer;min-height:42px}
-  .lang-toggle button.on{background:var(--green);color:#f6f1e6}
-  @media (prefers-color-scheme:dark){.lang-toggle button.on{color:#12211a}}
-  .currency-select{border:1.5px solid var(--line);border-radius:999px;background:var(--card-2);color:var(--ink);font-size:.95rem;font-weight:600;padding:8px 14px;cursor:pointer;min-height:42px}
-  .tb-note{font-size:.78rem;color:var(--ink-3);margin-left:auto;max-width:34em;line-height:1.45}
+  /* ============ 2. Language / currency — editorial masthead line ============ */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;gap:12px 40px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .tb-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .tb-label{font-size:.66rem;font-weight:700;letter-spacing:.3em;color:var(--ink-3);text-transform:uppercase}
+  .lang-toggle{display:inline-flex;align-items:baseline;gap:6px}
+  .lang-toggle button{border:none;border-bottom:2px solid transparent;background:transparent;color:var(--ink-3);
+    font-family:var(--serif);font-size:1rem;font-weight:600;letter-spacing:.08em;padding:6px 2px;cursor:pointer;min-height:40px}
+  .lang-toggle button + button::before{content:"/";color:var(--line);margin-right:10px;font-weight:400}
+  .lang-toggle button:hover{color:var(--ink)}
+  .lang-toggle button.on{color:var(--pine);border-bottom-color:var(--pine)}
+  .currency-select{appearance:none;-webkit-appearance:none;border:none;border-bottom:1px solid var(--ink);border-radius:0;
+    background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%238d8574' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center;
+    color:var(--ink);font-size:.92rem;font-weight:600;letter-spacing:.08em;padding:6px 20px 6px 2px;cursor:pointer;min-height:40px}
+  .tb-note{font-size:.72rem;color:var(--ink-3);margin:0 0 0 auto;max-width:30em;line-height:1.6;text-align:right}
 
-  /* ============ 3. Hero ============ */
-  .hero{border-bottom:1px solid var(--line);background:
-    radial-gradient(560px 300px at 88% -60px,var(--gold-soft),transparent 70%),
-    linear-gradient(180deg,var(--card-2),var(--paper));}
-  .hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:38px 0 36px}
-  .kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.82rem;letter-spacing:.18em;font-weight:600}
-  .kicker::after{content:"";height:1px;width:52px;background:var(--gold);opacity:.6}
-  .hero h1{font-size:clamp(1.9rem,4.6vw,3rem);margin:12px 0 4px;color:var(--green)}
-  .hero h1 .en{display:block;font-size:.52em;letter-spacing:.06em;color:var(--ink-2);font-weight:600;margin-top:6px}
-  .hero .lede{font-size:1.05rem;max-width:36em;margin:14px 0 0}
-  .hero .lede strong{color:var(--green)}
-  .demo-tag{display:inline-flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .demo-tag span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:.85rem}
-  .demo-tag b{color:var(--green)}
-  .honest{margin-top:18px;border:1px solid var(--gold);background:var(--amber-soft);border-radius:12px;padding:12px 16px;font-size:.92rem;max-width:40em}
-  .honest b{color:var(--amber)}
-  .hero-art{display:flex;justify-content:center}
-  .hero-art svg{width:min(330px,80vw);height:auto}
-  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;margin:0 0 34px}
-  .hero-stats div{background:var(--card);padding:14px 16px;text-align:center}
-  .hero-stats b{display:block;font-family:var(--serif);font-size:1.55rem;color:var(--green);line-height:1.2}
-  .hero-stats span{font-size:.82rem;color:var(--ink-2)}
+  /* ============ 3. Hero — exhibition poster ============ */
+  .hero{border-bottom:1px solid var(--line);overflow:hidden}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:stretch;padding:64px 0 56px}
+  .kicker{display:flex;align-items:center;gap:14px;color:var(--pine);font-size:.68rem;letter-spacing:.34em;font-weight:700;text-transform:uppercase}
+  .kicker::before{content:"";width:9px;height:9px;background:var(--pine);flex:none}
+  .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.08;letter-spacing:-.01em;margin:26px 0 0;color:var(--ink)}
+  .hero h1 .en{display:block;font-family:var(--serif);font-size:.3em;font-weight:600;letter-spacing:.3em;color:var(--ink-2);margin-top:20px}
+  .hero .lede{font-size:1.02rem;line-height:1.95;color:var(--ink-2);max-width:35em;margin:30px 0 0}
+  .hero .lede strong{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--pine)}
+  .demo-tag{margin-top:36px}
+  .demo-tag span{display:block;border-top:1px solid var(--line);padding:11px 0;font-size:.86rem;letter-spacing:.03em;color:var(--ink-2);line-height:1.75}
+  .demo-tag span:last-child{border-bottom:1px solid var(--line)}
+  .demo-tag b{color:var(--ink);font-family:var(--serif);font-size:.98rem}
+  .honest{margin-top:30px;border-top:2px solid var(--ink);padding-top:16px;font-size:.9rem;line-height:1.85;color:var(--ink-2);max-width:38em}
+  .honest b{color:var(--pine)}
 
-  /* ============ 4. Generic sections ============ */
-  section{padding:38px 0 6px}
-  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
-  .sec-head h2{font-size:1.55rem;color:var(--green)}
-  .sec-head .no{font-family:var(--serif);color:var(--gold);font-size:1.05rem}
-  .sec-sub{color:var(--ink-2);max-width:46em;margin:0 0 20px}
+  /* Moon-gate composition: circle as negative space, oversized 借景, seal */
+  .hero-art{position:relative;min-height:580px}
+  .moon-gate{position:absolute;right:9%;top:0;width:min(460px,88%);aspect-ratio:1;border:1.5px solid var(--ink);border-radius:50%}
+  .moon-gate::after{content:"";position:absolute;inset:15px;border:1px solid var(--line);border-radius:50%}
+  .moon-gate svg{position:absolute;left:58%;bottom:5%;transform:translateX(-50%);width:64%;height:auto;opacity:.9}
+  .big-char{position:absolute;left:0;top:13%;z-index:2;font-family:var(--serif);font-weight:600;
+    font-size:clamp(7rem,13.5vw,12rem);line-height:1;letter-spacing:.04em;color:var(--ink)}
+  .big-char .dot{color:var(--pine)}
+  .hero-vertical{position:absolute;right:0;top:4%;writing-mode:vertical-rl;font-family:var(--serif);
+    font-size:.92rem;letter-spacing:.58em;color:var(--ink-2)}
+  .hero-seal{position:absolute;left:4%;bottom:9%;z-index:2;width:54px;padding:12px 0 10px;background:var(--seal);
+    color:#f8f1e0;font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.35;
+    writing-mode:vertical-rl;letter-spacing:.22em;text-align:center;transform:rotate(-2deg)}
+  @media (prefers-color-scheme:dark){.hero-seal{color:#1b130e}}
+  .water-lines{position:absolute;right:11%;bottom:9%;width:min(300px,52%);height:auto}
+  .hero-caption{position:absolute;right:9%;bottom:2%;text-align:right;font-size:.66rem;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--ink-3);line-height:2}
+  .lattice-strip{position:absolute;left:22%;bottom:0;width:104px;height:150px;opacity:.5;
+    background:
+      repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 26px),
+      repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 26px);
+    border:1px solid var(--line)}
 
-  /* ============ 5. Decision bench layout ============ */
-  .bench{display:grid;grid-template-columns:348px 1fr;gap:22px;align-items:start;padding-bottom:10px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-  .controls{position:sticky;top:84px;padding:20px}
-  .controls h3{font-size:1.08rem;color:var(--green);margin-bottom:2px}
-  .field{margin-top:16px}
-  .field label{display:block;font-size:.85rem;font-weight:600;color:var(--ink-2);margin-bottom:6px}
-  .field select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card-2);color:var(--ink);font-size:.95rem}
-  .toggles{display:grid;gap:8px;margin-top:8px}
-  .toggle{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;background:var(--card-2);min-height:44px}
-  .toggle input{width:19px;height:19px;accent-color:var(--green-2);flex:none;margin:0}
-  .toggle span{font-size:.93rem;line-height:1.4}
-  .toggle small{display:block;color:var(--ink-3);font-size:.76rem}
-  .toggle.on{border-color:var(--gold);background:var(--amber-soft)}
-  .presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-  .chip{border:1px solid var(--line);background:var(--card-2);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:.86rem;cursor:pointer;min-height:38px}
-  .chip:hover{border-color:var(--gold)}
-  .chip.on{background:var(--green);border-color:var(--green);color:#f6f1e6}
-  @media (prefers-color-scheme:dark){.chip.on{color:#12211a}}
-  details.weights{margin-top:18px;border-top:1px solid var(--line-2);padding-top:14px}
-  details.weights summary{cursor:pointer;font-weight:600;color:var(--green);font-size:.95rem;min-height:38px;display:flex;align-items:center}
-  .wrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 8px}
+  .hero-stats div{padding:24px 24px 26px 0}
+  .hero-stats div + div{border-left:1px solid var(--line-2);padding-left:24px}
+  .hero-stats b{display:block;font-family:var(--display);font-weight:400;font-size:3.4rem;line-height:1;color:var(--ink)}
+  .hero-stats div:first-child b{color:var(--pine)}
+  .hero-stats span{display:block;margin-top:10px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);line-height:1.8}
+
+  /* Task path: five steps, legible at a glance, each an anchor */
+  .journey{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);margin-bottom:8px}
+  .journey a{display:flex;gap:12px;align-items:baseline;padding:18px 18px 18px 0;color:var(--ink-2);text-decoration:none}
+  .journey a + a{border-left:1px solid var(--line-2);padding-left:18px}
+  .journey span{font-family:var(--display);font-size:1.15rem;color:var(--pine)}
+  .journey em{font-style:normal;font-size:.8rem;line-height:1.6;letter-spacing:.02em}
+  .journey a:hover em{color:var(--ink);box-shadow:inset 0 -2px 0 var(--pine)}
+  .step-marker{font-size:.66rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--pine);margin:0 0 12px}
+  .step-marker::before{content:"";display:inline-block;width:8px;height:8px;background:var(--pine);margin-right:12px}
+  [id^="step-"]{scroll-margin-top:84px}
+
+  /* ============ 4. Sections — numbered editorial chapters ============ */
+  section{padding:92px 0 10px}
+  .sec-head{display:flex;align-items:baseline;gap:26px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:22px;margin-bottom:14px}
+  .sec-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:600;color:var(--ink)}
+  .sec-head .no{font-size:.68rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--pine)}
+  .sec-sub{color:var(--ink-2);max-width:44em;margin:0 0 44px;padding-left:64px;line-height:1.9;font-size:.98rem}
+
+  /* ============ 5. Decision bench — ledger, not dashboard ============ */
+  .bench{display:grid;grid-template-columns:300px 1fr;gap:60px;align-items:start;padding-bottom:10px}
+  .panel{background:transparent;border:none;box-shadow:none;border-radius:0}
+  .controls{position:sticky;top:76px;border-right:1px solid var(--line);padding-right:36px}
+  .controls h3{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--pine);margin-bottom:10px}
+  .field{margin-top:30px}
+  .field label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;line-height:1.8}
+  .field select{width:100%;appearance:none;-webkit-appearance:none;border:none;border-bottom:1px solid var(--ink);border-radius:0;
+    background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%238d8574' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center;
+    color:var(--ink);font-size:.98rem;padding:8px 20px 8px 0;cursor:pointer}
+  .toggles{display:grid;margin-top:2px}
+  .field label.toggle{display:flex;align-items:flex-start;gap:12px;font-size:1rem;font-weight:400;letter-spacing:normal;text-transform:none;margin-bottom:0;border-bottom:1px solid var(--line-2);padding:13px 0;cursor:pointer;min-height:44px}
+  .toggle input{appearance:none;-webkit-appearance:none;width:16px;height:16px;flex:none;margin:4px 0 0;
+    border:1.5px solid var(--ink);border-radius:0;background:transparent;cursor:pointer}
+  .toggle input:checked{background:var(--pine);border-color:var(--pine);box-shadow:inset 0 0 0 3px var(--paper)}
+  .toggle span{font-size:.95rem;line-height:1.55;color:var(--ink-2)}
+  .toggle small{display:block;color:var(--ink-3);font-size:.76rem;line-height:1.65;margin-top:2px}
+  .toggle.on span{color:var(--ink);font-weight:600}
+  .presets{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:4px}
+  .chip{border:none;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--ink-3);
+    padding:6px 0;font-size:.9rem;cursor:pointer;min-height:38px}
+  .chip:hover{color:var(--ink)}
+  .chip.on{color:var(--ink);font-weight:700;border-bottom-color:var(--pine)}
+  details.weights{margin-top:34px;border-top:1px solid var(--line);padding-top:6px}
+  details.weights summary{cursor:pointer;font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--ink);min-height:44px;display:flex;align-items:center;list-style:none}
+  details.weights summary::-webkit-details-marker{display:none}
+  details.weights summary::after{content:"+";margin-left:auto;font-family:var(--display);font-size:1.2rem;color:var(--pine)}
+  details.weights[open] summary::after{content:"–"}
+  .wrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-bottom:1px dotted var(--line)}
   .wrow:last-child{border-bottom:none}
-  .wrow .wl{font-size:.87rem;line-height:1.4}
-  .wrow .wv{font-size:.82rem;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .wrow .wv b{color:var(--green);font-size:.9rem}
-  .wrow input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:var(--green-2);margin:0;cursor:pointer}
-  .w-note{font-size:.78rem;color:var(--ink-3);margin-top:10px;line-height:1.55}
+  .wrow .wl{font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+  .wrow .wv{font-size:.78rem;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wrow .wv b{color:var(--pine);font-size:.88rem}
+  .wrow input[type=range]{grid-column:1/-1;width:100%;height:26px;margin:2px 0 0;cursor:pointer;
+    appearance:none;-webkit-appearance:none;background:transparent}
+  .wrow input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--line)}
+  .wrow input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:12px;
+    border-radius:0;background:var(--pine);border:none;margin-top:-5.5px}
+  .wrow input[type=range]::-moz-range-track{height:1px;background:var(--line)}
+  .wrow input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:0;background:var(--pine);border:none}
+  .w-note{font-size:.78rem;color:var(--ink-3);margin-top:14px;line-height:1.8}
 
-  /* ============ 6. Recommended product line ============ */
-  .line-panel{padding:20px;margin-bottom:20px}
-  .line-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-  .line-head h3{font-size:1.15rem;color:var(--green)}
-  .line-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{border:1px solid var(--green);background:var(--green);color:#f6f1e6;border-radius:10px;padding:8px 16px;font-size:.88rem;cursor:pointer;font-weight:600}
-  .btn.ghost{background:transparent;color:var(--green)}
-  .btn:hover{opacity:.88}
-  @media (prefers-color-scheme:dark){.btn{color:#12211a}.btn.ghost{color:var(--green)}}
-  .line-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
-  .line-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card-2);position:relative}
-  .line-card .role{font-size:.8rem;letter-spacing:.14em;color:var(--gold);font-weight:700;padding-right:54px}
-  .line-card h4{font-family:var(--serif);font-size:1.22rem;margin:6px 0 2px;color:var(--ink);line-height:1.35;padding-right:54px}
-  .name-sub{display:block;font-family:var(--sans);font-size:.78rem;font-weight:500;color:var(--ink-3);letter-spacing:.02em;margin-top:2px}
-  .line-card .price{color:var(--green);font-weight:700;font-size:1.02rem}
-  .line-card .score{position:absolute;top:14px;right:16px;font-family:var(--serif);font-size:1.35rem;color:var(--green)}
-  .line-card p{margin:8px 0 0;font-size:.88rem;color:var(--ink-2);line-height:1.6}
-  .line-foot{margin-top:14px;font-size:.84rem;color:var(--ink-2)}
+  /* ============ 6. Recommended product line — three columns, hairlines ============ */
+  .line-panel{padding:0;margin:72px 0 8px}
+  .line-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap}
+  .line-head h3{font-size:1.7rem;color:var(--ink)}
+  .line-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:0;
+    padding:10px 18px;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn:hover{background:var(--pine);border-color:var(--pine);color:#f8f1e0}
+  .line-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+  .line-card{padding:26px 26px 30px 0;position:relative}
+  .line-card + .line-card{border-left:1px solid var(--line-2);padding-left:26px}
+  .line-card .role{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--pine);font-weight:700;padding-right:76px;line-height:1.9}
+  .line-card h4{font-family:var(--serif);font-size:1.55rem;font-weight:600;margin:20px 0 4px;color:var(--ink);line-height:1.35}
+  .name-sub{display:block;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-top:8px;line-height:1.8}
+  .line-card .price{color:var(--ink);font-weight:700;font-size:1rem;letter-spacing:.05em;margin-top:12px}
+  .line-card .score{position:absolute;top:16px;right:22px;font-family:var(--display);font-size:2.7rem;line-height:1;color:var(--ink)}
+  .line-card:last-child .score{right:0}
+  .line-card p{margin:12px 0 0;font-size:.88rem;color:var(--ink-2);line-height:1.85}
+  .line-foot{margin-top:18px;font-size:.86rem;color:var(--ink-3);line-height:1.85;font-family:var(--serif)}
 
-  /* ============ 7. Concept ranking cards ============ */
-  .rank-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 2px 12px}
-  .rank-head h3{font-size:1.15rem;color:var(--green)}
-  .cards{display:grid;gap:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px}
-  .card.top{border-color:var(--gold)}
-  .card.excluded{opacity:.62;box-shadow:none;background:var(--card-2)}
-  .card-main{display:grid;grid-template-columns:44px 52px 1fr auto;gap:14px;align-items:start}
-  .rank-no{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.05rem;margin-top:2px}
-  .card.top .rank-no{background:var(--gold);color:#fffdf7}
-  .motif{width:52px;height:52px;border-radius:12px;background:var(--green-soft);display:flex;align-items:center;justify-content:center}
-  .motif svg{width:38px;height:38px}
-  .card h4{font-family:var(--serif);font-size:1.18rem;margin:0;line-height:1.35}
-  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .tag{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink-2);background:var(--card-2)}
-  .tag.fit{border-color:var(--green-2);color:var(--green);background:var(--green-soft);font-weight:600}
-  .tag.warn{border-color:var(--red);color:var(--red);background:var(--red-soft);font-weight:600}
-  .reason{margin:9px 0 0;font-size:.93rem}
-  .risk{margin:5px 0 0;font-size:.87rem;color:var(--ink-2)}
-  .risk b{color:var(--red);font-weight:600}
-  .score-box{text-align:right;min-width:96px;max-width:150px}
-  .score-box .num{font-family:var(--serif);font-size:1.9rem;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
-  .score-box .of{font-size:.74rem;color:var(--ink-3)}
-  .verdict{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 11px;line-height:1.35}
-  .v-priority{background:var(--green-soft);color:var(--green);border:1px solid var(--green-2)}
-  .v-watch{background:var(--gold-soft);color:var(--amber);border:1px solid var(--gold)}
-  .v-veto{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
-  .v-hold{background:var(--card-2);color:var(--ink-3);border:1px solid var(--line)}
-  .price-line{margin-top:7px;font-weight:700;color:var(--ink);font-size:.95rem;white-space:nowrap}
-  .expand-btn{margin-top:12px;border:1px solid var(--line);background:var(--card-2);color:var(--green);border-radius:10px;padding:8px 16px;font-size:.88rem;cursor:pointer;font-weight:600;width:100%}
-  .expand-btn:hover{border-color:var(--gold)}
-  .detail{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+  /* ============ 7. Concept ranking — editorial table rows ============ */
+  .rank-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 28px;flex-wrap:wrap;margin:0 0 6px}
+  .rank-head h3{font-size:1.7rem;color:var(--ink)}
+  .cards{display:grid}
+  .card{background:transparent;border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:32px 0}
+  .cards .card:last-child{border-bottom:1px solid var(--line)}
+  .card.excluded{opacity:.52}
+  .card-main{display:grid;grid-template-columns:88px 58px minmax(0,1fr) 138px;gap:26px;align-items:start}
+  .rank-no{font-family:var(--display);font-size:3.6rem;line-height:.95;color:transparent;
+    -webkit-text-stroke:1.2px var(--ink-3);margin-top:2px}
+  .card.top .rank-no{color:var(--pine);-webkit-text-stroke:0}
+  .motif{width:58px;height:58px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .motif svg{width:36px;height:36px;opacity:.85}
+  .card h4{font-family:var(--serif);font-size:1.6rem;font-weight:600;margin:0;line-height:1.35;color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:14px}
+  .tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);line-height:1.9}
+  .tag:not(:last-child)::after{content:"·";margin:0 10px;color:var(--line)}
+  .tag.fit{color:var(--pine);font-weight:700}
+  .tag.warn{color:var(--pine);font-weight:700}
+  .reason{margin:14px 0 0;font-size:.97rem;line-height:1.9;color:var(--ink);max-width:38em}
+  .risk{margin:8px 0 0;font-size:.87rem;color:var(--ink-2);line-height:1.85;max-width:40em}
+  .risk b{color:var(--pine);font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+  .score-box{text-align:right;min-width:0}
+  .score-box .num{font-family:var(--display);font-size:3.6rem;line-height:.95;color:var(--ink);font-variant-numeric:tabular-nums}
+  .card.top .score-box .num{color:var(--pine)}
+  .score-box .of{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);margin-top:8px}
+  .verdict{display:inline-block;max-width:100%;overflow-wrap:break-word;margin-top:14px;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    border-top:2px solid var(--line);padding-top:8px;line-height:1.7}
+  .v-priority{color:var(--pine);border-top-color:var(--pine)}
+  .v-watch{color:var(--ink-2)}
+  .v-veto{background:var(--seal);color:#f8f1e0;border-top:none;padding:5px 10px 4px}
+  .v-hold{color:var(--ink-3)}
+  .price-line{margin-top:14px;font-weight:700;color:var(--ink);font-size:1rem;letter-spacing:.05em;white-space:nowrap}
+  .expand-btn{margin:20px 0 0 172px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--ink-3);
+    border-radius:0;padding:6px 0;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+  .expand-btn::after{content:"  +";color:var(--pine);font-size:.9rem}
+  .expand-btn[aria-expanded="true"]::after{content:"  –"}
+  .expand-btn:hover{color:var(--pine);border-bottom-color:var(--pine)}
+  .detail{margin:24px 0 4px 172px;border:1px solid var(--line);background:var(--inset);padding:28px 30px}
   .detail[hidden]{display:none}
-  .bars{display:grid;grid-template-columns:1fr 1fr;gap:7px 26px}
-  .bar-row{display:grid;grid-template-columns:1fr auto;gap:1px 8px;font-size:.83rem}
-  .bar-row .bl{color:var(--ink-2)}
-  .bar-row .bv{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
-  .bar-row .bv b{color:var(--ink)}
-  .bar-track{grid-column:1/-1;height:7px;border-radius:99px;background:var(--paper-2);overflow:hidden}
-  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green-2),var(--gold));transition:width .35s ease;display:block}
-  .bar-fill.low{background:var(--red)}
-  .next-step{margin-top:14px;background:var(--green-soft);border-radius:12px;padding:11px 15px;font-size:.9rem}
-  .next-step b{color:var(--green)}
-  .excluded-head{margin:22px 2px 10px;font-family:var(--serif);color:var(--ink-2);font-size:1.02rem}
+  .bars{display:grid;grid-template-columns:1fr 1fr;gap:16px 44px}
+  .bar-row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.82rem}
+  .bar-row .bl{color:var(--ink-2);line-height:1.6}
+  .bar-row .bv{font-variant-numeric:tabular-nums;color:var(--ink-3);white-space:nowrap}
+  .bar-row .bv b{color:var(--ink);font-family:var(--display);font-size:1rem}
+  .bar-track{grid-column:1/-1;height:2px;background:var(--line-2);overflow:hidden}
+  .bar-fill{height:100%;background:var(--ink);transition:width .35s ease;display:block}
+  .bar-fill.low{background:var(--pine)}
+  .next-step{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;font-family:var(--serif);font-size:.95rem;line-height:1.9;color:var(--ink-2)}
+  .next-step b{font-family:var(--sans);color:var(--pine);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+  .excluded-head{margin:56px 0 0;font-family:var(--serif);font-style:italic;color:var(--ink-3);font-size:1.15rem;font-weight:600}
 
-  /* ============ 8. Research insights ============ */
-  .insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .insight{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
-  .insight .big{font-family:var(--serif);font-size:1.7rem;color:var(--green);line-height:1.25}
-  .insight h3{font-size:1.02rem;margin:6px 0 6px}
-  .insight p{margin:0;font-size:.9rem;color:var(--ink-2)}
-  .price-panel{margin-top:14px;padding:20px}
-  .price-panel h3{color:var(--green);font-size:1.08rem;margin-bottom:4px}
-  .gradient{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px;margin-top:16px}
-  .gradient div{border-radius:12px;padding:14px;text-align:center}
-  .gradient .g1{background:var(--green-soft)} .gradient .g2{background:var(--gold-soft)} .gradient .g3{background:var(--red-soft)}
-  .gradient b{display:block;font-family:var(--serif);font-size:1.18rem;color:var(--ink)}
-  .gradient span{font-size:.83rem;color:var(--ink-2)}
-  .fx-note{margin-top:12px;font-size:.8rem;color:var(--ink-3)}
-  .translate-list{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
-  .translate-list li{font-size:.92rem;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--card-2)}
-  .translate-list b{color:var(--green)}
-  .translate-list .lvl{float:right;font-size:.78rem;color:var(--gold);font-weight:700;margin-left:10px}
+  /* ============ 8. Research insights — columns divided by hairlines ============ */
+  .insight-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+  .insight{padding:32px 30px 10px 0}
+  .insight + .insight{border-left:1px solid var(--line-2);padding-left:30px}
+  .insight .big{font-family:var(--serif);font-size:1.85rem;font-weight:600;color:var(--ink);line-height:1.4}
+  .insight:first-child .big{color:var(--pine)}
+  .insight h3{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin:22px 0 12px;color:var(--ink)}
+  .insight p{margin:0;font-size:.92rem;color:var(--ink-2);line-height:1.95}
+  .price-panel{margin-top:76px;padding:0}
+  .price-panel h3{font-size:1.7rem;color:var(--ink);margin-bottom:12px}
+  .price-panel .small{line-height:1.95;max-width:52em}
+  .gradient{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;margin-top:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+  .gradient div{padding:26px 26px 28px 0;text-align:left}
+  .gradient div + div{border-left:1px solid var(--line-2);padding-left:26px}
+  .gradient b{display:block;font-family:var(--display);font-weight:400;font-size:2.5rem;line-height:1.1;color:var(--ink)}
+  .gradient .g2 b{color:var(--pine)}
+  .gradient span{display:block;margin-top:10px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);line-height:1.9}
+  .fx-note{margin-top:16px;font-size:.78rem;color:var(--ink-3);line-height:1.8}
+  .translate-list{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .translate-list li{font-size:.92rem;line-height:1.85;color:var(--ink-2);padding:17px 0;border-bottom:1px solid var(--line-2)}
+  .translate-list b{color:var(--ink);font-family:var(--serif);font-size:1.02rem}
+  .translate-list .lvl{float:right;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pine);font-weight:700;margin:4px 0 0 16px}
 
   /* ============ 9. Method & decision log ============ */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
-  .step .no{font-family:var(--serif);color:var(--gold);font-size:1.3rem}
-  .step h3{font-size:1.02rem;margin:4px 0 6px}
-  .step p{margin:0;font-size:.89rem;color:var(--ink-2)}
-  .step.pending{border-style:dashed;box-shadow:none;background:var(--card-2)}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-  .box{padding:20px}
-  .box h3{color:var(--green);font-size:1.08rem;margin-bottom:8px}
-  .box ul{margin:0;padding-left:1.15em;font-size:.92rem;color:var(--ink-2)}
-  .box li{margin:5px 0}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+  .step{padding:30px 26px 8px 0}
+  .step + .step{border-left:1px solid var(--line-2);padding-left:26px}
+  .step .no{font-family:var(--display);color:var(--pine);font-size:2.7rem;line-height:1}
+  .step h3{font-size:1.22rem;margin:18px 0 10px;color:var(--ink)}
+  .step p{margin:0;font-size:.9rem;color:var(--ink-2);line-height:1.95}
+  .step.pending .no{color:transparent;-webkit-text-stroke:1.2px var(--ink-3)}
+  .step.pending h3{color:var(--ink-3)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:72px}
+  .box{border-top:1px solid var(--line);padding-top:26px}
+  .box h3{font-size:1.35rem;color:var(--ink);margin-bottom:10px}
+  .box ul{margin:0;padding:0;list-style:none;font-size:.92rem;color:var(--ink-2);line-height:1.9}
+  .box li{padding:11px 0;border-bottom:1px dotted var(--line)}
+  .box li:last-child{border-bottom:none}
   .box li b{color:var(--ink)}
-  footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-2);font-size:.88rem}
-  footer .sig{font-family:var(--serif);color:var(--green);font-size:1rem}
+  footer{margin-top:120px;border-top:2px solid var(--ink);padding:52px 0 68px;color:var(--ink-2);font-size:.88rem}
+  footer .sig{font-family:var(--serif);color:var(--ink);font-size:clamp(1.45rem,2.8vw,2.05rem);line-height:1.65;max-width:27em;margin:0}
+  footer .sig::before{content:"借景";display:inline-block;vertical-align:6px;background:var(--seal);color:#f8f1e0;
+    font-size:.72rem;font-weight:600;letter-spacing:.3em;padding:7px 6px 6px 10px;margin-right:18px;transform:rotate(-2deg)}
+  footer p:last-child{max-width:54em;line-height:1.95;margin-top:30px;color:var(--ink-3)}
 
   /* ============ 10. Responsive ============ */
+  @media (max-width:1020px){
+    .bench{grid-template-columns:260px 1fr;gap:44px}
+    .card-main{grid-template-columns:68px 1fr 118px;gap:22px}
+    .motif{display:none}
+    .expand-btn,.detail{margin-left:90px}
+  }
   @media (max-width:920px){
-    .hero-in{grid-template-columns:1fr;padding-top:28px}
-    .hero-art{order:-1;justify-content:flex-start}
-    .hero-art svg{width:210px}
-    .bench{grid-template-columns:1fr}
-    .controls{position:static}
+    .wrap{padding:0 22px}
+    .hero-in{grid-template-columns:1fr;padding:44px 0 40px;gap:8px}
+    .hero-art{min-height:440px;margin-top:24px}
+    .big-char{font-size:8.5rem;top:8%}
+    .moon-gate{right:12%}
+    .bench{grid-template-columns:1fr;gap:48px}
+    .controls{position:static;border-right:none;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:36px}
     .line-grid,.insight-grid{grid-template-columns:1fr}
+    .line-card{padding:26px 0 28px}
+    .line-card + .line-card{border-left:none;border-top:1px solid var(--line-2);padding-left:0}
+    .line-card .score{right:0}
+    .insight{padding:28px 0 6px}
+    .insight + .insight{border-left:none;border-top:1px solid var(--line-2);padding-left:0}
     .steps{grid-template-columns:1fr 1fr}
-    .two-col,.translate-list{grid-template-columns:1fr}
+    .step{padding:26px 22px 20px 0}
+    .step + .step{padding-left:22px}
+    .step:nth-child(3){border-left:none;padding-left:0}
+    .two-col,.translate-list{grid-template-columns:1fr;gap:0}
+    .two-col{gap:44px}
     .hero-stats{grid-template-columns:1fr 1fr}
+    .hero-stats div:nth-child(3){border-left:none;padding-left:0}
+    .hero-stats div{border-top:1px solid var(--line-2)}
+    .hero-stats div:nth-child(-n+2){border-top:none}
+    .sec-sub{padding-left:0}
     .tb-note{display:none}
+    section{padding-top:68px}
+    .journey{grid-template-columns:1fr 1fr}
+    .journey a{padding:14px 14px 14px 0}
+    .journey a + a{padding-left:14px}
+    .journey a:nth-child(odd){border-left:none;padding-left:0}
+    .journey a:nth-child(n+3){border-top:1px solid var(--line-2)}
   }
   @media (max-width:560px){
-    .wrap{padding:0 14px}
-    .topbar-in{gap:8px 14px;padding-top:8px;padding-bottom:8px}
-    .lang-toggle button{padding:7px 16px}
-    .card-main{grid-template-columns:36px 1fr auto;gap:10px}
-    .motif{display:none}
-    .rank-no{width:34px;height:34px;font-size:.95rem}
-    .score-box{min-width:76px;max-width:104px}
-    .score-box .num{font-size:1.55rem}
+    .wrap{padding:0 18px}
+    .topbar-in{gap:6px 24px}
+    .hero h1{font-size:2.55rem}
+    .hero h1 .en{letter-spacing:.2em}
+    .hero-art{min-height:360px}
+    .big-char{font-size:6.2rem;left:-4px}
+    .moon-gate{right:14%;width:78%}
+    .hero-vertical{font-size:.8rem;letter-spacing:.44em}
+    .hero-seal{width:44px;font-size:1.1rem;bottom:14%}
+    .lattice-strip{display:none}
+    .hero-caption{display:none}
+    .water-lines{bottom:4%}
+    .hero-stats b{font-size:2.6rem}
+    .card{padding:26px 0}
+    .card-main{grid-template-columns:50px minmax(0,1fr) 96px;gap:14px}
+    .rank-no{font-size:2.5rem}
+    .card h4{font-size:1.28rem}
+    .score-box .num{font-size:2.5rem}
+    .verdict{font-size:.6rem;letter-spacing:.06em}
+    .v-veto{padding:5px 7px 4px}
+    .tb-label{display:none}
+    .topbar-in{gap:4px 28px}
+    .price-line{font-size:.9rem}
+    .expand-btn,.detail{margin-left:0}
+    .detail{padding:20px 18px}
     .bars{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
+    .step{padding:24px 0 8px}
+    .step + .step{border-left:none;border-top:1px solid var(--line-2);padding-left:0}
     .gradient{grid-template-columns:1fr}
+    .gradient div{padding:22px 0}
+    .gradient div + div{border-left:none;border-top:1px solid var(--line-2);padding-left:0}
+    .line-head{align-items:flex-start;flex-direction:column}
+  }
+
+  /* ============ 11. Evidence is typography, not cards ============
+     Design rule: research/method content is credibility evidence, not
+     interactive objects. It is set as an editorial ledger — numbered
+     findings, a small price table, a method log — with hairline rules.
+     Rows/affordances are reserved for what the user acts on: concepts
+     to rank and inspect, constraints to set, the line to export. */
+
+  /* 30-case findings: numbered ledger rows */
+  .insight-grid{display:block;border-top:2px solid var(--ink);counter-reset:finding}
+  .insight{display:grid;grid-template-columns:300px 1fr;column-gap:56px;
+    grid-template-areas:"big title" "big body";
+    padding:34px 0 34px 76px;border-bottom:1px solid var(--line);position:relative;counter-increment:finding}
+  .insight + .insight{border-left:none;padding-left:76px}
+  .insight::before{content:counter(finding,decimal-leading-zero);position:absolute;left:0;top:38px;
+    font-family:var(--display);font-size:1.25rem;color:var(--pine)}
+  .insight .big{grid-area:big;font-size:1.7rem;align-self:start}
+  .insight h3{grid-area:title;margin:6px 0 10px}
+  .insight p{grid-area:body;max-width:46em}
+
+  /* Price bands: a small table, one row per tier */
+  .gradient{display:block;border-top:2px solid var(--ink);border-bottom:none}
+  .gradient div{display:flex;align-items:baseline;gap:40px;padding:20px 0;border-bottom:1px solid var(--line-2)}
+  .gradient div + div{border-left:none;padding-left:0}
+  .gradient b{width:230px;flex:none;font-size:2.1rem}
+  .gradient span{margin-top:0}
+
+  /* Translation methods: single-column ledger */
+  .translate-list{grid-template-columns:1fr;gap:0}
+  .translate-list li{display:flex;align-items:baseline;gap:32px}
+  .translate-list .lvl{float:none;order:2;margin:0 0 0 auto;flex:none;width:110px;text-align:right}
+
+  /* Method log: ledger rows — number / stage / what happened */
+  .steps{display:block;border-top:2px solid var(--ink)}
+  .step{display:grid;grid-template-columns:90px 270px 1fr;column-gap:44px;align-items:baseline;
+    padding:28px 0;border-bottom:1px solid var(--line)}
+  .step + .step{border-left:none;padding-left:0}
+  .step .no{font-size:2.2rem}
+  .step h3{margin:0}
+  .step p{max-width:48em}
+
+  /* Validation rules & attribution: stacked ledger, not side-by-side boxes */
+  .two-col{grid-template-columns:1fr;gap:52px;margin-top:64px}
+  .box ul{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .box li{padding:13px 0}
+
+  @media (max-width:920px){
+    .insight{grid-template-columns:1fr;grid-template-areas:"big" "title" "body";padding:28px 0 28px 56px}
+    .insight + .insight{padding-left:56px}
+    .insight::before{top:32px}
+    .insight h3{margin-top:16px}
+    .step{grid-template-columns:64px 1fr;grid-template-areas:"no title" "no body";row-gap:8px}
+    .step .no{grid-area:no}.step h3{grid-area:title}.step p{grid-area:body}
+    .box ul{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .insight{padding-left:44px}
+    .insight + .insight{padding-left:44px}
+    .insight .big{font-size:1.45rem}
+    .gradient div{gap:20px}
+    .gradient b{width:140px;font-size:1.7rem}
+    .translate-list li{gap:16px}
+    .translate-list .lvl{width:76px}
+    .step{grid-template-columns:48px 1fr;column-gap:18px}
   }
 </style>
 </head>
@@ -263,7 +453,7 @@
 <div class="topbar">
   <div class="wrap topbar-in">
     <div class="tb-group">
-      <span class="tb-label" data-i18n="topLang">Language / 语言</span>
+      <span class="tb-label" data-i18n="topLang">Language</span>
       <div class="lang-toggle" role="group" aria-label="Language / 语言">
         <button type="button" id="lang-en" aria-pressed="true">EN</button>
         <button type="button" id="lang-zh" aria-pressed="false">中文</button>
@@ -271,7 +461,7 @@
     </div>
     <div class="tb-group">
       <label class="tb-label" for="currency" data-i18n="topCurrency">Currency</label>
-      <select class="currency-select" id="currency" aria-label="Currency / 币种">
+      <select class="currency-select" id="currency" aria-label="Currency">
         <option value="CNY">CNY ¥</option>
         <option value="AUD">AUD A$</option>
         <option value="USD">USD US$</option>
@@ -291,31 +481,37 @@
     <div class="hero-in">
       <div>
         <div class="kicker" data-i18n="kicker">CULTURAL PRODUCT DECISION TOOL · PROTOTYPE V1</div>
-        <h1 data-i18n="heroTitle">Culture-to-Product Lab<span class="en">文化产品实验室</span></h1>
+        <h1 data-i18n="heroTitle">Culture-to-Product Lab<span class="en">Wenchuang · Cultural-Creative Products</span></h1>
         <p class="lede" data-i18n="lede">Cultural product development rarely lacks ideas. The hard part is judgement: <strong>which cultural element is worth making, in what category, at what price, and without ending up with dead stock.</strong> This tool structures cultural meaning, user context, pricing, production feasibility and risk, so small museums, exhibition teams, independent cultural brands and IP merchandise developers can work it through before prototyping or committing to inventory. It is not an AI image generator, and AI is not the final judge.</p>
         <div class="demo-tag">
-          <span data-i18n="demoTag1">Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> 《借景：江南园林的植物与四季》 (fictional exhibition)</span>
-          <span data-i18n="demoTag2">Core elements: lattice windows · moon gates · winding corridors · Taihu rocks · seasonal plants</span>
+          <span data-i18n="demoTag1">Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> 《借景：江南园林的植物与四季》 (fictional exhibition; 借景 is borrowed scenery, jiejing — the vermilion seal in the composition)</span>
+          <span data-i18n="demoTag2">Core elements: openwork (lattice) windows · moon gates · winding covered corridors · Taihu stone · seasonal plants</span>
         </div>
         <div class="honest" data-i18n="honest"><b>Up front:</b> the scores on this page are <b>hypotheses built from research into 30 real cases; they have not yet been validated with users.</b> The validation survey is designed but not yet fielded. Rankings are for discussion and calibration, not market conclusions.</div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <!-- Moon gate + lattice window + corridor line motif (inline SVG, no external images) -->
-        <svg viewBox="0 0 320 300" fill="none" stroke-linecap="round">
-          <circle cx="252" cy="52" r="26" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5"/>
-          <circle cx="140" cy="150" r="104" stroke="var(--green)" stroke-width="3"/>
-          <circle cx="140" cy="150" r="88" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 6"/>
-          <path d="M52 254 L228 254" stroke="var(--green)" stroke-width="3"/>
-          <path d="M70 254 L86 196 L118 220 L140 168 L168 214 L196 184 L212 254" stroke="var(--green-2)" stroke-width="2" fill="var(--green-soft)" fill-opacity=".45"/>
-          <path d="M140 168 q-4-34 14-52 M140 168 q-22-24-44-26 M154 116 q14-4 20-18 M154 116 q-16-10-18-26" stroke="var(--green-2)" stroke-width="2"/>
-          <circle cx="174" cy="98" r="5" fill="var(--gold)"/><circle cx="136" cy="90" r="4" fill="var(--gold)"/><circle cx="96" cy="142" r="4" fill="var(--gold)"/>
-          <g stroke="var(--gold)" stroke-width="1.6">
-            <rect x="238" y="128" width="58" height="78" rx="4"/>
-            <path d="M238 154 H296 M238 180 H296 M257 128 V206 M277 128 V206"/>
-            <circle cx="267" cy="167" r="9"/>
-          </g>
-          <path d="M20 282 q30-12 60 0 t60 0 t60 0 t60 0 t40 0" stroke="var(--gold)" stroke-width="1.6" opacity=".7"/>
+        <!-- Moon gate as negative space: oversized 借景 over a thin circle,
+             pine + Taihu rock line drawing inside, vermilion seal below.
+             Inline SVG/CSS only — no external images. -->
+        <div class="moon-gate">
+          <svg viewBox="0 0 320 190" fill="none" stroke-linecap="round">
+            <path d="M28 176 L292 176" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M74 176 L96 116 L128 140 L152 92 L184 136 L214 108 L238 176" stroke="var(--ink)" stroke-width="1.6" fill="var(--paper-2)" fill-opacity=".55"/>
+            <path d="M152 92 q-2-40 22-62 M152 92 q-26-28-54-30 M174 30 q18-4 26-20 M174 30 q-20-12-22-32" stroke="var(--pine)" stroke-width="1.6"/>
+            <g stroke="var(--pine)" stroke-width="1.3" opacity=".75">
+              <path d="M196 14 q14-8 26-2 M196 14 q4 12-4 20 M150 -2 q12-8 24-4 M150 -2 q2 12-6 20 M92 56 q14-6 24 2 M92 56 q2 12-6 18"/>
+            </g>
+            <circle cx="252" cy="52" r="4" fill="var(--seal)"/>
+          </svg>
+        </div>
+        <div class="big-char">借<span class="dot">景</span></div>
+        <div class="hero-vertical">江南园林 · 植物与四季</div>
+        <div class="lattice-strip"></div>
+        <div class="hero-seal">借景</div>
+        <svg class="water-lines" viewBox="0 0 300 44" fill="none" aria-hidden="true">
+          <path d="M30 4 H270 M70 14 H250 M16 24 H210 M96 34 H286 M140 42 H230" stroke="var(--ink-3)" stroke-width="1" opacity=".65"/>
         </svg>
+        <div class="hero-caption">Borrowed Scenery<br/>Demo Exhibition</div>
       </div>
     </div>
     <div class="hero-stats">
@@ -324,6 +520,13 @@
       <div><b>10</b><span data-i18n="stat3">scoring dimensions (incl. veto rules)</span></div>
       <div><b>3</b><span data-i18n="stat4">price tiers, {29-249}</span></div>
     </div>
+    <nav class="journey" aria-label="Steps">
+      <a href="#step-constraints"><span>01</span><em data-i18n="journey1">Set constraints</em></a>
+      <a href="#step-ranking"><span>02</span><em data-i18n="journey2">See the ranking, and why</em></a>
+      <a href="#step-ranking"><span>03</span><em data-i18n="journey3">Inspect one concept's evidence</em></a>
+      <a href="#step-line"><span>04</span><em data-i18n="journey4">Get the product line &amp; decision card</em></a>
+      <a href="#step-method"><span>05</span><em data-i18n="journey5">Method &amp; research</em></a>
+    </nav>
   </div>
 </header>
 
@@ -332,11 +535,12 @@
   <!-- ================= Decision bench ================= -->
   <section aria-labelledby="bench-title">
     <div class="sec-head"><span class="no" data-i18n="benchNo">01</span><h2 id="bench-title" data-i18n="benchTitle">Decision bench</h2></div>
-    <p class="sec-sub" data-i18n="benchSub">Adjust the audience, channel, production constraints and dimension weights, and the ranking and recommended product line on the right recalculate live. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk triggers a veto: however high its total, it can only be “conditionally retained”.</p>
+    <p class="sec-sub" data-i18n="benchSub">Work through the steps: set constraints (01), read the ranking (02), inspect evidence (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk triggers a veto: however high its total, it can only be “conditionally retained”.</p>
 
     <div class="bench">
       <!-- Left: inputs & controls -->
-      <aside class="panel controls" aria-label="Inputs and controls">
+      <aside class="panel controls" id="step-constraints" aria-label="Inputs and controls">
+        <p class="step-marker" data-i18n="marker1">Step 01 · Set constraints</p>
         <h3 data-i18n="controlsTitle">Inputs</h3>
         <p class="small" style="margin:0" data-i18n="controlsSub">The exhibition theme is locked to the Borrowed Scenery demo case; everything below is adjustable.</p>
 
@@ -345,7 +549,7 @@
           <select id="audience">
             <option value="all" data-i18n="audAll">Balanced (no single audience)</option>
             <option value="visitor" data-i18n="audVisitor">Museum / exhibition visitors</option>
-            <option value="stationery" data-i18n="audStationery">Stationery &amp; journal users</option>
+            <option value="stationery" data-i18n="audStationery">Stationery &amp; planner users</option>
             <option value="home" data-i18n="audHome">Home &amp; desk users</option>
             <option value="gift" data-i18n="audGift">Gift buyers</option>
           </select>
@@ -403,9 +607,20 @@
 
       <!-- Right: product line + ranking -->
       <div>
-        <div class="panel line-panel">
+        <div class="rank-head" id="step-ranking">
+          <div>
+            <p class="step-marker" data-i18n="marker2">Step 02 · Ranked concepts — and why</p>
+            <h3 data-i18n="rankTitle">Ranking of the 12 candidate concepts</h3>
+            <p class="small" style="margin:8px 0 0" data-i18n="marker3">Step 03 · Open any concept to inspect its dimension-by-dimension evidence and next validation step.</p>
+          </div>
+          <span class="small" id="rank-note"></span>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div id="excluded-zone"></div>
+        <div class="panel line-panel" id="step-line">
           <div class="line-head">
             <div>
+              <p class="step-marker" data-i18n="marker4">Step 04 · Product line &amp; decision card</p>
               <h3 data-i18n="lineTitle">Recommended product line</h3>
               <p class="small" style="margin:2px 0 0" data-i18n="lineSub">Each price tier takes its highest-scoring concept that is neither vetoed nor excluded by constraints, updating live with weights and constraints.</p>
             </div>
@@ -417,19 +632,12 @@
           <div class="line-grid" id="line-grid"></div>
           <p class="line-foot" id="line-foot"></p>
         </div>
-
-        <div class="rank-head">
-          <h3 data-i18n="rankTitle">Ranking of the 12 candidate concepts</h3>
-          <span class="small" id="rank-note"></span>
-        </div>
-        <div class="cards" id="cards"></div>
-        <div id="excluded-zone"></div>
       </div>
     </div>
   </section>
 
   <!-- ================= Research insights ================= -->
-  <section aria-labelledby="research-title">
+  <section aria-labelledby="research-title" id="step-method">
     <div class="sec-head"><span class="no" data-i18n="researchNo">02</span><h2 id="research-title" data-i18n="researchTitle">Insights from 30 cases</h2></div>
     <p class="sec-sub" data-i18n="researchSub">The scoring model is not guesswork. First, 30 real products from museums, gardens, botanic gardens and IP merchandise were researched (five in each of six categories, every product verified to exist; prices verified for 17, with nothing invented to fill the gaps). The findings were then turned into dimensions and weights.</p>
 
@@ -552,24 +760,29 @@ var CURRENCIES = {
    selected currency at render time. */
 var I18N = {
 en: {
-  docTitle:"Culture-to-Product Lab | 文化产品实验室",
+  docTitle:"Culture-to-Product Lab",
   docDesc:"Culture-to-Product Lab: a decision-support prototype that helps small museums, exhibition teams and independent cultural brands decide what a cultural element should become as a product. Demo: Borrowed Scenery — Jiangnan Gardens, Plants and the Four Seasons.",
-  topLang:"Language / 语言", topCurrency:"Currency",
+  topLang:"Language", topCurrency:"Currency",
   fxNoteShort:"Prices are China-market demo prices in CNY, converted at fixed indicative rates — not live FX.",
   kicker:"CULTURAL PRODUCT DECISION TOOL · PROTOTYPE V1",
-  heroTitle:'Culture-to-Product Lab<span class="en">文化产品实验室</span>',
+  heroTitle:'Culture-to-Product Lab<span class="en">Wenchuang · Cultural-Creative Products</span>',
   lede:"Cultural product development rarely lacks ideas. The hard part is judgement: <strong>which cultural element is worth making, in what category, at what price, and without ending up with dead stock.</strong> This tool structures cultural meaning, user context, pricing, production feasibility and risk, so small museums, exhibition teams, independent cultural brands and IP merchandise developers can work it through before prototyping or committing to inventory. It is not an AI image generator, and AI is not the final judge.",
-  demoTag1:"Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> 《借景：江南园林的植物与四季》 (fictional exhibition)",
-  demoTag2:"Core elements: lattice windows · moon gates · winding corridors · Taihu rocks · seasonal plants",
+  demoTag1:"Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> 《借景：江南园林的植物与四季》 (fictional exhibition; 借景 is borrowed scenery, jiejing — the vermilion seal in the composition)",
+  demoTag2:"Core elements: openwork (lattice) windows · moon gates · winding covered corridors · Taihu stone · seasonal plants",
   honest:"<b>Up front:</b> the scores on this page are <b>hypotheses built from research into 30 real cases; they have not yet been validated with users.</b> The validation survey is designed but not yet fielded. Rankings are for discussion and calibration, not market conclusions.",
   stat1:"real cultural-product cases researched", stat2:"candidate product concepts",
   stat3:"scoring dimensions (incl. veto rules)", stat4:"price tiers, {29-249}",
-  benchNo:"01", benchTitle:"Decision bench",
-  benchSub:"Adjust the audience, channel, production constraints and dimension weights, and the ranking and recommended product line on the right recalculate live. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk triggers a veto: however high its total, it can only be “conditionally retained”.",
+  benchNo:"Steps 01–04", benchTitle:"Decision bench",
+  journey1:"Set constraints", journey2:"See the ranking, and why", journey3:"Inspect one concept's evidence",
+  journey4:"Get the product line & decision card", journey5:"Method & research",
+  marker1:"Step 01 · Set constraints", marker2:"Step 02 · Ranked concepts — and why",
+  marker3:"Step 03 · Open any concept to inspect its dimension-by-dimension evidence and next validation step.",
+  marker4:"Step 04 · Product line & decision card",
+  benchSub:"Work through the steps: set constraints (01), read the ranking (02), inspect evidence (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk triggers a veto: however high its total, it can only be “conditionally retained”.",
   controlsTitle:"Inputs",
   controlsSub:"The exhibition theme is locked to the Borrowed Scenery demo case; everything below is adjustable.",
   audienceLabel:"Target audience", audAll:"Balanced (no single audience)",
-  audVisitor:"Museum / exhibition visitors", audStationery:"Stationery & journal users",
+  audVisitor:"Museum / exhibition visitors", audStationery:"Stationery & planner users",
   audHome:"Home & desk users", audGift:"Gift buyers",
   priceLabel:"Price-band focus", priceAll:"All three tiers",
   priceEntry:"Entry {29-49}", priceMain:"Core {69-129}", priceGift:"Gift {199-249}",
@@ -586,7 +799,7 @@ en: {
   lineSub:"Each price tier takes its highest-scoring concept that is neither vetoed nor excluded by constraints, updating live with weights and constraints.",
   copyBtn:"Copy decision summary", downloadBtn:"Download decision card (.md)",
   rankTitle:"Ranking of the 12 candidate concepts",
-  researchNo:"02", researchTitle:"Insights from 30 cases",
+  researchNo:"Step 05 · Credibility", researchTitle:"Insights from 30 cases",
   researchSub:"The scoring model is not guesswork. First, 30 real products from museums, gardens, botanic gardens and IP merchandise were researched (five in each of six categories, every product verified to exist; prices verified for 17, with nothing invented to fill the gaps). The findings were then turned into dimensions and weights.",
   ins1Big:"Fridge magnets ×6 · Plush ×5",
   ins1Title:"The default categories are the most homogenised",
@@ -609,7 +822,7 @@ en: {
   tr4:'<span class="lvl">Medium</span><b>Seasonal binding</b> — blossom-season editions, four-season editing, seasonal scents create a reason to buy now',
   tr5:'<span class="lvl">Medium</span><b>Anthropomorphic / cute translation</b> — the “chubby treasure sword”, bronze chicks: softening solemn objects into companions',
   tr6:'<span class="lvl">Weakest</span><b>Pattern pasting</b> — recognisability rests only on owning the motif; the easiest to substitute',
-  methodNo:"03", methodTitle:"Method & decision log",
+  methodNo:"Step 05 · Continued", methodTitle:"Method & decision log",
   methodSub:"This prototype shows a complete decision process, not a set of isolated scores. Every step is on the record — including the one not done yet.",
   step1No:"1", step1Title:"Case research",
   step1Body:"30 real cultural products, recording category, price, materials, setting, cultural element and channel; the homogenisation problem and six translation methods were drawn from them.",
@@ -629,7 +842,7 @@ en: {
   attr2:"<b>AI assisted with:</b> concept divergence, copy editing, the code prototype and visual drafts;",
   attr3:"AI-generated material is not presented as entirely hand-made work; sources and usage rights for external material are checked.",
   footerSig:"“I’m not a product person who relies on bursts of inspiration. I’m better at finding a problem, breaking it down, and moving an idea step by step into something real.”",
-  footerBody:"Culture-to-Product Lab · Dandan Lu （陆丹丹） — landscape architecture and information systems background; a research-led product person. The demo exhibition is fictional, and concepts and scores are v1 hypotheses awaiting user validation. Prices are China-market demo prices in CNY, converted at fixed indicative rates when another currency is selected. This page is a single-file static prototype with no backend or external dependencies, deployable directly to GitHub Pages.",
+  footerBody:"Culture-to-Product Lab · Dandan Lu — landscape architecture and information systems background; a research-led product person. The demo exhibition is fictional, and concepts and scores are v1 hypotheses awaiting user validation. Prices are China-market demo prices in CNY, converted at fixed indicative rates when another currency is selected. This page is a single-file static prototype with no backend or external dependencies, deployable directly to GitHub Pages.",
   /* dynamic strings */
   rawWeight:"raw", actualWeight:"actual", weightAria:"weight",
   fitPrefix:"Fits · ", priceBandSuffix:" price band",
@@ -638,7 +851,7 @@ en: {
   weightWord:"weight", excludedHead:"Excluded by current constraints (scores still shown for reference)",
   noPickTitle:"No concept available",
   noPickBody:"Under the current constraints, every concept in this tier is vetoed or excluded. Relax a constraint or adjust the weights.",
-  lineFootDefault:"The v1 default line is: entry — Winding-Corridor Stamp Scroll {29-49} · core — Moon-Gate Bookends {69-129} · gift — Borrowed-Scenery Desktop Screen {199-249}.",
+  lineFootDefault:"The v1 default line is: entry — Winding Covered Corridor Stamp Scroll {29-49} · core — Moon-Gate Bookends {69-129} · gift — Borrowed-Scenery Desktop Screen {199-249}.",
   lineFootVeto:" Note: {name} ({score}) ranks highly but triggers the production/risk veto, so it stays out of the product line.",
   rankNote:"{active} concepts ranked under the current weights{excluded}. Scores are hypotheses, awaiting user validation.",
   rankNoteExcluded:", {n} excluded by constraints",
@@ -662,8 +875,13 @@ zh: {
   honest:"<b>先说清：</b>页面里的分数是基于 30 个真实案例研究建立的<b>假设评分，尚未经过用户验证</b>。验证问卷已设计完成、暂缓发放；排名用来讨论和校准，不是市场结论。",
   stat1:"个真实文创案例研究", stat2:"个候选产品概念",
   stat3:"个评分维度（含否决项）", stat4:"级价格梯度 {29-249}",
-  benchNo:"壹", benchTitle:"决策工作台",
-  benchSub:"调整受众、渠道、生产约束和维度权重，右侧排名与推荐产品线会实时重算。权重自动归一化为 100；生产可行性或低风险性 ≤2 分的概念触发否决项，无论总分多高都只能「有条件保留」。",
+  benchNo:"第一至四步", benchTitle:"决策工作台",
+  journey1:"设定约束", journey2:"看排名与理由", journey3:"查单个概念的证据",
+  journey4:"得到产品线与决策卡", journey5:"方法与研究",
+  marker1:"第一步 · 设定约束", marker2:"第二步 · 概念排名与理由",
+  marker3:"第三步 · 展开任一概念，查看逐维度证据与下一步验证。",
+  marker4:"第四步 · 产品线与决策卡",
+  benchSub:"按步骤走：设定约束（第一步）、看排名（第二步）、查证据（第三步）、取产品线（第四步）。调整受众、渠道、生产约束和维度权重时，全部实时重算。权重自动归一化为 100；生产可行性或低风险性 ≤2 分的概念触发否决项，无论总分多高都只能「有条件保留」。",
   controlsTitle:"输入条件",
   controlsSub:"展览主题已锁定为演示案例《借景》；以下条件可自由调整。",
   audienceLabel:"目标人群", audAll:"综合平衡（不限定）",
@@ -684,7 +902,7 @@ zh: {
   lineSub:"每个价格带取未被否决、未被约束排除的最高分概念，随权重与约束实时更新。",
   copyBtn:"复制决策摘要", downloadBtn:"下载决策卡 .md",
   rankTitle:"12 个候选概念排名",
-  researchNo:"贰", researchTitle:"30 个案例研究洞察",
+  researchNo:"第五步 · 可信度", researchTitle:"30 个案例研究洞察",
   researchSub:"评分模型不是拍脑袋：先研究了 30 个博物馆、园林、植物园与 IP 文创真实产品（6 类各 5 个，全部经来源核实存在；17 个核实到价格，未核实项不做推测填充），再把发现转成维度与权重。",
   ins1Big:"冰箱贴 ×6 · 毛绒 ×5",
   ins1Title:"默认品类最同质化",
@@ -707,7 +925,7 @@ zh: {
   tr4:'<span class="lvl">中</span><b>季节 / 时令绑定</b>——花季限定、四季编辑、季节香型制造购买理由',
   tr5:'<span class="lvl">中</span><b>拟人 / 萌化转译</b>——胖宝剑、青铜啾，把严肃对象软化成陪伴角色',
   tr6:'<span class="lvl">最弱</span><b>纹样直贴</b>——辨识度只靠图案独占性，最容易被替代',
-  methodNo:"叁", methodTitle:"方法与决策日志",
+  methodNo:"第五步 · 续", methodTitle:"方法与决策日志",
   methodSub:"这个原型展示的是完整决策流程，而不是一组孤立分数。每一步都保留了记录，包括还没做的那一步。",
   step1No:"一", step1Title:"案例研究",
   step1Body:"30 个真实文创产品，记录品类、价格、材质、场景、文化元素与渠道；归纳同质化问题与六种转译方式。",
@@ -789,8 +1007,8 @@ var CONCEPTS = [
     nextEn:"Build a load-bearing mock-up (card / 3D print) to test stability, then test willingness to pay at {79} / {99} / {139}.",
     nextZh:"做承重样机（纸板 / 3D 打印）测稳定性，再测 {79} / {99} / {139} 三档价格意愿。" },
   { id:"corridor-stamp-scroll", priceMin:29, priceMax:49, band:"entry", motif:"corridor",
-    nameEn:"Winding-Corridor Stamp Scroll", nameZh:"曲廊集章长卷",
-    elementEn:"Winding corridor · seasonal plants", elementZh:"曲廊 · 植物季相",
+    nameEn:"Winding Covered Corridor Stamp Scroll", nameZh:"曲廊集章长卷",
+    elementEn:"Winding covered corridor · seasonal plants", elementZh:"曲廊 · 植物季相",
     categoryEn:"Paper & stamps", categoryZh:"纸品集章",
     translateEn:"Ritual / route translation", translateZh:"仪式 / 路线转译",
     audience:["visitor","stationery"], channel:["onsite"],
@@ -815,8 +1033,8 @@ var CONCEPTS = [
     nextEn:"First validate how much people want it and their price ceiling, then decide whether the electronics are worth prototyping. The veto stands until costs are controlled.",
     nextZh:"先验证用户想要的程度与价格上限，再决定是否投入电子方案打样；维持否决直到成本可控。" },
   { id:"taihu-rock-set", priceMin:69, priceMax:129, band:"main", motif:"stone",
-    nameEn:"Taihu Rock Building Set", nameZh:"太湖石可拼搭摆件",
-    elementEn:"Taihu rock · rock stacking", elementZh:"太湖石 · 叠石",
+    nameEn:"Taihu Stone Building Set", nameZh:"太湖石可拼搭摆件",
+    elementEn:"Taihu stone · rock stacking", elementZh:"太湖石 · 叠石",
     categoryEn:"Buildable ornament", categoryZh:"拼搭摆件",
     translateEn:"Structural / hands-on translation", translateZh:"结构 / 动手转译",
     audience:["home","gift","visitor"], channel:["online","onsite"],
@@ -829,25 +1047,25 @@ var CONCEPTS = [
     nextZh:"用低成本材料做拼搭原型，测拼搭乐趣与成品稳定性，再估模具成本。" },
   { id:"desktop-screen", priceMin:199, priceMax:249, band:"gift", motif:"screen",
     nameEn:"Borrowed-Scenery Desktop Screen", nameZh:"借景桌面屏风",
-    elementEn:"Framed view · four-season plants", elementZh:"框景 · 四季植物",
+    elementEn:"Framed scenery · four-season plants", elementZh:"框景 · 四季植物",
     categoryEn:"Home ornament", categoryZh:"家居摆件",
-    translateEn:"Framed-view translation", translateZh:"框景转译",
+    translateEn:"Framed-scenery translation", translateZh:"框景转译",
     audience:["home","gift"], channel:["online","onsite"],
     scores:[5,4,3,5,4,5,3,4,3,5],
-    reasonEn:"Interchangeable four-season plant panels in a framed structure bring the garden to the desk. Strong on both aesthetics and story.",
+    reasonEn:"Interchangeable four-season plant panels within a framed-scenery structure bring the garden to the desk. Strong on both aesthetics and story.",
     reasonZh:"用可更换的四季植物画面与框景结构把园林带到桌面，审美与叙事都强。",
-    riskEn:"Size, packaging and price thresholds are high, and everyday usefulness is weaker than the bookends or journal.",
+    riskEn:"Size, packaging and price thresholds are high, and everyday usefulness is weaker than the bookends or planner.",
     riskZh:"体积、包装与价格门槛较高，日常实用性弱于书立和手账。",
     nextEn:"Make a full-scale paper model to test desk footprint and packaging volume; test gift buyers’ acceptance of {229}.",
     nextZh:"做等比例纸模测桌面占地与包装体积，测礼赠人群对 {229} 的接受度。" },
   { id:"season-calendar-journal", priceMin:69, priceMax:129, band:"main", motif:"calendar",
-    nameEn:"Four-Season Plant Calendar Journal", nameZh:"四季植物日历手账",
+    nameEn:"Four-Season Plant Calendar Planner", nameZh:"四季植物日历手账",
     elementEn:"Four-season plants", elementZh:"四季植物",
-    categoryEn:"Stationery & journal", categoryZh:"文具手账",
+    categoryEn:"Stationery & planners", categoryZh:"文具手账",
     translateEn:"Seasonal editing translation", translateZh:"时令编辑转译",
     audience:["stationery"], channel:["online","onsite"],
     scores:[4,3,5,4,5,4,4,4,4,5],
-    reasonEn:"Edits the garden’s four seasons into a year-round calendar journal: high use frequency, and seasonal extension is built in.",
+    reasonEn:"Edits the garden’s four seasons into a year-round calendar planner: high use frequency, and seasonal extension is built in.",
     reasonZh:"把园林四季编辑成全年使用的日历手账，实用频率高，季节延展天然成立。",
     riskEn:"Content editing is a large workload, and tying it to a specific year creates inventory expiry risk.",
     riskZh:"内容编辑工作量大，年份绑定会带来库存时效风险。",
@@ -920,12 +1138,12 @@ var CONCEPTS = [
     nextZh:"小样盲测四季香型辨识度；载体走纸花 / 扩香石等低成本方案。" },
   { id:"moss-kit", priceMin:69, priceMax:129, band:"main", motif:"moss",
     nameEn:"Moss Mini-Landscape Kit", nameZh:"青苔微景观材料包",
-    elementEn:"Moss · miniature garden", elementZh:"青苔 · 微缩园林",
-    categoryEn:"DIY kit", categoryZh:"DIY 材料包",
+    elementEn:"Moss · miniature landscape", elementZh:"青苔 · 微缩园林",
+    categoryEn:"DIY terrarium kit", categoryZh:"DIY 材料包",
     translateEn:"Hands-on / living translation", translateZh:"动手 / 活体转译",
     audience:["home","visitor"], channel:["online","onsite"], flags:["live"],
     scores:[4,4,3,4,3,4,3,4,2,3],
-    reasonEn:"The hands-on assembly process is experiential and connects to miniature garden landscapes.",
+    reasonEn:"The hands-on assembly process is experiential and connects to miniature landscape / terrarium making.",
     reasonZh:"动手组装过程有体验感，连接园林微缩景观。",
     riskEn:"Care failure, germination rates and seasonal limits directly damage the experience.",
     riskZh:"活体养护失败、发芽率与季节限制会直接伤害体验。",
@@ -934,7 +1152,7 @@ var CONCEPTS = [
 ];
 
 var AUDIENCE_LABEL = {
-  en:{ visitor:"Visitors", stationery:"Stationery & journal", home:"Home & desk", gift:"Gift buyers" },
+  en:{ visitor:"Visitors", stationery:"Stationery & planners", home:"Home & desk", gift:"Gift buyers" },
   zh:{ visitor:"游客", stationery:"文具手账", home:"家居桌面", gift:"礼赠" }
 };
 var CHANNEL_LABEL = {
@@ -952,7 +1170,7 @@ var BANDS = [
     noteZh:"进入书桌与日常动作，是产品线的销量与口碑核心。" },
   { key:"gift",
     roleEn:"GIFT · AESTHETIC PREMIUM", roleZh:"礼品款 · 审美溢价",
-    noteEn:"Framed views and four-season narrative carry gifting, lifting basket size and brand image.",
+    noteEn:"Framed scenery and four-season narrative carry gifting, lifting basket size and brand image.",
     noteZh:"以框景与四季叙事承接礼赠，拉高客单与品牌形象。" }
 ];
 
@@ -972,7 +1190,7 @@ var MOTIFS = {
   moss:'<path d="M8 40 h32 M12 40 q0-10 8-11 q1-8 9-7 q8 0 8 9 q5 2 3 9"/><circle cx="20" cy="33" r="1.8"/><circle cx="29" cy="30" r="1.8"/>'
 };
 function motifSvg(key){
-  return '<svg viewBox="0 0 48 48" fill="none" stroke="var(--green-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (MOTIFS[key] || MOTIFS.gate) + '</svg>';
+  return '<svg viewBox="0 0 48 48" fill="none" stroke="var(--pine)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (MOTIFS[key] || MOTIFS.gate) + '</svg>';
 }
 
 /* ---------- State & initial language / currency ----------
@@ -1085,6 +1303,10 @@ function renderStatic(){
   enBtn.setAttribute("aria-pressed", state.lang === "en" ? "true" : "false");
   zhBtn.setAttribute("aria-pressed", state.lang === "zh" ? "true" : "false");
   document.getElementById("currency").value = state.currency;
+  var journey = document.querySelector(".journey");
+  if (journey) journey.setAttribute("aria-label", state.lang === "en" ? "Steps" : "步骤");
+  var controls = document.getElementById("step-constraints");
+  if (controls) controls.setAttribute("aria-label", state.lang === "en" ? "Inputs and controls" : "输入条件与控制");
 }
 
 /* ---------- Render: weight sliders ---------- */
@@ -1335,7 +1557,6 @@ document.getElementById("currency").addEventListener("change", function(){
 });
 
 /* ---------- Init: weights open on desktop, collapsed on phones ---------- */
-if (window.innerWidth > 920) document.getElementById("weights-box").open = true;
 renderAll();
 </script>
 </body>
