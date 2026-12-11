@@ -4,6 +4,8 @@ A decision-support prototype that helps small museums, exhibition teams, indepen
 
 帮助小型博物馆、展览团队、独立文创品牌和 IP 周边开发者判断：**一个文化元素应该做成什么产品，哪个概念值得做，哪个应该淘汰**——在打样和投入库存之前。
 
+**Live demo / 在线演示：** [English](https://leanldd.github.io/culture-to-product-lab/?lang=en) · [中文](https://leanldd.github.io/culture-to-product-lab/?lang=zh)
+
 **Demo case / 演示案例：** 《借景：江南园林的植物与四季》 *Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons* (a fictional exhibition)
 
 ## What it does / 它做什么

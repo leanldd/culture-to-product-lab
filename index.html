@@ -1,20 +1,24 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Culture-to-Product Lab 文化产品实验室：帮助小型博物馆、展览团队与独立文创品牌判断文化元素应该做成什么产品。演示案例《借景：江南园林的植物与四季》。" />
+<meta name="description" content="Culture-to-Product Lab: a decision-support prototype that helps small museums, exhibition teams and independent cultural brands decide what a cultural element should become as a product. Demo: Borrowed Scenery — Jiangnan Gardens, Plants and the Four Seasons." />
 <link rel="icon" href="data:," />
-<title>Culture-to-Product Lab｜文化产品实验室</title>
+<title>Culture-to-Product Lab | 文化产品实验室</title>
 <!--
-  Culture-to-Product Lab — 单文件静态原型
-  无后端、无构建步骤、无外部 CDN / 字体 / 图片 / API。
-  可直接以本地文件打开，也可部署到 GitHub Pages（相对路径，支持仓库子路径）。
-  结构：1) 样式  2) 页面骨架  3) 数据（12 个概念 / 10 个维度）  4) 评分与渲染逻辑
+  Culture-to-Product Lab — single-file static prototype / 单文件静态原型
+  No backend, no build step, no external CDN / fonts / images / APIs.
+  Bilingual (EN / 中文): defaults to English unless the browser language
+  starts with "zh"; ?lang=en / ?lang=zh overrides (for CV links).
+  Currency selector converts from CNY base prices at fixed indicative
+  demo rates (see CURRENCIES in the script); ?currency=AUD overrides.
+  Deploys as-is to GitHub Pages (relative paths, repo sub-path safe).
+  Structure: 1) styles  2) page skeleton  3) i18n + data  4) scoring/rendering
 -->
 <style>
-  /* ============ 1. 设计变量：墨绿 / 暖纸 / 哑金 ============ */
+  /* ============ 1. Design tokens: ink green / warm paper / muted gold ============ */
   :root{
     --paper:#f6f1e6; --paper-2:#efe6d4; --card:#fffdf7; --card-2:#faf5ea;
     --ink:#22312a; --ink-2:#5c6d62; --ink-3:#8a968c;
@@ -24,8 +28,8 @@
     --red:#9c3d2e; --red-soft:#f3e0d9;
     --amber:#8a5f0e; --amber-soft:#f1e6c8;
     --shadow:0 1px 2px rgba(60,48,20,.06),0 8px 24px rgba(60,48,20,.07);
-    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
-    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    --serif:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   }
   @media (prefers-color-scheme:dark){
     :root{
@@ -55,11 +59,23 @@
   .small{font-size:.86rem;color:var(--ink-2)}
   .tiny{font-size:.78rem;color:var(--ink-3)}
 
-  /* ============ 2. 页眉 / Hero ============ */
+  /* ============ 2. Language / currency toolbar ============ */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 10px rgba(60,48,20,.08)}
+  .topbar-in{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .tb-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .tb-label{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink-2);text-transform:uppercase}
+  .lang-toggle{display:inline-flex;border:1.5px solid var(--green);border-radius:999px;overflow:hidden}
+  .lang-toggle button{border:none;background:transparent;color:var(--green);font-size:.95rem;font-weight:700;padding:8px 20px;cursor:pointer;min-height:42px}
+  .lang-toggle button.on{background:var(--green);color:#f6f1e6}
+  @media (prefers-color-scheme:dark){.lang-toggle button.on{color:#12211a}}
+  .currency-select{border:1.5px solid var(--line);border-radius:999px;background:var(--card-2);color:var(--ink);font-size:.95rem;font-weight:600;padding:8px 14px;cursor:pointer;min-height:42px}
+  .tb-note{font-size:.78rem;color:var(--ink-3);margin-left:auto;max-width:34em;line-height:1.45}
+
+  /* ============ 3. Hero ============ */
   .hero{border-bottom:1px solid var(--line);background:
     radial-gradient(560px 300px at 88% -60px,var(--gold-soft),transparent 70%),
     linear-gradient(180deg,var(--card-2),var(--paper));}
-  .hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:44px 0 36px}
+  .hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:38px 0 36px}
   .kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.82rem;letter-spacing:.18em;font-weight:600}
   .kicker::after{content:"";height:1px;width:52px;background:var(--gold);opacity:.6}
   .hero h1{font-size:clamp(1.9rem,4.6vw,3rem);margin:12px 0 4px;color:var(--green)}
@@ -78,17 +94,17 @@
   .hero-stats b{display:block;font-family:var(--serif);font-size:1.55rem;color:var(--green);line-height:1.2}
   .hero-stats span{font-size:.82rem;color:var(--ink-2)}
 
-  /* ============ 3. 通用区块 ============ */
+  /* ============ 4. Generic sections ============ */
   section{padding:38px 0 6px}
   .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
   .sec-head h2{font-size:1.55rem;color:var(--green)}
   .sec-head .no{font-family:var(--serif);color:var(--gold);font-size:1.05rem}
   .sec-sub{color:var(--ink-2);max-width:46em;margin:0 0 20px}
 
-  /* ============ 4. 决策工作台布局 ============ */
+  /* ============ 5. Decision bench layout ============ */
   .bench{display:grid;grid-template-columns:348px 1fr;gap:22px;align-items:start;padding-bottom:10px}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-  .controls{position:sticky;top:14px;padding:20px}
+  .controls{position:sticky;top:84px;padding:20px}
   .controls h3{font-size:1.08rem;color:var(--green);margin-bottom:2px}
   .field{margin-top:16px}
   .field label{display:block;font-size:.85rem;font-weight:600;color:var(--ink-2);margin-bottom:6px}
@@ -114,7 +130,7 @@
   .wrow input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:var(--green-2);margin:0;cursor:pointer}
   .w-note{font-size:.78rem;color:var(--ink-3);margin-top:10px;line-height:1.55}
 
-  /* ============ 5. 产品线推荐 ============ */
+  /* ============ 6. Recommended product line ============ */
   .line-panel{padding:20px;margin-bottom:20px}
   .line-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
   .line-head h3{font-size:1.15rem;color:var(--green)}
@@ -125,14 +141,15 @@
   @media (prefers-color-scheme:dark){.btn{color:#12211a}.btn.ghost{color:var(--green)}}
   .line-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
   .line-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card-2);position:relative}
-  .line-card .role{font-size:.8rem;letter-spacing:.14em;color:var(--gold);font-weight:700}
-  .line-card h4{font-family:var(--serif);font-size:1.22rem;margin:6px 0 2px;color:var(--ink)}
+  .line-card .role{font-size:.8rem;letter-spacing:.14em;color:var(--gold);font-weight:700;padding-right:54px}
+  .line-card h4{font-family:var(--serif);font-size:1.22rem;margin:6px 0 2px;color:var(--ink);line-height:1.35;padding-right:54px}
+  .name-sub{display:block;font-family:var(--sans);font-size:.78rem;font-weight:500;color:var(--ink-3);letter-spacing:.02em;margin-top:2px}
   .line-card .price{color:var(--green);font-weight:700;font-size:1.02rem}
   .line-card .score{position:absolute;top:14px;right:16px;font-family:var(--serif);font-size:1.35rem;color:var(--green)}
   .line-card p{margin:8px 0 0;font-size:.88rem;color:var(--ink-2);line-height:1.6}
   .line-foot{margin-top:14px;font-size:.84rem;color:var(--ink-2)}
 
-  /* ============ 6. 概念排名卡 ============ */
+  /* ============ 7. Concept ranking cards ============ */
   .rank-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 2px 12px}
   .rank-head h3{font-size:1.15rem;color:var(--green)}
   .cards{display:grid;gap:12px}
@@ -152,15 +169,15 @@
   .reason{margin:9px 0 0;font-size:.93rem}
   .risk{margin:5px 0 0;font-size:.87rem;color:var(--ink-2)}
   .risk b{color:var(--red);font-weight:600}
-  .score-box{text-align:right;min-width:86px}
+  .score-box{text-align:right;min-width:96px;max-width:150px}
   .score-box .num{font-family:var(--serif);font-size:1.9rem;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
   .score-box .of{font-size:.74rem;color:var(--ink-3)}
-  .verdict{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 11px}
+  .verdict{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 11px;line-height:1.35}
   .v-priority{background:var(--green-soft);color:var(--green);border:1px solid var(--green-2)}
   .v-watch{background:var(--gold-soft);color:var(--amber);border:1px solid var(--gold)}
   .v-veto{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
   .v-hold{background:var(--card-2);color:var(--ink-3);border:1px solid var(--line)}
-  .price-line{margin-top:7px;font-weight:700;color:var(--ink);font-size:.95rem}
+  .price-line{margin-top:7px;font-weight:700;color:var(--ink);font-size:.95rem;white-space:nowrap}
   .expand-btn{margin-top:12px;border:1px solid var(--line);background:var(--card-2);color:var(--green);border-radius:10px;padding:8px 16px;font-size:.88rem;cursor:pointer;font-weight:600;width:100%}
   .expand-btn:hover{border-color:var(--gold)}
   .detail{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
@@ -168,16 +185,16 @@
   .bars{display:grid;grid-template-columns:1fr 1fr;gap:7px 26px}
   .bar-row{display:grid;grid-template-columns:1fr auto;gap:1px 8px;font-size:.83rem}
   .bar-row .bl{color:var(--ink-2)}
-  .bar-row .bv{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  .bar-row .bv{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
   .bar-row .bv b{color:var(--ink)}
   .bar-track{grid-column:1/-1;height:7px;border-radius:99px;background:var(--paper-2);overflow:hidden}
-  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green-2),var(--gold));transition:width .35s ease}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green-2),var(--gold));transition:width .35s ease;display:block}
   .bar-fill.low{background:var(--red)}
   .next-step{margin-top:14px;background:var(--green-soft);border-radius:12px;padding:11px 15px;font-size:.9rem}
   .next-step b{color:var(--green)}
   .excluded-head{margin:22px 2px 10px;font-family:var(--serif);color:var(--ink-2);font-size:1.02rem}
 
-  /* ============ 7. 研究洞察 ============ */
+  /* ============ 8. Research insights ============ */
   .insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .insight{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
   .insight .big{font-family:var(--serif);font-size:1.7rem;color:var(--green);line-height:1.25}
@@ -190,12 +207,13 @@
   .gradient .g1{background:var(--green-soft)} .gradient .g2{background:var(--gold-soft)} .gradient .g3{background:var(--red-soft)}
   .gradient b{display:block;font-family:var(--serif);font-size:1.18rem;color:var(--ink)}
   .gradient span{font-size:.83rem;color:var(--ink-2)}
+  .fx-note{margin-top:12px;font-size:.8rem;color:var(--ink-3)}
   .translate-list{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
   .translate-list li{font-size:.92rem;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--card-2)}
   .translate-list b{color:var(--green)}
-  .translate-list .lvl{float:right;font-size:.78rem;color:var(--gold);font-weight:700}
+  .translate-list .lvl{float:right;font-size:.78rem;color:var(--gold);font-weight:700;margin-left:10px}
 
-  /* ============ 8. 方法与决策日志 ============ */
+  /* ============ 9. Method & decision log ============ */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
   .step .no{font-family:var(--serif);color:var(--gold);font-size:1.3rem}
@@ -211,9 +229,9 @@
   footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-2);font-size:.88rem}
   footer .sig{font-family:var(--serif);color:var(--green);font-size:1rem}
 
-  /* ============ 9. 响应式 ============ */
+  /* ============ 10. Responsive ============ */
   @media (max-width:920px){
-    .hero-in{grid-template-columns:1fr;padding-top:32px}
+    .hero-in{grid-template-columns:1fr;padding-top:28px}
     .hero-art{order:-1;justify-content:flex-start}
     .hero-art svg{width:210px}
     .bench{grid-template-columns:1fr}
@@ -222,13 +240,16 @@
     .steps{grid-template-columns:1fr 1fr}
     .two-col,.translate-list{grid-template-columns:1fr}
     .hero-stats{grid-template-columns:1fr 1fr}
+    .tb-note{display:none}
   }
   @media (max-width:560px){
     .wrap{padding:0 14px}
+    .topbar-in{gap:8px 14px;padding-top:8px;padding-bottom:8px}
+    .lang-toggle button{padding:7px 16px}
     .card-main{grid-template-columns:36px 1fr auto;gap:10px}
     .motif{display:none}
     .rank-no{width:34px;height:34px;font-size:.95rem}
-    .score-box{min-width:70px}
+    .score-box{min-width:76px;max-width:104px}
     .score-box .num{font-size:1.55rem}
     .bars{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
@@ -238,24 +259,48 @@
 </head>
 <body>
 
-<!-- ================= 页眉：工具定位 + 演示案例 ================= -->
+<!-- ================= Language / currency toolbar ================= -->
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="tb-group">
+      <span class="tb-label" data-i18n="topLang">Language / 语言</span>
+      <div class="lang-toggle" role="group" aria-label="Language / 语言">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <div class="tb-group">
+      <label class="tb-label" for="currency" data-i18n="topCurrency">Currency</label>
+      <select class="currency-select" id="currency" aria-label="Currency / 币种">
+        <option value="CNY">CNY ¥</option>
+        <option value="AUD">AUD A$</option>
+        <option value="USD">USD US$</option>
+        <option value="EUR">EUR €</option>
+        <option value="GBP">GBP £</option>
+        <option value="JPY">JPY ¥</option>
+        <option value="HKD">HKD HK$</option>
+      </select>
+    </div>
+    <p class="tb-note" data-i18n="fxNoteShort">Prices are China-market demo prices in CNY, converted at fixed indicative rates — not live FX.</p>
+  </div>
+</div>
+
+<!-- ================= Hero: positioning + demo case ================= -->
 <header class="hero">
   <div class="wrap">
     <div class="hero-in">
       <div>
-        <div class="kicker">文创开发决策助手 · 原型 v1</div>
-        <h1>文化产品实验室
-          <span class="en">Culture-to-Product Lab</span>
-        </h1>
-        <p class="lede">文创开发不缺想法，难的是判断：<strong>哪个文化元素值得做、做成什么品类、定价多少、会不会压库存。</strong>这个工具把文化理解、用户场景、价格、生产可行性与风险结构化，帮助小型博物馆、展览团队、独立文创品牌和 IP 周边开发者，在打样和投入库存之前先算清楚。它不是 AI 图片生成器，AI 也不做最终裁判。</p>
+        <div class="kicker" data-i18n="kicker">CULTURAL PRODUCT DECISION TOOL · PROTOTYPE V1</div>
+        <h1 data-i18n="heroTitle">Culture-to-Product Lab<span class="en">文化产品实验室</span></h1>
+        <p class="lede" data-i18n="lede">Cultural product development rarely lacks ideas. The hard part is judgement: <strong>which cultural element is worth making, in what category, at what price, and without ending up with dead stock.</strong> This tool structures cultural meaning, user context, pricing, production feasibility and risk, so small museums, exhibition teams, independent cultural brands and IP merchandise developers can work it through before prototyping or committing to inventory. It is not an AI image generator, and AI is not the final judge.</p>
         <div class="demo-tag">
-          <span>演示案例 <b>《借景：江南园林的植物与四季》</b>（虚构展览）</span>
-          <span>核心元素：漏窗 · 月洞门 · 曲廊 · 太湖石 · 四季植物</span>
+          <span data-i18n="demoTag1">Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> 《借景：江南园林的植物与四季》 (fictional exhibition)</span>
+          <span data-i18n="demoTag2">Core elements: lattice windows · moon gates · winding corridors · Taihu rocks · seasonal plants</span>
         </div>
-        <div class="honest"><b>先说清：</b>页面里的分数是基于 30 个真实案例研究建立的<b>假设评分，尚未经过用户验证</b>。验证问卷已设计完成、暂缓发放；排名用来讨论和校准，不是市场结论。</div>
+        <div class="honest" data-i18n="honest"><b>Up front:</b> the scores on this page are <b>hypotheses built from research into 30 real cases; they have not yet been validated with users.</b> The validation survey is designed but not yet fielded. Rankings are for discussion and calibration, not market conclusions.</div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <!-- 月洞门 + 漏窗 + 曲廊 线描母题（内联 SVG，无外部图片） -->
+        <!-- Moon gate + lattice window + corridor line motif (inline SVG, no external images) -->
         <svg viewBox="0 0 320 300" fill="none" stroke-linecap="round">
           <circle cx="252" cy="52" r="26" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5"/>
           <circle cx="140" cy="150" r="104" stroke="var(--green)" stroke-width="3"/>
@@ -274,99 +319,99 @@
       </div>
     </div>
     <div class="hero-stats">
-      <div><b>30</b><span>个真实文创案例研究</span></div>
-      <div><b>12</b><span>个候选产品概念</span></div>
-      <div><b>10</b><span>个评分维度（含否决项）</span></div>
-      <div><b>3</b><span>级价格梯度 ¥29–249</span></div>
+      <div><b>30</b><span data-i18n="stat1">real cultural-product cases researched</span></div>
+      <div><b>12</b><span data-i18n="stat2">candidate product concepts</span></div>
+      <div><b>10</b><span data-i18n="stat3">scoring dimensions (incl. veto rules)</span></div>
+      <div><b>3</b><span data-i18n="stat4">price tiers, {29-249}</span></div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- ================= 决策工作台 ================= -->
+  <!-- ================= Decision bench ================= -->
   <section aria-labelledby="bench-title">
-    <div class="sec-head"><span class="no">壹</span><h2 id="bench-title">决策工作台</h2></div>
-    <p class="sec-sub">调整受众、渠道、生产约束和维度权重，右侧排名与推荐产品线会实时重算。权重自动归一化为 100；生产可行性或低风险性 ≤2 分的概念触发否决项，无论总分多高都只能「有条件保留」。</p>
+    <div class="sec-head"><span class="no" data-i18n="benchNo">01</span><h2 id="bench-title" data-i18n="benchTitle">Decision bench</h2></div>
+    <p class="sec-sub" data-i18n="benchSub">Adjust the audience, channel, production constraints and dimension weights, and the ranking and recommended product line on the right recalculate live. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk triggers a veto: however high its total, it can only be “conditionally retained”.</p>
 
     <div class="bench">
-      <!-- 左：输入与控制 -->
-      <aside class="panel controls" aria-label="输入与控制">
-        <h3>输入条件</h3>
-        <p class="small" style="margin:0">展览主题已锁定为演示案例《借景》；以下条件可自由调整。</p>
+      <!-- Left: inputs & controls -->
+      <aside class="panel controls" aria-label="Inputs and controls">
+        <h3 data-i18n="controlsTitle">Inputs</h3>
+        <p class="small" style="margin:0" data-i18n="controlsSub">The exhibition theme is locked to the Borrowed Scenery demo case; everything below is adjustable.</p>
 
         <div class="field">
-          <label for="audience">目标人群</label>
+          <label for="audience" data-i18n="audienceLabel">Target audience</label>
           <select id="audience">
-            <option value="all">综合平衡（不限定）</option>
-            <option value="visitor">博物馆 / 展览游客</option>
-            <option value="stationery">文具与手账用户</option>
-            <option value="home">家居与桌面用户</option>
-            <option value="gift">礼赠人群</option>
+            <option value="all" data-i18n="audAll">Balanced (no single audience)</option>
+            <option value="visitor" data-i18n="audVisitor">Museum / exhibition visitors</option>
+            <option value="stationery" data-i18n="audStationery">Stationery &amp; journal users</option>
+            <option value="home" data-i18n="audHome">Home &amp; desk users</option>
+            <option value="gift" data-i18n="audGift">Gift buyers</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="priceFocus">价格带侧重</label>
+          <label for="priceFocus" data-i18n="priceLabel">Price-band focus</label>
           <select id="priceFocus">
-            <option value="all">三级梯度全覆盖</option>
-            <option value="entry">入门款 ¥29–49</option>
-            <option value="main">主力款 ¥69–129</option>
-            <option value="gift">礼品款 ¥199–249</option>
+            <option value="all" data-i18n="priceAll">All three tiers</option>
+            <option value="entry" data-i18n="priceEntry">Entry {29-49}</option>
+            <option value="main" data-i18n="priceMain">Core {69-129}</option>
+            <option value="gift" data-i18n="priceGift">Gift {199-249}</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="channel">销售渠道</label>
+          <label for="channel" data-i18n="channelLabel">Sales channel</label>
           <select id="channel">
-            <option value="all">不限定渠道</option>
-            <option value="onsite">馆内 / 展览商店</option>
-            <option value="online">线上电商</option>
+            <option value="all" data-i18n="chanAll">No channel specified</option>
+            <option value="onsite" data-i18n="chanOnsite">Museum / exhibition shop</option>
+            <option value="online" data-i18n="chanOnline">Online retail</option>
           </select>
         </div>
-        <p class="tiny" style="margin:8px 0 0">人群、价格与渠道用于标注适配概念，不改变模型分；真正改变排名的是下面的约束与权重。</p>
+        <p class="tiny" style="margin:8px 0 0" data-i18n="controlsNote">Audience, price and channel tag the concepts that fit; they do not change model scores. Constraints and weights are what actually move the ranking.</p>
 
         <div class="field">
-          <label>生产约束（开启后排除相关概念）</label>
+          <label data-i18n="constraintsLabel">Production constraints (switching one on excludes related concepts)</label>
           <div class="toggles">
             <label class="toggle" id="tg-no-elec-wrap">
               <input type="checkbox" id="tg-no-elec" />
-              <span>无电子件<small>排除漏窗光影夜灯（灯具 / 发热 / 维护）</small></span>
+              <span><span data-i18n="tgElec">No electronics</span><small data-i18n="tgElecSmall">Excludes the lattice-window lamp (lighting / heat / maintenance)</small></span>
             </label>
             <label class="toggle" id="tg-no-live-wrap">
               <input type="checkbox" id="tg-no-live" />
-              <span>无活体植物<small>排除古树礼盒、青苔微景观材料包</small></span>
+              <span><span data-i18n="tgLive">No living plants</span><small data-i18n="tgLiveSmall">Excludes the ancient-tree gift box and moss kit</small></span>
             </label>
             <label class="toggle" id="tg-low-stock-wrap">
               <input type="checkbox" id="tg-low-stock" />
-              <span>低库存风险优先<small>排除低风险性 ≤3 分的概念</small></span>
+              <span><span data-i18n="tgStock">Low inventory risk first</span><small data-i18n="tgStockSmall">Excludes concepts scoring 3 or below on low risk</small></span>
             </label>
           </div>
         </div>
 
         <div class="field">
-          <label>权重预设</label>
+          <label data-i18n="presetsLabel">Weight presets</label>
           <div class="presets" id="presets"></div>
         </div>
 
         <details class="weights" id="weights-box">
-          <summary>调整 10 个维度权重</summary>
+          <summary data-i18n="weightsSummary">Adjust the 10 dimension weights</summary>
           <div id="weight-rows"></div>
-          <p class="w-note">滑杆为原始权重，右侧百分比为归一化后的实际权重（合计 100%）。v1 默认权重来自 30 个案例研究的启示：文化辨识度与结构转译最高，生产与风险主要作否决项。</p>
+          <p class="w-note" data-i18n="weightsNote">Sliders are raw weights; the percentage is the normalised weight actually used (totalling 100%). The v1 defaults come from the 30-case research: cultural recognisability and structural translation weigh most; production and risk act mainly as vetoes.</p>
         </details>
       </aside>
 
-      <!-- 右：产品线 + 排名 -->
+      <!-- Right: product line + ranking -->
       <div>
-        <div class="panel line-panel" aria-label="推荐产品线">
+        <div class="panel line-panel">
           <div class="line-head">
             <div>
-              <h3>当前推荐产品线</h3>
-              <p class="small" style="margin:2px 0 0">每个价格带取未被否决、未被约束排除的最高分概念，随权重与约束实时更新。</p>
+              <h3 data-i18n="lineTitle">Recommended product line</h3>
+              <p class="small" style="margin:2px 0 0" data-i18n="lineSub">Each price tier takes its highest-scoring concept that is neither vetoed nor excluded by constraints, updating live with weights and constraints.</p>
             </div>
             <div class="line-actions">
-              <button class="btn ghost" id="copy-summary" type="button">复制决策摘要</button>
-              <button class="btn" id="download-summary" type="button">下载决策卡 .md</button>
+              <button class="btn ghost" id="copy-summary" type="button" data-i18n="copyBtn">Copy decision summary</button>
+              <button class="btn" id="download-summary" type="button" data-i18n="downloadBtn">Download decision card (.md)</button>
             </div>
           </div>
           <div class="line-grid" id="line-grid"></div>
@@ -374,7 +419,7 @@
         </div>
 
         <div class="rank-head">
-          <h3>12 个候选概念排名</h3>
+          <h3 data-i18n="rankTitle">Ranking of the 12 candidate concepts</h3>
           <span class="small" id="rank-note"></span>
         </div>
         <div class="cards" id="cards"></div>
@@ -383,90 +428,91 @@
     </div>
   </section>
 
-  <!-- ================= 研究洞察 ================= -->
+  <!-- ================= Research insights ================= -->
   <section aria-labelledby="research-title">
-    <div class="sec-head"><span class="no">贰</span><h2 id="research-title">30 个案例研究洞察</h2></div>
-    <p class="sec-sub">评分模型不是拍脑袋：先研究了 30 个博物馆、园林、植物园与 IP 文创真实产品（6 类各 5 个，全部经来源核实存在；17 个核实到价格，未核实项不做推测填充），再把发现转成维度与权重。</p>
+    <div class="sec-head"><span class="no" data-i18n="researchNo">02</span><h2 id="research-title" data-i18n="researchTitle">Insights from 30 cases</h2></div>
+    <p class="sec-sub" data-i18n="researchSub">The scoring model is not guesswork. First, 30 real products from museums, gardens, botanic gardens and IP merchandise were researched (five in each of six categories, every product verified to exist; prices verified for 17, with nothing invented to fill the gaps). The findings were then turned into dimensions and weights.</p>
 
     <div class="insight-grid">
       <article class="insight">
-        <div class="big">冰箱贴 ×6 · 毛绒 ×5</div>
-        <h3>默认品类最同质化</h3>
-        <p>30 个案例里冰箱贴出现 6 次、毛绒 5 次，是当前博物馆文创的「默认品类」——进入门槛低，但同质化也最严重，甚至出现同一运营品牌跨园复制。评分模型因此单独惩罚「换个图案就能卖」的概念。</p>
+        <div class="big" data-i18n="ins1Big">Fridge magnets ×6 · Plush ×5</div>
+        <h3 data-i18n="ins1Title">The default categories are the most homogenised</h3>
+        <p data-i18n="ins1Body">Fridge magnets appear six times and plush toys five times across the 30 cases — the current “default categories” of museum merchandise. They are easy to enter but the most copycat-prone; one operator even replicates the same product across different gardens. The model therefore penalises concepts that could sell with any pattern swapped in.</p>
       </article>
       <article class="insight">
-        <div class="big">结构 / 动作转译</div>
-        <h3>拉开差距的不是品类</h3>
-        <p>真正出圈的案例靠结构与动作：天宫藻井冰箱贴可拆层、衡山杯「手起杯落如盖印」、考古盲盒动手挖掘。文化元素进入使用动作，而非停留在表面图案——这是权重第二高的维度来源。</p>
+        <div class="big" data-i18n="ins2Big">Structural / action translation</div>
+        <h3 data-i18n="ins2Title">Category is not what sets products apart</h3>
+        <p data-i18n="ins2Body">The breakout cases work through structure and action: a Tiangong caisson fridge magnet that comes apart in layers, a Hengshan cup lifted and set down like a seal stamp, an archaeology blind box you dig into. The cultural element enters the act of using the product instead of sitting on its surface — the source of the second-highest-weighted dimension.</p>
       </article>
       <article class="insight">
-        <div class="big">真实个体叙事</div>
-        <h3>稀缺性来自故事</h3>
-        <p>宝华玉兰的近十年保育、文徵明手植紫藤、红山动物园「杜杜」——绑定一株植物或一个个体的真实故事，叙事不可复制。加上集章护照式的仪式设计，构成另外两条强转译路径。</p>
+        <div class="big" data-i18n="ins3Big">Real individual stories</div>
+        <h3 data-i18n="ins3Title">Scarcity comes from story</h3>
+        <p data-i18n="ins3Body">Nearly a decade spent conserving the Baohua magnolia, the wisteria planted by Wen Zhengming himself, Nanjing Hongshan Zoo’s “Dudu” — tying a product to one real plant or individual creates a story that cannot be copied. Together with ritual design such as stamp passports, these form the other strong translation paths.</p>
       </article>
     </div>
 
     <div class="panel price-panel">
-      <h3>价格带：核实价 ¥19–550，主力带 ¥40–129</h3>
-      <p class="small" style="margin:0">已核实的人民币价格从 ¥19（镂空金属书签）到 ¥550（千里江山收纳盒，孤例高客单）。¥40 以下为入门文具与小毛绒，¥40–90 为盲盒、毛绒与功能冰箱贴主力带，¥100–180 为杯具、香氛与结构冰箱贴，¥249 属桌面家居礼品带。据此建议《借景》做三级梯度，避免全线挤在冰箱贴价格带：</p>
+      <h3 data-i18n="pricePanelTitle">Price bands: verified {19-550}, core band {40-129}</h3>
+      <p class="small" style="margin:0" data-i18n="pricePanelBody">Verified China-market prices run from {19} (an openwork metal bookmark) to {550} (a Thousand Li of Rivers and Mountains storage box — a lone high-ticket outlier). Below {40}: entry stationery and small plush. {40-90}: the core band for blind boxes, plush and functional magnets. {100-180}: cups, fragrance and structural magnets. Around {249}: desk-and-home gift territory. Borrowed Scenery therefore uses three tiers, so the whole line does not crowd into fridge-magnet pricing:</p>
       <div class="gradient">
-        <div class="g1"><b>¥29–49</b><span>入门款 · 游览纪念 / 集章仪式</span></div>
-        <div class="g2"><b>¥69–129</b><span>主力款 · 日常使用 / 桌面场景</span></div>
-        <div class="g3"><b>¥199–249</b><span>礼品款 · 审美与叙事溢价</span></div>
+        <div class="g1"><b data-price="29-49">A$6–10</b><span data-i18n="grad1">Entry · visit souvenir / stamp ritual</span></div>
+        <div class="g2"><b data-price="69-129">A$14–27</b><span data-i18n="grad2">Core · everyday use / desk setting</span></div>
+        <div class="g3"><b data-price="199-249">A$42–52</b><span data-i18n="grad3">Gift · aesthetic and story premium</span></div>
       </div>
+      <p class="fx-note" data-i18n="fxNote">Base prices are China-market demo prices in CNY. Other currencies are converted at fixed indicative demo rates (1 CNY ≈ 0.21 AUD ≈ 0.14 USD ≈ 0.13 EUR ≈ 0.11 GBP ≈ 21 JPY ≈ 1.09 HKD), rounded to whole numbers — not live FX.</p>
 
-      <h3 style="margin-top:24px">六种文化转译方式（由强到弱）</h3>
+      <h3 style="margin-top:24px" data-i18n="translateTitle">Six ways culture is translated into product (strongest to weakest)</h3>
       <ul class="translate-list">
-        <li><span class="lvl">最强</span><b>结构 / 动作转译</b>——可拆层、开窗、盖印、挖掘，文化进入使用动作</li>
-        <li><span class="lvl">强</span><b>真实个体 / 保育故事</b>——绑定一株古树、一个个体的不可复制叙事</li>
-        <li><span class="lvl">强</span><b>仪式 / 任务转译</b>——集章护照、御朱印帐、购买过程本身是任务</li>
-        <li><span class="lvl">中</span><b>季节 / 时令绑定</b>——花季限定、四季编辑、季节香型制造购买理由</li>
-        <li><span class="lvl">中</span><b>拟人 / 萌化转译</b>——胖宝剑、青铜啾，把严肃对象软化成陪伴角色</li>
-        <li><span class="lvl">最弱</span><b>纹样直贴</b>——辨识度只靠图案独占性，最容易被替代</li>
+        <li data-i18n="tr1"><span class="lvl">Strongest</span><b>Structural / action translation</b> — layered assembly, opening a window, stamping, digging: culture enters the act of use</li>
+        <li data-i18n="tr2"><span class="lvl">Strong</span><b>Real individual / conservation story</b> — tied to one ancient tree or individual; a narrative that cannot be copied</li>
+        <li data-i18n="tr3"><span class="lvl">Strong</span><b>Ritual / task translation</b> — stamp passports, goshuin books; buying itself becomes a task</li>
+        <li data-i18n="tr4"><span class="lvl">Medium</span><b>Seasonal binding</b> — blossom-season editions, four-season editing, seasonal scents create a reason to buy now</li>
+        <li data-i18n="tr5"><span class="lvl">Medium</span><b>Anthropomorphic / cute translation</b> — the “chubby treasure sword”, bronze chicks: softening solemn objects into companions</li>
+        <li data-i18n="tr6"><span class="lvl">Weakest</span><b>Pattern pasting</b> — recognisability rests only on owning the motif; the easiest to substitute</li>
       </ul>
     </div>
   </section>
 
-  <!-- ================= 方法与决策日志 ================= -->
+  <!-- ================= Method & decision log ================= -->
   <section aria-labelledby="method-title">
-    <div class="sec-head"><span class="no">叁</span><h2 id="method-title">方法与决策日志</h2></div>
-    <p class="sec-sub">这个原型展示的是完整决策流程，而不是一组孤立分数。每一步都保留了记录，包括还没做的那一步。</p>
+    <div class="sec-head"><span class="no" data-i18n="methodNo">03</span><h2 id="method-title" data-i18n="methodTitle">Method &amp; decision log</h2></div>
+    <p class="sec-sub" data-i18n="methodSub">This prototype shows a complete decision process, not a set of isolated scores. Every step is on the record — including the one not done yet.</p>
 
     <div class="steps">
       <article class="step">
-        <div class="no">一</div><h3>案例研究</h3>
-        <p>30 个真实文创产品，记录品类、价格、材质、场景、文化元素与渠道；归纳同质化问题与六种转译方式。</p>
+        <div class="no" data-i18n="step1No">1</div><h3 data-i18n="step1Title">Case research</h3>
+        <p data-i18n="step1Body">30 real cultural products, recording category, price, materials, setting, cultural element and channel; the homogenisation problem and six translation methods were drawn from them.</p>
       </article>
       <article class="step">
-        <div class="no">二</div><h3>评分模型 v1</h3>
-        <p>10 个维度加权评分，生产可行性与低风险性设为否决项。12 个《借景》候选概念打分，月洞门书立 90.0 居首，漏窗夜灯 84.4 被否决项拦下。</p>
+        <div class="no" data-i18n="step2No">2</div><h3 data-i18n="step2Title">Scoring model v1</h3>
+        <p data-i18n="step2Body">Ten weighted dimensions, with production feasibility and low risk set as vetoes. Twelve Borrowed Scenery concepts were scored: Moon-Gate Bookends lead at 90.0, while the lattice-window lamp’s 84.4 is stopped by the veto.</p>
       </article>
       <article class="step">
-        <div class="no">三</div><h3>网页原型（本页）</h3>
-        <p>把研究、概念与模型做成可调权重、可加约束、能看排名变化的工具，并输出三级价格梯度的产品线建议。</p>
+        <div class="no" data-i18n="step3No">3</div><h3 data-i18n="step3Title">Web prototype (this page)</h3>
+        <p data-i18n="step3Body">Research, concepts and model turned into a tool with adjustable weights and constraints, live re-ranking, and a three-tier product-line recommendation.</p>
       </article>
       <article class="step pending">
-        <div class="no">四</div><h3>用户验证 · 暂缓</h3>
-        <p>5 分钟异步问卷已设计完成（6 个概念的排序、价格意愿与文化出处识别），判断规则已预注册；计划在原型之后通过问卷平台招募陌生人执行，尚未发放。</p>
+        <div class="no" data-i18n="step4No">4</div><h3 data-i18n="step4Title">User validation · deferred</h3>
+        <p data-i18n="step4Body">A five-minute asynchronous survey is designed (ranking, price willingness and cultural-origin recognition for six concepts) with decision rules pre-registered. It will be fielded to strangers via survey platforms after the prototype; it has not been sent yet.</p>
       </article>
     </div>
 
     <div class="two-col">
       <div class="panel box">
-        <h3>验证时将检验什么（预注册规则）</h3>
+        <h3 data-i18n="valTitle">What validation will test (pre-registered rules)</h3>
         <ul>
-          <li>模型前两名若都不进用户排序前三 → 下调「结构转译 / 文化辨识度」权重并记录原因；</li>
-          <li>购买意愿均分 ≥4 且价格意愿中位数落在建议带内 → 进入第一版产品线；</li>
-          <li>漏窗夜灯若最受欢迎但撑不起 ¥199–249 → 维持否决（喜欢 ≠ 值得做）；</li>
-          <li>文化出处识别率 &lt;50% 的概念 → 下调辨识度分数，不靠文案硬救。</li>
+          <li data-i18n="val1">If neither of the model’s top two makes users’ top three → down-weight “structural translation / cultural recognisability” and record why;</li>
+          <li data-i18n="val2">Purchase-intent average ≥4 and median acceptable price inside the recommended band → enters the first product line;</li>
+          <li data-i18n="val3">If the lattice-window lamp is most loved but cannot support {199-249} → the veto stands (liking ≠ worth making);</li>
+          <li data-i18n="val4">Concepts with cultural-origin recognition below 50% → recognisability score cut; no rescuing it with copywriting.</li>
         </ul>
       </div>
       <div class="panel box">
-        <h3>贡献与署名</h3>
+        <h3 data-i18n="attrTitle">Contribution &amp; attribution</h3>
         <ul>
-          <li><b>陆丹丹负责：</b>文化研究、用户问题定义、品类研究、评分维度与权重、审美判断、测试与迭代；</li>
-          <li><b>AI 辅助：</b>概念发散、文案整理、代码原型与视觉草案；</li>
-          <li>不把 AI 生成内容包装成完全独立手作；外部素材均确认来源与可用范围。</li>
+          <li data-i18n="attr1"><b>Dandan Lu is responsible for:</b> cultural research, defining the user problem, category research, scoring dimensions and weights, aesthetic judgement, testing and iteration;</li>
+          <li data-i18n="attr2"><b>AI assisted with:</b> concept divergence, copy editing, the code prototype and visual drafts;</li>
+          <li data-i18n="attr3">AI-generated material is not presented as entirely hand-made work; sources and usage rights for external material are checked.</li>
         </ul>
       </div>
     </div>
@@ -475,123 +521,442 @@
 
 <footer>
   <div class="wrap">
-    <p class="sig">「我不是靠灵感爆发做产品的人，我更擅长发现问题、拆解问题，再把一个想法一步步推进到落地。」</p>
-    <p>Culture-to-Product Lab · 陆丹丹（Dandan Lu）— 景观建筑与信息系统背景，研究型产品人。演示案例为虚构展览，概念与分数为 v1 假设，待用户验证校准。本页为单文件静态原型，无后端与外部依赖，可直接部署至 GitHub Pages。</p>
+    <p class="sig" data-i18n="footerSig">“I’m not a product person who relies on bursts of inspiration. I’m better at finding a problem, breaking it down, and moving an idea step by step into something real.”</p>
+    <p data-i18n="footerBody">Culture-to-Product Lab · Dandan Lu （陆丹丹） — landscape architecture and information systems background; a research-led product person. The demo exhibition is fictional, and concepts and scores are v1 hypotheses awaiting user validation. Prices are China-market demo prices in CNY, converted at fixed indicative rates when another currency is selected. This page is a single-file static prototype with no backend or external dependencies, deployable directly to GitHub Pages.</p>
   </div>
 </footer>
 
 <script>
 /* ================================================================
-   Culture-to-Product Lab — 数据与评分逻辑（纯前端，无外部依赖）
-   数据来源：concept-scores-v1.csv（12 个概念 × 10 个维度，1–5 分）
+   Culture-to-Product Lab — bilingual (EN / 中文) + currency conversion
+   Pure front-end, no external dependencies.
+   Data source: concept-scores-v1.csv (12 concepts x 10 dimensions, 1-5)
    ================================================================ */
 
-/* ---------- 10 个评分维度与 v1 默认权重（合计 100） ---------- */
+/* ---------- Currency: fixed INDICATIVE demo rates (not live FX) ----------
+   Base prices are China-market demo prices in CNY.
+   1 CNY = 0.21 AUD = 0.14 USD = 0.13 EUR = 0.11 GBP = 21 JPY = 1.09 HKD
+   Converted prices round to whole numbers (JPY to the nearest 10). */
+var CURRENCIES = {
+  CNY: { symbol:"¥",   rate:1,    roundTo:1  },
+  AUD: { symbol:"A$",  rate:0.21, roundTo:1  },
+  USD: { symbol:"US$", rate:0.14, roundTo:1  },
+  EUR: { symbol:"€",   rate:0.13, roundTo:1  },
+  GBP: { symbol:"£",   rate:0.11, roundTo:1  },
+  JPY: { symbol:"¥",   rate:21,   roundTo:10 },
+  HKD: { symbol:"HK$", rate:1.09, roundTo:1  }
+};
+
+/* ---------- Static UI strings ----------
+   {29-49} / {249} tokens are CNY base prices, replaced with the
+   selected currency at render time. */
+var I18N = {
+en: {
+  docTitle:"Culture-to-Product Lab | 文化产品实验室",
+  docDesc:"Culture-to-Product Lab: a decision-support prototype that helps small museums, exhibition teams and independent cultural brands decide what a cultural element should become as a product. Demo: Borrowed Scenery — Jiangnan Gardens, Plants and the Four Seasons.",
+  topLang:"Language / 语言", topCurrency:"Currency",
+  fxNoteShort:"Prices are China-market demo prices in CNY, converted at fixed indicative rates — not live FX.",
+  kicker:"CULTURAL PRODUCT DECISION TOOL · PROTOTYPE V1",
+  heroTitle:'Culture-to-Product Lab<span class="en">文化产品实验室</span>',
+  lede:"Cultural product development rarely lacks ideas. The hard part is judgement: <strong>which cultural element is worth making, in what category, at what price, and without ending up with dead stock.</strong> This tool structures cultural meaning, user context, pricing, production feasibility and risk, so small museums, exhibition teams, independent cultural brands and IP merchandise developers can work it through before prototyping or committing to inventory. It is not an AI image generator, and AI is not the final judge.",
+  demoTag1:"Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> 《借景：江南园林的植物与四季》 (fictional exhibition)",
+  demoTag2:"Core elements: lattice windows · moon gates · winding corridors · Taihu rocks · seasonal plants",
+  honest:"<b>Up front:</b> the scores on this page are <b>hypotheses built from research into 30 real cases; they have not yet been validated with users.</b> The validation survey is designed but not yet fielded. Rankings are for discussion and calibration, not market conclusions.",
+  stat1:"real cultural-product cases researched", stat2:"candidate product concepts",
+  stat3:"scoring dimensions (incl. veto rules)", stat4:"price tiers, {29-249}",
+  benchNo:"01", benchTitle:"Decision bench",
+  benchSub:"Adjust the audience, channel, production constraints and dimension weights, and the ranking and recommended product line on the right recalculate live. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk triggers a veto: however high its total, it can only be “conditionally retained”.",
+  controlsTitle:"Inputs",
+  controlsSub:"The exhibition theme is locked to the Borrowed Scenery demo case; everything below is adjustable.",
+  audienceLabel:"Target audience", audAll:"Balanced (no single audience)",
+  audVisitor:"Museum / exhibition visitors", audStationery:"Stationery & journal users",
+  audHome:"Home & desk users", audGift:"Gift buyers",
+  priceLabel:"Price-band focus", priceAll:"All three tiers",
+  priceEntry:"Entry {29-49}", priceMain:"Core {69-129}", priceGift:"Gift {199-249}",
+  channelLabel:"Sales channel", chanAll:"No channel specified",
+  chanOnsite:"Museum / exhibition shop", chanOnline:"Online retail",
+  controlsNote:"Audience, price and channel tag the concepts that fit; they do not change model scores. Constraints and weights are what actually move the ranking.",
+  constraintsLabel:"Production constraints (switching one on excludes related concepts)",
+  tgElec:"No electronics", tgElecSmall:"Excludes the lattice-window lamp (lighting / heat / maintenance)",
+  tgLive:"No living plants", tgLiveSmall:"Excludes the ancient-tree gift box and moss kit",
+  tgStock:"Low inventory risk first", tgStockSmall:"Excludes concepts scoring 3 or below on low risk",
+  presetsLabel:"Weight presets", weightsSummary:"Adjust the 10 dimension weights",
+  weightsNote:"Sliders are raw weights; the percentage is the normalised weight actually used (totalling 100%). The v1 defaults come from the 30-case research: cultural recognisability and structural translation weigh most; production and risk act mainly as vetoes.",
+  lineTitle:"Recommended product line",
+  lineSub:"Each price tier takes its highest-scoring concept that is neither vetoed nor excluded by constraints, updating live with weights and constraints.",
+  copyBtn:"Copy decision summary", downloadBtn:"Download decision card (.md)",
+  rankTitle:"Ranking of the 12 candidate concepts",
+  researchNo:"02", researchTitle:"Insights from 30 cases",
+  researchSub:"The scoring model is not guesswork. First, 30 real products from museums, gardens, botanic gardens and IP merchandise were researched (five in each of six categories, every product verified to exist; prices verified for 17, with nothing invented to fill the gaps). The findings were then turned into dimensions and weights.",
+  ins1Big:"Fridge magnets ×6 · Plush ×5",
+  ins1Title:"The default categories are the most homogenised",
+  ins1Body:"Fridge magnets appear six times and plush toys five times across the 30 cases — the current “default categories” of museum merchandise. They are easy to enter but the most copycat-prone; one operator even replicates the same product across different gardens. The model therefore penalises concepts that could sell with any pattern swapped in.",
+  ins2Big:"Structural / action translation",
+  ins2Title:"Category is not what sets products apart",
+  ins2Body:"The breakout cases work through structure and action: a Tiangong caisson fridge magnet that comes apart in layers, a Hengshan cup lifted and set down like a seal stamp, an archaeology blind box you dig into. The cultural element enters the act of using the product instead of sitting on its surface — the source of the second-highest-weighted dimension.",
+  ins3Big:"Real individual stories",
+  ins3Title:"Scarcity comes from story",
+  ins3Body:"Nearly a decade spent conserving the Baohua magnolia, the wisteria planted by Wen Zhengming himself, Nanjing Hongshan Zoo’s “Dudu” — tying a product to one real plant or individual creates a story that cannot be copied. Together with ritual design such as stamp passports, these form the other strong translation paths.",
+  pricePanelTitle:"Price bands: verified {19-550}, core band {40-129}",
+  pricePanelBody:"Verified China-market prices run from {19} (an openwork metal bookmark) to {550} (a Thousand Li of Rivers and Mountains storage box — a lone high-ticket outlier). Below {40}: entry stationery and small plush. {40-90}: the core band for blind boxes, plush and functional magnets. {100-180}: cups, fragrance and structural magnets. Around {249}: desk-and-home gift territory. Borrowed Scenery therefore uses three tiers, so the whole line does not crowd into fridge-magnet pricing:",
+  grad1:"Entry · visit souvenir / stamp ritual", grad2:"Core · everyday use / desk setting",
+  grad3:"Gift · aesthetic and story premium",
+  fxNote:"Base prices are China-market demo prices in CNY. Other currencies are converted at fixed indicative demo rates (1 CNY ≈ 0.21 AUD ≈ 0.14 USD ≈ 0.13 EUR ≈ 0.11 GBP ≈ 21 JPY ≈ 1.09 HKD), rounded to whole numbers — not live FX.",
+  translateTitle:"Six ways culture is translated into product (strongest to weakest)",
+  tr1:'<span class="lvl">Strongest</span><b>Structural / action translation</b> — layered assembly, opening a window, stamping, digging: culture enters the act of use',
+  tr2:'<span class="lvl">Strong</span><b>Real individual / conservation story</b> — tied to one ancient tree or individual; a narrative that cannot be copied',
+  tr3:'<span class="lvl">Strong</span><b>Ritual / task translation</b> — stamp passports, goshuin books; buying itself becomes a task',
+  tr4:'<span class="lvl">Medium</span><b>Seasonal binding</b> — blossom-season editions, four-season editing, seasonal scents create a reason to buy now',
+  tr5:'<span class="lvl">Medium</span><b>Anthropomorphic / cute translation</b> — the “chubby treasure sword”, bronze chicks: softening solemn objects into companions',
+  tr6:'<span class="lvl">Weakest</span><b>Pattern pasting</b> — recognisability rests only on owning the motif; the easiest to substitute',
+  methodNo:"03", methodTitle:"Method & decision log",
+  methodSub:"This prototype shows a complete decision process, not a set of isolated scores. Every step is on the record — including the one not done yet.",
+  step1No:"1", step1Title:"Case research",
+  step1Body:"30 real cultural products, recording category, price, materials, setting, cultural element and channel; the homogenisation problem and six translation methods were drawn from them.",
+  step2No:"2", step2Title:"Scoring model v1",
+  step2Body:"Ten weighted dimensions, with production feasibility and low risk set as vetoes. Twelve Borrowed Scenery concepts were scored: Moon-Gate Bookends lead at 90.0, while the lattice-window lamp’s 84.4 is stopped by the veto.",
+  step3No:"3", step3Title:"Web prototype (this page)",
+  step3Body:"Research, concepts and model turned into a tool with adjustable weights and constraints, live re-ranking, and a three-tier product-line recommendation.",
+  step4No:"4", step4Title:"User validation · deferred",
+  step4Body:"A five-minute asynchronous survey is designed (ranking, price willingness and cultural-origin recognition for six concepts) with decision rules pre-registered. It will be fielded to strangers via survey platforms after the prototype; it has not been sent yet.",
+  valTitle:"What validation will test (pre-registered rules)",
+  val1:"If neither of the model’s top two makes users’ top three → down-weight “structural translation / cultural recognisability” and record why;",
+  val2:"Purchase-intent average ≥4 and median acceptable price inside the recommended band → enters the first product line;",
+  val3:"If the lattice-window lamp is most loved but cannot support {199-249} → the veto stands (liking ≠ worth making);",
+  val4:"Concepts with cultural-origin recognition below 50% → recognisability score cut; no rescuing it with copywriting.",
+  attrTitle:"Contribution & attribution",
+  attr1:"<b>Dandan Lu is responsible for:</b> cultural research, defining the user problem, category research, scoring dimensions and weights, aesthetic judgement, testing and iteration;",
+  attr2:"<b>AI assisted with:</b> concept divergence, copy editing, the code prototype and visual drafts;",
+  attr3:"AI-generated material is not presented as entirely hand-made work; sources and usage rights for external material are checked.",
+  footerSig:"“I’m not a product person who relies on bursts of inspiration. I’m better at finding a problem, breaking it down, and moving an idea step by step into something real.”",
+  footerBody:"Culture-to-Product Lab · Dandan Lu （陆丹丹） — landscape architecture and information systems background; a research-led product person. The demo exhibition is fictional, and concepts and scores are v1 hypotheses awaiting user validation. Prices are China-market demo prices in CNY, converted at fixed indicative rates when another currency is selected. This page is a single-file static prototype with no backend or external dependencies, deployable directly to GitHub Pages.",
+  /* dynamic strings */
+  rawWeight:"raw", actualWeight:"actual", weightAria:"weight",
+  fitPrefix:"Fits · ", priceBandSuffix:" price band",
+  riskLabel:"Main risk: ", nextLabel:"Next validation step: ",
+  of100:"/ 100", expandOpen:"Hide dimension detail", expandClosed:"View dimension detail & next validation step",
+  weightWord:"weight", excludedHead:"Excluded by current constraints (scores still shown for reference)",
+  noPickTitle:"No concept available",
+  noPickBody:"Under the current constraints, every concept in this tier is vetoed or excluded. Relax a constraint or adjust the weights.",
+  lineFootDefault:"The v1 default line is: entry — Winding-Corridor Stamp Scroll {29-49} · core — Moon-Gate Bookends {69-129} · gift — Borrowed-Scenery Desktop Screen {199-249}.",
+  lineFootVeto:" Note: {name} ({score}) ranks highly but triggers the production/risk veto, so it stays out of the product line.",
+  rankNote:"{active} concepts ranked under the current weights{excluded}. Scores are hypotheses, awaiting user validation.",
+  rankNoteExcluded:", {n} excluded by constraints",
+  verdictVeto:"Conditionally retained (veto triggered)", verdictPriority:"Validate first",
+  verdictWatch:"Keep under review", verdictHold:"On hold",
+  exclElectronics:"Excluded · contains electronics", exclLive:"Excluded · contains living plants",
+  exclLowRisk:"Excluded · low-risk score ≤3",
+  copied:"Copied ✓", copyFail:"Copy failed — use download instead",
+  bandEntry:"Entry", bandMain:"Core", bandGift:"Gift"
+},
+zh: {
+  docTitle:"Culture-to-Product Lab｜文化产品实验室",
+  docDesc:"Culture-to-Product Lab 文化产品实验室：帮助小型博物馆、展览团队与独立文创品牌判断文化元素应该做成什么产品。演示案例《借景：江南园林的植物与四季》。",
+  topLang:"Language / 语言", topCurrency:"币种",
+  fxNoteShort:"价格为中国市场演示价（人民币基准），按固定指示汇率换算，非实时汇率。",
+  kicker:"文创开发决策助手 · 原型 v1",
+  heroTitle:'文化产品实验室<span class="en">Culture-to-Product Lab</span>',
+  lede:"文创开发不缺想法，难的是判断：<strong>哪个文化元素值得做、做成什么品类、定价多少、会不会压库存。</strong>这个工具把文化理解、用户场景、价格、生产可行性与风险结构化，帮助小型博物馆、展览团队、独立文创品牌和 IP 周边开发者，在打样和投入库存之前先算清楚。它不是 AI 图片生成器，AI 也不做最终裁判。",
+  demoTag1:"演示案例 <b>《借景：江南园林的植物与四季》</b> Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons（虚构展览）",
+  demoTag2:"核心元素：漏窗 · 月洞门 · 曲廊 · 太湖石 · 四季植物",
+  honest:"<b>先说清：</b>页面里的分数是基于 30 个真实案例研究建立的<b>假设评分，尚未经过用户验证</b>。验证问卷已设计完成、暂缓发放；排名用来讨论和校准，不是市场结论。",
+  stat1:"个真实文创案例研究", stat2:"个候选产品概念",
+  stat3:"个评分维度（含否决项）", stat4:"级价格梯度 {29-249}",
+  benchNo:"壹", benchTitle:"决策工作台",
+  benchSub:"调整受众、渠道、生产约束和维度权重，右侧排名与推荐产品线会实时重算。权重自动归一化为 100；生产可行性或低风险性 ≤2 分的概念触发否决项，无论总分多高都只能「有条件保留」。",
+  controlsTitle:"输入条件",
+  controlsSub:"展览主题已锁定为演示案例《借景》；以下条件可自由调整。",
+  audienceLabel:"目标人群", audAll:"综合平衡（不限定）",
+  audVisitor:"博物馆 / 展览游客", audStationery:"文具与手账用户",
+  audHome:"家居与桌面用户", audGift:"礼赠人群",
+  priceLabel:"价格带侧重", priceAll:"三级梯度全覆盖",
+  priceEntry:"入门款 {29-49}", priceMain:"主力款 {69-129}", priceGift:"礼品款 {199-249}",
+  channelLabel:"销售渠道", chanAll:"不限定渠道",
+  chanOnsite:"馆内 / 展览商店", chanOnline:"线上电商",
+  controlsNote:"人群、价格与渠道用于标注适配概念，不改变模型分；真正改变排名的是下面的约束与权重。",
+  constraintsLabel:"生产约束（开启后排除相关概念）",
+  tgElec:"无电子件", tgElecSmall:"排除漏窗光影夜灯（灯具 / 发热 / 维护）",
+  tgLive:"无活体植物", tgLiveSmall:"排除古树礼盒、青苔微景观材料包",
+  tgStock:"低库存风险优先", tgStockSmall:"排除低风险性 ≤3 分的概念",
+  presetsLabel:"权重预设", weightsSummary:"调整 10 个维度权重",
+  weightsNote:"滑杆为原始权重，右侧百分比为归一化后的实际权重（合计 100%）。v1 默认权重来自 30 个案例研究的启示：文化辨识度与结构转译最高，生产与风险主要作否决项。",
+  lineTitle:"当前推荐产品线",
+  lineSub:"每个价格带取未被否决、未被约束排除的最高分概念，随权重与约束实时更新。",
+  copyBtn:"复制决策摘要", downloadBtn:"下载决策卡 .md",
+  rankTitle:"12 个候选概念排名",
+  researchNo:"贰", researchTitle:"30 个案例研究洞察",
+  researchSub:"评分模型不是拍脑袋：先研究了 30 个博物馆、园林、植物园与 IP 文创真实产品（6 类各 5 个，全部经来源核实存在；17 个核实到价格，未核实项不做推测填充），再把发现转成维度与权重。",
+  ins1Big:"冰箱贴 ×6 · 毛绒 ×5",
+  ins1Title:"默认品类最同质化",
+  ins1Body:"30 个案例里冰箱贴出现 6 次、毛绒 5 次，是当前博物馆文创的「默认品类」——进入门槛低，但同质化也最严重，甚至出现同一运营品牌跨园复制。评分模型因此单独惩罚「换个图案就能卖」的概念。",
+  ins2Big:"结构 / 动作转译",
+  ins2Title:"拉开差距的不是品类",
+  ins2Body:"真正出圈的案例靠结构与动作：天宫藻井冰箱贴可拆层、衡山杯「手起杯落如盖印」、考古盲盒动手挖掘。文化元素进入使用动作，而非停留在表面图案——这是权重第二高的维度来源。",
+  ins3Big:"真实个体叙事",
+  ins3Title:"稀缺性来自故事",
+  ins3Body:"宝华玉兰的近十年保育、文徵明手植紫藤、红山动物园「杜杜」——绑定一株植物或一个个体的真实故事，叙事不可复制。加上集章护照式的仪式设计，构成另外两条强转译路径。",
+  pricePanelTitle:"价格带：核实价 {19-550}，主力带 {40-129}",
+  pricePanelBody:"已核实的中国市场价格从 {19}（镂空金属书签）到 {550}（千里江山收纳盒，孤例高客单）。{40} 以下为入门文具与小毛绒，{40-90} 为盲盒、毛绒与功能冰箱贴主力带，{100-180} 为杯具、香氛与结构冰箱贴，{249} 属桌面家居礼品带。据此建议《借景》做三级梯度，避免全线挤在冰箱贴价格带：",
+  grad1:"入门款 · 游览纪念 / 集章仪式", grad2:"主力款 · 日常使用 / 桌面场景",
+  grad3:"礼品款 · 审美与叙事溢价",
+  fxNote:"基准价为中国市场演示价（人民币）。其他币种按固定指示汇率换算（1 CNY ≈ 0.21 AUD ≈ 0.14 USD ≈ 0.13 EUR ≈ 0.11 GBP ≈ 21 JPY ≈ 1.09 HKD），四舍五入到整数——非实时汇率。",
+  translateTitle:"六种文化转译方式（由强到弱）",
+  tr1:'<span class="lvl">最强</span><b>结构 / 动作转译</b>——可拆层、开窗、盖印、挖掘，文化进入使用动作',
+  tr2:'<span class="lvl">强</span><b>真实个体 / 保育故事</b>——绑定一株古树、一个个体的不可复制叙事',
+  tr3:'<span class="lvl">强</span><b>仪式 / 任务转译</b>——集章护照、御朱印帐、购买过程本身是任务',
+  tr4:'<span class="lvl">中</span><b>季节 / 时令绑定</b>——花季限定、四季编辑、季节香型制造购买理由',
+  tr5:'<span class="lvl">中</span><b>拟人 / 萌化转译</b>——胖宝剑、青铜啾，把严肃对象软化成陪伴角色',
+  tr6:'<span class="lvl">最弱</span><b>纹样直贴</b>——辨识度只靠图案独占性，最容易被替代',
+  methodNo:"叁", methodTitle:"方法与决策日志",
+  methodSub:"这个原型展示的是完整决策流程，而不是一组孤立分数。每一步都保留了记录，包括还没做的那一步。",
+  step1No:"一", step1Title:"案例研究",
+  step1Body:"30 个真实文创产品，记录品类、价格、材质、场景、文化元素与渠道；归纳同质化问题与六种转译方式。",
+  step2No:"二", step2Title:"评分模型 v1",
+  step2Body:"10 个维度加权评分，生产可行性与低风险性设为否决项。12 个《借景》候选概念打分，月洞门书立 90.0 居首，漏窗夜灯 84.4 被否决项拦下。",
+  step3No:"三", step3Title:"网页原型（本页）",
+  step3Body:"把研究、概念与模型做成可调权重、可加约束、能看排名变化的工具，并输出三级价格梯度的产品线建议。",
+  step4No:"四", step4Title:"用户验证 · 暂缓",
+  step4Body:"5 分钟异步问卷已设计完成（6 个概念的排序、价格意愿与文化出处识别），判断规则已预注册；计划在原型之后通过问卷平台招募陌生人执行，尚未发放。",
+  valTitle:"验证时将检验什么（预注册规则）",
+  val1:"模型前两名若都不进用户排序前三 → 下调「结构转译 / 文化辨识度」权重并记录原因；",
+  val2:"购买意愿均分 ≥4 且价格意愿中位数落在建议带内 → 进入第一版产品线；",
+  val3:"漏窗夜灯若最受欢迎但撑不起 {199-249} → 维持否决（喜欢 ≠ 值得做）；",
+  val4:"文化出处识别率 &lt;50% 的概念 → 下调辨识度分数，不靠文案硬救。",
+  attrTitle:"贡献与署名",
+  attr1:"<b>陆丹丹负责：</b>文化研究、用户问题定义、品类研究、评分维度与权重、审美判断、测试与迭代；",
+  attr2:"<b>AI 辅助：</b>概念发散、文案整理、代码原型与视觉草案；",
+  attr3:"不把 AI 生成内容包装成完全独立手作；外部素材均确认来源与可用范围。",
+  footerSig:"「我不是靠灵感爆发做产品的人，我更擅长发现问题、拆解问题，再把一个想法一步步推进到落地。」",
+  footerBody:"Culture-to-Product Lab · 陆丹丹（Dandan Lu）— 景观建筑与信息系统背景，研究型产品人。演示案例为虚构展览，概念与分数为 v1 假设，待用户验证校准。价格为中国市场演示价（人民币基准），选择其他币种时按固定指示汇率换算。本页为单文件静态原型，无后端与外部依赖，可直接部署至 GitHub Pages。",
+  rawWeight:"原始", actualWeight:"实际", weightAria:"权重",
+  fitPrefix:"适配 · ", priceBandSuffix:"价格带",
+  riskLabel:"主要风险：", nextLabel:"下一步验证：",
+  of100:"/ 100 分", expandOpen:"收起维度明细", expandClosed:"查看维度明细与下一步验证",
+  weightWord:"权重", excludedHead:"被当前约束排除（仍显示分数供参考）",
+  noPickTitle:"暂无可选概念",
+  noPickBody:"当前约束下该价格带概念全部被否决或排除，请放宽约束或调整权重。",
+  lineFootDefault:"v1 默认推荐为：入门 曲廊集章长卷 {29-49} · 主力 月洞门书立 {69-129} · 礼品 借景桌面屏风 {199-249}。",
+  lineFootVeto:" 注意：{name}（{score} 分）虽排名靠前，但触发生产/风险否决项，不进入产品线。",
+  rankNote:"当前权重下共 {active} 个概念参与排名{excluded}。分数为假设评分，待用户验证。",
+  rankNoteExcluded:"，{n} 个被约束排除",
+  verdictVeto:"有条件保留（触发否决项）", verdictPriority:"优先验证",
+  verdictWatch:"保留观察", verdictHold:"暂缓",
+  exclElectronics:"约束排除 · 含电子件", exclLive:"约束排除 · 含活体植物",
+  exclLowRisk:"约束排除 · 低风险性 ≤3",
+  copied:"已复制 ✓", copyFail:"复制失败，请用下载",
+  bandEntry:"入门款", bandMain:"主力款", bandGift:"礼品款"
+}
+};
+
+/* ---------- 10 scoring dimensions & v1 default weights (total 100) ---------- */
 var DIMENSIONS = [
-  { key:"culture",   label:"文化辨识度与叙事独占性",        weight:18 },
-  { key:"structure", label:"动作 / 结构转译强度",          weight:16 },
-  { key:"utility",   label:"日常实用性",                    weight:14 },
-  { key:"aesthetic", label:"审美差异化",                    weight:10 },
-  { key:"seasonal",  label:"季节延展性",                    weight:8  },
-  { key:"offsite",   label:"离开原址后的叙事存活度",        weight:8  },
-  { key:"pricefit",  label:"价格带契合度",                  weight:8  },
-  { key:"share",     label:"传播与分享性",                  weight:6  },
-  { key:"production",label:"生产可行性（否决项）",          weight:6  },
-  { key:"lowrisk",   label:"低风险性 · 库存/版权/准确性（否决项）", weight:6 }
+  { key:"culture",   weight:18, en:"Cultural recognisability & narrative exclusivity", zh:"文化辨识度与叙事独占性" },
+  { key:"structure", weight:16, en:"Action / structural translation strength",        zh:"动作 / 结构转译强度" },
+  { key:"utility",   weight:14, en:"Everyday usefulness",                              zh:"日常实用性" },
+  { key:"aesthetic", weight:10, en:"Aesthetic differentiation",                        zh:"审美差异化" },
+  { key:"seasonal",  weight:8,  en:"Seasonal extensibility",                           zh:"季节延展性" },
+  { key:"offsite",   weight:8,  en:"Narrative survival away from the original site",   zh:"离开原址后的叙事存活度" },
+  { key:"pricefit",  weight:8,  en:"Price-band fit",                                   zh:"价格带契合度" },
+  { key:"share",     weight:6,  en:"Shareability",                                     zh:"传播与分享性" },
+  { key:"production",weight:6,  en:"Production feasibility (veto)",                    zh:"生产可行性（否决项）" },
+  { key:"lowrisk",   weight:6,  en:"Low risk · inventory / IP / accuracy (veto)",      zh:"低风险性 · 库存/版权/准确性（否决项）" }
 ];
 
-/* ---------- 权重预设 ---------- */
+/* ---------- Weight presets ---------- */
 var PRESETS = [
-  { name:"v1 默认",     weights:[18,16,14,10,8,8,8,6,6,6] },
-  { name:"实用优先",    weights:[10,10,26,8,6,8,12,6,8,6] },
-  { name:"文化叙事优先",weights:[28,22,6,12,8,12,4,4,2,2] },
-  { name:"生产稳健",    weights:[12,10,14,8,6,8,12,4,14,12] },
-  { name:"传播优先",    weights:[14,14,10,12,8,8,8,20,3,3] }
+  { en:"v1 default",              zh:"v1 默认",     weights:[18,16,14,10,8,8,8,6,6,6] },
+  { en:"Usefulness first",        zh:"实用优先",    weights:[10,10,26,8,6,8,12,6,8,6] },
+  { en:"Culture & narrative first",zh:"文化叙事优先",weights:[28,22,6,12,8,12,4,4,2,2] },
+  { en:"Production-safe",         zh:"生产稳健",    weights:[12,10,14,8,6,8,12,4,14,12] },
+  { en:"Shareability first",      zh:"传播优先",    weights:[14,14,10,12,8,8,8,20,3,3] }
 ];
 
-/* ---------- 12 个候选概念（分数顺序与 DIMENSIONS 一致） ----------
-   band: entry 入门 / main 主力 / gift 礼品
-   flags: electronics 电子件 / live 活体植物（供生产约束排除） */
+/* ---------- 12 candidate concepts (scores follow DIMENSIONS order) ----------
+   band: entry / main / gift.  priceMin/priceMax: CNY base prices.
+   flags: electronics / live (for production-constraint exclusion) */
 var CONCEPTS = [
-  { name:"月洞门书立", price:"¥69–129", band:"main", element:"月洞门 · 借景", category:"桌面书房",
-    translate:"结构转译", audience:["home","gift"], channel:["onsite","online"], motif:"gate",
+  { id:"moon-gate-bookends", priceMin:69, priceMax:129, band:"main", motif:"gate",
+    nameEn:"Moon-Gate Bookends", nameZh:"月洞门书立",
+    elementEn:"Moon gate · borrowed scenery", elementZh:"月洞门 · 借景",
+    categoryEn:"Desk & study", categoryZh:"桌面书房",
+    translateEn:"Structural translation", translateZh:"结构转译",
+    audience:["home","gift"], channel:["onsite","online"],
     scores:[5,5,4,5,3,5,4,4,4,5],
-    reason:"书脊成为门洞中的景，借景进入日常使用动作；结构简单、叙事离开园林仍成立。",
-    risk:"需证明承重与稳定性，避免只是一块月洞门造型板。",
-    next:"做承重样机（纸板 / 3D 打印）测稳定性，再测 ¥79 / ¥99 / ¥139 三档价格意愿。" },
-  { name:"曲廊集章长卷", price:"¥29–49", band:"entry", element:"曲廊 · 植物季相", category:"纸品集章",
-    translate:"仪式 / 路线转译", audience:["visitor","stationery"], channel:["onsite"], motif:"corridor",
+    reasonEn:"Book spines become the scenery inside the moon gate, so borrowed scenery enters an everyday action. The structure is simple, and the story still works away from the garden.",
+    reasonZh:"书脊成为门洞中的景，借景进入日常使用动作；结构简单、叙事离开园林仍成立。",
+    riskEn:"Load-bearing stability has to be proven, or it is just a moon-gate-shaped board.",
+    riskZh:"需证明承重与稳定性，避免只是一块月洞门造型板。",
+    nextEn:"Build a load-bearing mock-up (card / 3D print) to test stability, then test willingness to pay at {79} / {99} / {139}.",
+    nextZh:"做承重样机（纸板 / 3D 打印）测稳定性，再测 {79} / {99} / {139} 三档价格意愿。" },
+  { id:"corridor-stamp-scroll", priceMin:29, priceMax:49, band:"entry", motif:"corridor",
+    nameEn:"Winding-Corridor Stamp Scroll", nameZh:"曲廊集章长卷",
+    elementEn:"Winding corridor · seasonal plants", elementZh:"曲廊 · 植物季相",
+    categoryEn:"Paper & stamps", categoryZh:"纸品集章",
+    translateEn:"Ritual / route translation", translateZh:"仪式 / 路线转译",
+    audience:["visitor","stationery"], channel:["onsite"],
     scores:[5,5,3,4,5,3,5,5,4,5],
-    reason:"沿曲廊路线展开风琴折长卷，集章与植物季相知识结合，仪式感强。",
-    risk:"离开真实游览路线后叙事变弱，集章品类已有较多先例。",
-    next:"用纸模模拟游览动线，测无讲解时能否看懂路线与植物季相的对应关系。" },
-  { name:"漏窗光影夜灯", price:"¥199–249", band:"gift", element:"漏窗 · 光影框景", category:"家居灯具",
-    translate:"结构 / 光影转译", audience:["home","gift"], channel:["online","onsite"], motif:"lattice",
-    flags:["electronics"], scores:[5,5,4,5,3,4,3,5,2,4],
-    reason:"把漏窗纹样投射到墙面，光影本身就是框景，结构转译强。",
-    risk:"电子件、发热与维护风险高，且须避开现成的流麻发光窗组合。",
-    next:"先验证用户想要的程度与价格上限，再决定是否投入电子方案打样；维持否决直到成本可控。" },
-  { name:"太湖石可拼搭摆件", price:"¥69–129", band:"main", element:"太湖石 · 叠石", category:"拼搭摆件",
-    translate:"结构 / 动手转译", audience:["home","gift","visitor"], channel:["online","onsite"], motif:"stone",
+    reasonEn:"An accordion-fold scroll that unfolds along the corridor route, combining stamp collecting with knowledge of seasonal plants. Strong ritual value.",
+    reasonZh:"沿曲廊路线展开风琴折长卷，集章与植物季相知识结合，仪式感强。",
+    riskEn:"Away from the real walking route the story weakens, and stamp products already have many precedents.",
+    riskZh:"离开真实游览路线后叙事变弱，集章品类已有较多先例。",
+    nextEn:"Mock up the walking route in paper and test whether people can read the route-to-season mapping without explanation.",
+    nextZh:"用纸模模拟游览动线，测无讲解时能否看懂路线与植物季相的对应关系。" },
+  { id:"lattice-window-lamp", priceMin:199, priceMax:249, band:"gift", motif:"lattice",
+    nameEn:"Lattice-Window Shadow Lamp", nameZh:"漏窗光影夜灯",
+    elementEn:"Lattice window · light and shadow framing", elementZh:"漏窗 · 光影框景",
+    categoryEn:"Home lighting", categoryZh:"家居灯具",
+    translateEn:"Structural / light translation", translateZh:"结构 / 光影转译",
+    audience:["home","gift"], channel:["online","onsite"], flags:["electronics"],
+    scores:[5,5,4,5,3,4,3,5,2,4],
+    reasonEn:"Projects the lattice pattern onto the wall — the light and shadow themselves do the framing. Strong structural translation.",
+    reasonZh:"把漏窗纹样投射到墙面，光影本身就是框景，结构转译强。",
+    riskEn:"Electronics, heat and maintenance risk are high, and it must avoid copying existing glowing-window novelty products.",
+    riskZh:"电子件、发热与维护风险高，且须避开现成的流麻发光窗组合。",
+    nextEn:"First validate how much people want it and their price ceiling, then decide whether the electronics are worth prototyping. The veto stands until costs are controlled.",
+    nextZh:"先验证用户想要的程度与价格上限，再决定是否投入电子方案打样；维持否决直到成本可控。" },
+  { id:"taihu-rock-set", priceMin:69, priceMax:129, band:"main", motif:"stone",
+    nameEn:"Taihu Rock Building Set", nameZh:"太湖石可拼搭摆件",
+    elementEn:"Taihu rock · rock stacking", elementZh:"太湖石 · 叠石",
+    categoryEn:"Buildable ornament", categoryZh:"拼搭摆件",
+    translateEn:"Structural / hands-on translation", translateZh:"结构 / 动手转译",
+    audience:["home","gift","visitor"], channel:["online","onsite"],
     scores:[5,5,3,5,2,5,3,5,3,5],
-    reason:"把叠石做成可拼搭过程，借鉴天宫藻井的可拆结构与考古盲盒的动手体验。",
-    risk:"模具与拼搭稳定性成本较高，静态摆件实用性有限。",
-    next:"用低成本材料做拼搭原型，测拼搭乐趣与成品稳定性，再估模具成本。" },
-  { name:"借景桌面屏风", price:"¥199–249", band:"gift", element:"框景 · 四季植物", category:"家居摆件",
-    translate:"框景转译", audience:["home","gift"], channel:["online","onsite"], motif:"screen",
+    reasonEn:"Turns rock stacking into a buildable process, borrowing the layered assembly of the Tiangong caisson magnet and the hands-on dig of archaeology blind boxes.",
+    reasonZh:"把叠石做成可拼搭过程，借鉴天宫藻井的可拆结构与考古盲盒的动手体验。",
+    riskEn:"Moulding and build stability are costly, and a static ornament has limited everyday use.",
+    riskZh:"模具与拼搭稳定性成本较高，静态摆件实用性有限。",
+    nextEn:"Prototype the build in low-cost materials, test build enjoyment and finished stability, then estimate moulding cost.",
+    nextZh:"用低成本材料做拼搭原型，测拼搭乐趣与成品稳定性，再估模具成本。" },
+  { id:"desktop-screen", priceMin:199, priceMax:249, band:"gift", motif:"screen",
+    nameEn:"Borrowed-Scenery Desktop Screen", nameZh:"借景桌面屏风",
+    elementEn:"Framed view · four-season plants", elementZh:"框景 · 四季植物",
+    categoryEn:"Home ornament", categoryZh:"家居摆件",
+    translateEn:"Framed-view translation", translateZh:"框景转译",
+    audience:["home","gift"], channel:["online","onsite"],
     scores:[5,4,3,5,4,5,3,4,3,5],
-    reason:"用可更换的四季植物画面与框景结构把园林带到桌面，审美与叙事都强。",
-    risk:"体积、包装与价格门槛较高，日常实用性弱于书立和手账。",
-    next:"做等比例纸模测桌面占地与包装体积，测礼赠人群对 ¥229 的接受度。" },
-  { name:"四季植物日历手账", price:"¥69–129", band:"main", element:"四季植物", category:"文具手账",
-    translate:"时令编辑转译", audience:["stationery"], channel:["online","onsite"], motif:"calendar",
+    reasonEn:"Interchangeable four-season plant panels in a framed structure bring the garden to the desk. Strong on both aesthetics and story.",
+    reasonZh:"用可更换的四季植物画面与框景结构把园林带到桌面，审美与叙事都强。",
+    riskEn:"Size, packaging and price thresholds are high, and everyday usefulness is weaker than the bookends or journal.",
+    riskZh:"体积、包装与价格门槛较高，日常实用性弱于书立和手账。",
+    nextEn:"Make a full-scale paper model to test desk footprint and packaging volume; test gift buyers’ acceptance of {229}.",
+    nextZh:"做等比例纸模测桌面占地与包装体积，测礼赠人群对 {229} 的接受度。" },
+  { id:"season-calendar-journal", priceMin:69, priceMax:129, band:"main", motif:"calendar",
+    nameEn:"Four-Season Plant Calendar Journal", nameZh:"四季植物日历手账",
+    elementEn:"Four-season plants", elementZh:"四季植物",
+    categoryEn:"Stationery & journal", categoryZh:"文具手账",
+    translateEn:"Seasonal editing translation", translateZh:"时令编辑转译",
+    audience:["stationery"], channel:["online","onsite"],
     scores:[4,3,5,4,5,4,4,4,4,5],
-    reason:"把园林四季编辑成全年使用的日历手账，实用频率高，季节延展天然成立。",
-    risk:"内容编辑工作量大，年份绑定会带来库存时效风险。",
-    next:"先做一个月样章测内容吸引力；评估改成无年份版以消除库存时效。" },
-  { name:"园林四季明信片集章本", price:"¥29–49", band:"entry", element:"四季植物", category:"纸品集章",
-    translate:"仪式转译", audience:["visitor","stationery"], channel:["onsite"], motif:"postcard",
+    reasonEn:"Edits the garden’s four seasons into a year-round calendar journal: high use frequency, and seasonal extension is built in.",
+    reasonZh:"把园林四季编辑成全年使用的日历手账，实用频率高，季节延展天然成立。",
+    riskEn:"Content editing is a large workload, and tying it to a specific year creates inventory expiry risk.",
+    riskZh:"内容编辑工作量大，年份绑定会带来库存时效风险。",
+    nextEn:"Produce one sample month to test content appeal; assess an undated edition to remove inventory expiry.",
+    nextZh:"先做一个月样章测内容吸引力；评估改成无年份版以消除库存时效。" },
+  { id:"postcard-stamp-book", priceMin:29, priceMax:49, band:"entry", motif:"postcard",
+    nameEn:"Four-Season Garden Postcard Stamp Book", nameZh:"园林四季明信片集章本",
+    elementEn:"Four-season plants", elementZh:"四季植物",
+    categoryEn:"Paper & stamps", categoryZh:"纸品集章",
+    translateEn:"Ritual translation", translateZh:"仪式转译",
+    audience:["visitor","stationery"], channel:["onsite"],
     scores:[4,3,3,4,5,3,5,4,5,5],
-    reason:"生产最容易、价格友好，四季内容完整。",
-    risk:"与曲廊集章长卷功能重叠，明信片品类本身同质化严重。",
-    next:"与曲廊长卷做二选一测试，避免产品线内功能重叠。" },
-  { name:"四季植物刺绣冰箱贴", price:"¥29–49", band:"entry", element:"四季植物", category:"冰箱贴",
-    translate:"纹样 / 工艺转译", audience:["visitor","home"], channel:["onsite","online"], motif:"magnet",
+    reasonEn:"The easiest to produce, friendly price, complete four-season content.",
+    reasonZh:"生产最容易、价格友好，四季内容完整。",
+    riskEn:"Overlaps functionally with the corridor stamp scroll, and postcards themselves are a homogenised category.",
+    riskZh:"与曲廊集章长卷功能重叠，明信片品类本身同质化严重。",
+    nextEn:"Run a head-to-head test against the corridor scroll to avoid functional overlap in the line.",
+    nextZh:"与曲廊长卷做二选一测试，避免产品线内功能重叠。" },
+  { id:"embroidered-magnets", priceMin:29, priceMax:49, band:"entry", motif:"magnet",
+    nameEn:"Four-Season Plant Embroidered Fridge Magnets", nameZh:"四季植物刺绣冰箱贴",
+    elementEn:"Four-season plants", elementZh:"四季植物",
+    categoryEn:"Fridge magnets", categoryZh:"冰箱贴",
+    translateEn:"Pattern / craft translation", translateZh:"纹样 / 工艺转译",
+    audience:["visitor","home"], channel:["onsite","online"],
     scores:[4,2,3,4,5,3,5,4,4,5],
-    reason:"价格门槛低、四季系列完整，工艺表现细腻。",
-    risk:"品类已被植物园占满，没有具体古树或园林故事会被同质化惩罚。",
-    next:"除非绑定具体园林故事（如一株有名古树），否则不进入打样。" },
-  { name:"芭蕉叶桌面收纳", price:"¥69–129", band:"main", element:"芭蕉", category:"桌面收纳",
-    translate:"形态转译", audience:["home"], channel:["online"], motif:"leaf",
+    reasonEn:"Low price threshold, complete four-season set, fine craft finish.",
+    reasonZh:"价格门槛低、四季系列完整，工艺表现细腻。",
+    riskEn:"The category is already saturated by botanic gardens; without a specific ancient tree or garden story it takes the homogenisation penalty.",
+    riskZh:"品类已被植物园占满，没有具体古树或园林故事会被同质化惩罚。",
+    nextEn:"Do not prototype unless tied to a specific garden story (for example, one named ancient tree).",
+    nextZh:"除非绑定具体园林故事（如一株有名古树），否则不进入打样。" },
+  { id:"banana-leaf-organiser", priceMin:69, priceMax:129, band:"main", motif:"leaf",
+    nameEn:"Banana-Leaf Desk Organiser", nameZh:"芭蕉叶桌面收纳",
+    elementEn:"Banana leaf", elementZh:"芭蕉",
+    categoryEn:"Desk storage", categoryZh:"桌面收纳",
+    translateEn:"Form translation", translateZh:"形态转译",
+    audience:["home"], channel:["online"],
     scores:[3,3,5,4,2,4,4,3,4,5],
-    reason:"日常实用性强，适合桌面场景。",
-    risk:"容易退化为叶形贴图，文化辨识度与叙事独占性弱。",
-    next:"先证明收纳结构（分区 / 承重）而非叶形外观，再测文化出处识别率。" },
-  { name:"有名古树植物礼盒", price:"¥199–249", band:"gift", element:"有名古树", category:"植物礼盒",
-    translate:"真实个体叙事", audience:["gift","visitor"], channel:["onsite"], motif:"tree",
-    flags:["live"], scores:[5,3,3,4,4,3,3,4,2,3],
-    reason:"绑定一株真实古树的保育故事，叙事独占性最强。",
-    risk:"虚构展览没有真实古树与合作机构时不成立；活体植物还有养护与运输风险。",
-    next:"仅在有真实合作园林与古树授权时重启；当前演示案例下保持有条件保留。" },
-  { name:"园林植物香氛", price:"¥69–129", band:"main", element:"桂 · 荷 · 梅", category:"家居香氛",
-    translate:"时令转译", audience:["home","gift"], channel:["online","onsite"], motif:"scent",
+    reasonEn:"Strong everyday usefulness, well suited to desk settings.",
+    reasonZh:"日常实用性强，适合桌面场景。",
+    riskEn:"Easily degenerates into a leaf-shaped graphic; cultural recognisability and narrative exclusivity are weak.",
+    riskZh:"容易退化为叶形贴图，文化辨识度与叙事独占性弱。",
+    nextEn:"Prove the storage structure (compartments / load) rather than the leaf look first, then test cultural-origin recognition.",
+    nextZh:"先证明收纳结构（分区 / 承重）而非叶形外观，再测文化出处识别率。" },
+  { id:"ancient-tree-gift-box", priceMin:199, priceMax:249, band:"gift", motif:"tree",
+    nameEn:"Famous Ancient Tree Plant Gift Box", nameZh:"有名古树植物礼盒",
+    elementEn:"A named ancient tree", elementZh:"有名古树",
+    categoryEn:"Plant gift box", categoryZh:"植物礼盒",
+    translateEn:"Real individual narrative", translateZh:"真实个体叙事",
+    audience:["gift","visitor"], channel:["onsite"], flags:["live"],
+    scores:[5,3,3,4,4,3,3,4,2,3],
+    reasonEn:"Tied to the conservation story of one real ancient tree — the strongest narrative exclusivity of all twelve.",
+    reasonZh:"绑定一株真实古树的保育故事，叙事独占性最强。",
+    riskEn:"A fictional exhibition has no real ancient tree or partner institution, so it cannot stand; living plants add care and transport risk.",
+    riskZh:"虚构展览没有真实古树与合作机构时不成立；活体植物还有养护与运输风险。",
+    nextEn:"Restart only with a real partner garden and ancient-tree licensing; conditionally retained under the current demo case.",
+    nextZh:"仅在有真实合作园林与古树授权时重启；当前演示案例下保持有条件保留。" },
+  { id:"garden-fragrance", priceMin:69, priceMax:129, band:"main", motif:"scent",
+    nameEn:"Garden Plant Fragrance", nameZh:"园林植物香氛",
+    elementEn:"Osmanthus · lotus · plum", elementZh:"桂 · 荷 · 梅",
+    categoryEn:"Home fragrance", categoryZh:"家居香氛",
+    translateEn:"Seasonal translation", translateZh:"时令转译",
+    audience:["home","gift"], channel:["online","onsite"],
     scores:[3,2,4,4,5,4,4,4,3,4],
-    reason:"四季香型延展性好，桂花、荷、梅都有明确季节联想。",
-    risk:"香气主观、持久度难控，文化元素容易只剩命名。",
-    next:"小样盲测四季香型辨识度；载体走纸花 / 扩香石等低成本方案。" },
-  { name:"青苔微景观材料包", price:"¥69–129", band:"main", element:"青苔 · 微缩园林", category:"DIY 材料包",
-    translate:"动手 / 活体转译", audience:["home","visitor"], channel:["online","onsite"], motif:"moss",
-    flags:["live"], scores:[4,4,3,4,3,4,3,4,2,3],
-    reason:"动手组装过程有体验感，连接园林微缩景观。",
-    risk:"活体养护失败、发芽率与季节限制会直接伤害体验。",
-    next:"先做养护失败率小样本测试；预期管理做不到则维持否决。" }
+    reasonEn:"Four seasonal scents extend naturally — osmanthus, lotus and plum all carry clear seasonal associations.",
+    reasonZh:"四季香型延展性好，桂花、荷、梅都有明确季节联想。",
+    riskEn:"Scent is subjective and longevity is hard to control; the cultural element can shrink to just a name.",
+    riskZh:"香气主观、持久度难控，文化元素容易只剩命名。",
+    nextEn:"Blind-test small samples for four-season scent recognition; use low-cost carriers such as paper flowers or diffuser stones.",
+    nextZh:"小样盲测四季香型辨识度；载体走纸花 / 扩香石等低成本方案。" },
+  { id:"moss-kit", priceMin:69, priceMax:129, band:"main", motif:"moss",
+    nameEn:"Moss Mini-Landscape Kit", nameZh:"青苔微景观材料包",
+    elementEn:"Moss · miniature garden", elementZh:"青苔 · 微缩园林",
+    categoryEn:"DIY kit", categoryZh:"DIY 材料包",
+    translateEn:"Hands-on / living translation", translateZh:"动手 / 活体转译",
+    audience:["home","visitor"], channel:["online","onsite"], flags:["live"],
+    scores:[4,4,3,4,3,4,3,4,2,3],
+    reasonEn:"The hands-on assembly process is experiential and connects to miniature garden landscapes.",
+    reasonZh:"动手组装过程有体验感，连接园林微缩景观。",
+    riskEn:"Care failure, germination rates and seasonal limits directly damage the experience.",
+    riskZh:"活体养护失败、发芽率与季节限制会直接伤害体验。",
+    nextEn:"Run a small-sample care-failure test first; if expectations cannot be managed, the veto stands.",
+    nextZh:"先做养护失败率小样本测试；预期管理做不到则维持否决。" }
 ];
 
-var AUDIENCE_LABEL = { visitor:"游客", stationery:"文具手账", home:"家居桌面", gift:"礼赠" };
-var CHANNEL_LABEL  = { onsite:"馆内商店", online:"线上电商" };
-var BAND_LABEL     = { entry:"入门款", main:"主力款", gift:"礼品款" };
+var AUDIENCE_LABEL = {
+  en:{ visitor:"Visitors", stationery:"Stationery & journal", home:"Home & desk", gift:"Gift buyers" },
+  zh:{ visitor:"游客", stationery:"文具手账", home:"家居桌面", gift:"礼赠" }
+};
+var CHANNEL_LABEL = {
+  en:{ onsite:"Museum shop", online:"Online retail" },
+  zh:{ onsite:"馆内商店", online:"线上电商" }
+};
+var BANDS = [
+  { key:"entry",
+    roleEn:"ENTRY · VISIT SOUVENIR", roleZh:"入门款 · 游览纪念",
+    noteEn:"Low threshold for visitor traffic; ritual builds brand memory.",
+    noteZh:"低门槛承接游客流量，用仪式感建立品牌记忆。" },
+  { key:"main",
+    roleEn:"CORE · EVERYDAY USE", roleZh:"主力款 · 日常使用",
+    noteEn:"Enters the desk and daily actions — the line’s volume and word-of-mouth core.",
+    noteZh:"进入书桌与日常动作，是产品线的销量与口碑核心。" },
+  { key:"gift",
+    roleEn:"GIFT · AESTHETIC PREMIUM", roleZh:"礼品款 · 审美溢价",
+    noteEn:"Framed views and four-season narrative carry gifting, lifting basket size and brand image.",
+    noteZh:"以框景与四季叙事承接礼赠，拉高客单与品牌形象。" }
+];
 
-/* ---------- 概念线描母题（内联 SVG） ---------- */
+/* ---------- Concept line motifs (inline SVG) ---------- */
 var MOTIFS = {
   gate:'<circle cx="24" cy="24" r="15"/><path d="M6 42 H42 M18 42 V30 M30 42 V30"/>',
   corridor:'<path d="M6 38 L16 38 L16 26 L28 26 L28 14 L42 14"/><circle cx="6" cy="38" r="2.4"/><circle cx="42" cy="14" r="2.4"/>',
@@ -610,16 +975,52 @@ function motifSvg(key){
   return '<svg viewBox="0 0 48 48" fill="none" stroke="var(--green-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (MOTIFS[key] || MOTIFS.gate) + '</svg>';
 }
 
-/* ---------- 状态 ---------- */
+/* ---------- State & initial language / currency ----------
+   Language: ?lang=en|zh wins; else browser language starting with
+   "zh" -> Chinese, anything else -> English.
+   Currency: ?currency=AUD etc. wins; else AUD in English mode
+   (Australian employers), CNY in Chinese mode. An explicit user
+   selection is respected afterwards, including across language switches. */
+function queryParam(name){
+  try {
+    var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search || "");
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : null;
+  } catch (e) { return null; }
+}
+var langParam = (queryParam("lang") || "").toLowerCase();
+var initialLang = langParam.indexOf("zh") === 0 ? "zh"
+  : langParam.indexOf("en") === 0 ? "en"
+  : ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+var currencyParam = (queryParam("currency") || "").toUpperCase();
+var currencyExplicit = !!CURRENCIES[currencyParam];
+
 var state = {
+  lang: initialLang,
+  currency: currencyExplicit ? currencyParam : (initialLang === "en" ? "AUD" : "CNY"),
   weights: PRESETS[0].weights.slice(),
   preset: 0,
   audience: "all", priceFocus: "all", channel: "all",
   noElectronics: false, noLive: false, lowStock: false,
   expanded: {}
 };
+function t(key){ return I18N[state.lang][key] || I18N.en[key] || key; }
+function pick(obj, base){ return obj[base + (state.lang === "en" ? "En" : "Zh")]; }
 
-/* ---------- 评分 ---------- */
+/* ---------- Price formatting (CNY base -> selected currency) ---------- */
+function fmtPrice(cny){
+  var cur = CURRENCIES[state.currency];
+  var v = Math.round(cny * cur.rate / cur.roundTo) * cur.roundTo;
+  return cur.symbol + v.toLocaleString("en-AU");
+}
+function fmtRange(min, max){ return fmtPrice(min) + "–" + fmtPrice(max).replace(/^[^0-9]+/, ""); }
+/* Replace {29-49} / {249} CNY tokens in a string with formatted prices. */
+function fillPrices(str){
+  return String(str).replace(/\{(\d+)(?:-(\d+))?\}/g, function(m, a, b){
+    return b ? fmtRange(Number(a), Number(b)) : fmtPrice(Number(a));
+  });
+}
+
+/* ---------- Scoring ---------- */
 function effectiveWeights(){
   var sum = state.weights.reduce(function(a,b){ return a + b; }, 0);
   if (sum <= 0) sum = 1;
@@ -631,20 +1032,20 @@ function scoreOf(concept, eff){
   return Math.round(total * 10) / 10;
 }
 function isVetoed(concept){
-  /* 生产可行性（下标 8）或低风险性（下标 9）≤2 触发否决项 */
+  /* Production feasibility (index 8) or low risk (index 9) <= 2 triggers the veto */
   return concept.scores[8] <= 2 || concept.scores[9] <= 2;
 }
 function verdictOf(concept, total){
-  if (isVetoed(concept)) return { label:"有条件保留（触发否决项）", cls:"v-veto" };
-  if (total >= 80) return { label:"优先验证", cls:"v-priority" };
-  if (total >= 70) return { label:"保留观察", cls:"v-watch" };
-  return { label:"暂缓", cls:"v-hold" };
+  if (isVetoed(concept)) return { label:t("verdictVeto"), cls:"v-veto" };
+  if (total >= 80) return { label:t("verdictPriority"), cls:"v-priority" };
+  if (total >= 70) return { label:t("verdictWatch"), cls:"v-watch" };
+  return { label:t("verdictHold"), cls:"v-hold" };
 }
 function exclusionReason(concept){
   var flags = concept.flags || [];
-  if (state.noElectronics && flags.indexOf("electronics") >= 0) return "约束排除 · 含电子件";
-  if (state.noLive && flags.indexOf("live") >= 0) return "约束排除 · 含活体植物";
-  if (state.lowStock && concept.scores[9] <= 3) return "约束排除 · 低风险性 ≤3";
+  if (state.noElectronics && flags.indexOf("electronics") >= 0) return t("exclElectronics");
+  if (state.noLive && flags.indexOf("live") >= 0) return t("exclLive");
+  if (state.lowStock && concept.scores[9] <= 3) return t("exclLowRisk");
   return null;
 }
 function rankedConcepts(){
@@ -656,20 +1057,49 @@ function rankedConcepts(){
   rows.sort(function(a,b){ return b.total - a.total; });
   return { eff:eff, rows:rows };
 }
+function conceptNameHtml(c){
+  var primary = state.lang === "en" ? c.nameEn : c.nameZh;
+  var sub = state.lang === "en" ? c.nameZh : c.nameEn;
+  return primary + '<span class="name-sub">' + sub + '</span>';
+}
+function conceptNamePlain(c){
+  return state.lang === "en" ? c.nameEn + " " + c.nameZh : c.nameZh + " " + c.nameEn;
+}
 
-/* ---------- 渲染：权重滑杆 ---------- */
+/* ---------- Render: static strings ---------- */
+function renderStatic(){
+  document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
+  document.title = t("docTitle");
+  var meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", t("docDesc"));
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    el.innerHTML = fillPrices(t(el.getAttribute("data-i18n")));
+  });
+  document.querySelectorAll("[data-price]").forEach(function(el){
+    var parts = el.getAttribute("data-price").split("-");
+    el.textContent = fmtRange(Number(parts[0]), Number(parts[1]));
+  });
+  var enBtn = document.getElementById("lang-en"), zhBtn = document.getElementById("lang-zh");
+  enBtn.classList.toggle("on", state.lang === "en");
+  zhBtn.classList.toggle("on", state.lang === "zh");
+  enBtn.setAttribute("aria-pressed", state.lang === "en" ? "true" : "false");
+  zhBtn.setAttribute("aria-pressed", state.lang === "zh" ? "true" : "false");
+  document.getElementById("currency").value = state.currency;
+}
+
+/* ---------- Render: weight sliders ---------- */
 var weightRowsEl = document.getElementById("weight-rows");
 function renderWeightRows(){
   var eff = effectiveWeights();
   weightRowsEl.innerHTML = DIMENSIONS.map(function(d, i){
+    var label = state.lang === "en" ? d.en : d.zh;
     return '<div class="wrow">' +
-      '<span class="wl">' + d.label + '</span>' +
-      '<span class="wv">原始 <b>' + state.weights[i] + '</b> · 实际 <b>' + eff[i].toFixed(1) + '%</b></span>' +
-      '<input type="range" min="0" max="30" step="1" value="' + state.weights[i] + '" data-w="' + i + '" aria-label="' + d.label + '权重" />' +
+      '<span class="wl">' + label + '</span>' +
+      '<span class="wv">' + t("rawWeight") + ' <b>' + state.weights[i] + '</b> · ' + t("actualWeight") + ' <b>' + eff[i].toFixed(1) + '%</b></span>' +
+      '<input type="range" min="0" max="30" step="1" value="' + state.weights[i] + '" data-w="' + i + '" aria-label="' + label + ' ' + t("weightAria") + '" />' +
     '</div>';
   }).join("");
-  var sliders = weightRowsEl.querySelectorAll("input[type=range]");
-  sliders.forEach(function(s){
+  weightRowsEl.querySelectorAll("input[type=range]").forEach(function(s){
     s.addEventListener("input", function(){
       state.weights[Number(s.dataset.w)] = Number(s.value);
       state.preset = -1;
@@ -678,11 +1108,11 @@ function renderWeightRows(){
   });
 }
 
-/* ---------- 渲染：预设按钮 ---------- */
+/* ---------- Render: preset buttons ---------- */
 var presetsEl = document.getElementById("presets");
 function renderPresets(){
   presetsEl.innerHTML = PRESETS.map(function(p, i){
-    return '<button type="button" class="chip' + (state.preset === i ? " on" : "") + '" data-p="' + i + '">' + p.name + '</button>';
+    return '<button type="button" class="chip' + (state.preset === i ? " on" : "") + '" data-p="' + i + '">' + (state.lang === "en" ? p.en : p.zh) + '</button>';
   }).join("");
   presetsEl.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){
@@ -694,24 +1124,24 @@ function renderPresets(){
   });
 }
 
-/* ---------- 渲染：产品线 + 排名 ---------- */
+/* ---------- Render: product line + ranking ---------- */
 function fitTags(c){
   var tags = [];
   if (state.audience !== "all" && c.audience.indexOf(state.audience) >= 0)
-    tags.push('<span class="tag fit">适配 · ' + AUDIENCE_LABEL[state.audience] + '</span>');
+    tags.push('<span class="tag fit">' + t("fitPrefix") + AUDIENCE_LABEL[state.lang][state.audience] + '</span>');
   if (state.priceFocus !== "all" && c.band === state.priceFocus)
-    tags.push('<span class="tag fit">' + BAND_LABEL[c.band] + '价格带</span>');
+    tags.push('<span class="tag fit">' + t("band" + c.band.charAt(0).toUpperCase() + c.band.slice(1)) + t("priceBandSuffix") + '</span>');
   if (state.channel !== "all" && c.channel.indexOf(state.channel) >= 0)
-    tags.push('<span class="tag fit">适配 · ' + CHANNEL_LABEL[state.channel] + '</span>');
+    tags.push('<span class="tag fit">' + t("fitPrefix") + CHANNEL_LABEL[state.lang][state.channel] + '</span>');
   return tags.join("");
 }
 function cardHtml(row, rank, eff){
   var c = row.concept;
-  var open = !!state.expanded[c.name];
+  var open = !!state.expanded[c.id];
   var bars = DIMENSIONS.map(function(d, i){
     var s = c.scores[i];
-    return '<div class="bar-row"><span class="bl">' + d.label + '</span>' +
-      '<span class="bv"><b>' + s + '</b>/5 · 权重 ' + eff[i].toFixed(1) + '%</span>' +
+    return '<div class="bar-row"><span class="bl">' + (state.lang === "en" ? d.en : d.zh) + '</span>' +
+      '<span class="bv"><b>' + s + '</b>/5 · ' + t("weightWord") + ' ' + eff[i].toFixed(1) + '%</span>' +
       '<span class="bar-track"><span class="bar-fill' + (s <= 2 ? " low" : "") + '" style="width:' + (s / 5 * 100) + '%"></span></span></div>';
   }).join("");
   return '<article class="card' + (rank <= 3 && !row.excluded ? " top" : "") + (row.excluded ? " excluded" : "") + '">' +
@@ -719,28 +1149,28 @@ function cardHtml(row, rank, eff){
       '<div class="rank-no">' + rank + '</div>' +
       '<div class="motif">' + motifSvg(c.motif) + '</div>' +
       '<div>' +
-        '<h4>' + c.name + '</h4>' +
+        '<h4>' + conceptNameHtml(c) + '</h4>' +
         '<div class="meta">' +
-          '<span class="tag">' + c.element + '</span>' +
-          '<span class="tag">' + c.category + '</span>' +
-          '<span class="tag">' + c.translate + '</span>' +
+          '<span class="tag">' + pick(c, "element") + '</span>' +
+          '<span class="tag">' + pick(c, "category") + '</span>' +
+          '<span class="tag">' + pick(c, "translate") + '</span>' +
           fitTags(c) +
           (row.excluded ? '<span class="tag warn">' + row.excluded + '</span>' : '') +
         '</div>' +
-        '<p class="reason">' + c.reason + '</p>' +
-        '<p class="risk"><b>主要风险：</b>' + c.risk + '</p>' +
+        '<p class="reason">' + fillPrices(pick(c, "reason")) + '</p>' +
+        '<p class="risk"><b>' + t("riskLabel") + '</b>' + fillPrices(pick(c, "risk")) + '</p>' +
       '</div>' +
       '<div class="score-box">' +
-        '<div class="num">' + row.total.toFixed(1) + '</div><div class="of">/ 100 分</div>' +
+        '<div class="num">' + row.total.toFixed(1) + '</div><div class="of">' + t("of100") + '</div>' +
         '<span class="verdict ' + row.verdict.cls + '">' + row.verdict.label + '</span>' +
-        '<div class="price-line">' + c.price + '</div>' +
+        '<div class="price-line">' + fmtRange(c.priceMin, c.priceMax) + '</div>' +
       '</div>' +
     '</div>' +
-    '<button type="button" class="expand-btn" data-expand="' + c.name + '" aria-expanded="' + open + '">' +
-      (open ? "收起维度明细" : "查看维度明细与下一步验证") + '</button>' +
+    '<button type="button" class="expand-btn" data-expand="' + c.id + '" aria-expanded="' + open + '">' +
+      (open ? t("expandOpen") : t("expandClosed")) + '</button>' +
     '<div class="detail"' + (open ? "" : " hidden") + '>' +
       '<div class="bars">' + bars + '</div>' +
-      '<div class="next-step"><b>下一步验证：</b>' + c.next + '</div>' +
+      '<div class="next-step"><b>' + t("nextLabel") + '</b>' + fillPrices(pick(c, "next")) + '</div>' +
     '</div>' +
   '</article>';
 }
@@ -752,82 +1182,99 @@ function renderResults(){
   var active = rows.filter(function(r){ return !r.excluded; });
   var excluded = rows.filter(function(r){ return r.excluded; });
 
-  /* 产品线：每个价格带取未否决、未排除的最高分 */
-  var bands = [
-    { key:"entry", role:"入门款 · 游览纪念", note:"低门槛承接游客流量，用仪式感建立品牌记忆。" },
-    { key:"main",  role:"主力款 · 日常使用", note:"进入书桌与日常动作，是产品线的销量与口碑核心。" },
-    { key:"gift",  role:"礼品款 · 审美溢价", note:"以框景与四季叙事承接礼赠，拉高客单与品牌形象。" }
-  ];
-  currentLine = bands.map(function(b){
-    var pick = active.filter(function(r){ return r.concept.band === b.key && !isVetoed(r.concept); })[0] || null;
-    return { band:b, pick:pick };
+  currentLine = BANDS.map(function(b){
+    var pickRow = active.filter(function(r){ return r.concept.band === b.key && !isVetoed(r.concept); })[0] || null;
+    return { band:b, pick:pickRow };
   });
   document.getElementById("line-grid").innerHTML = currentLine.map(function(item){
-    if (!item.pick) return '<div class="line-card"><div class="role">' + item.band.role + '</div><h4>暂无可选概念</h4><p>当前约束下该价格带概念全部被否决或排除，请放宽约束或调整权重。</p></div>';
+    var role = state.lang === "en" ? item.band.roleEn : item.band.roleZh;
+    if (!item.pick) return '<div class="line-card"><div class="role">' + role + '</div><h4>' + t("noPickTitle") + '</h4><p>' + t("noPickBody") + '</p></div>';
     var c = item.pick.concept;
-    return '<div class="line-card"><div class="role">' + item.band.role + '</div>' +
+    return '<div class="line-card"><div class="role">' + role + '</div>' +
       '<div class="score">' + item.pick.total.toFixed(1) + '</div>' +
-      '<h4>' + c.name + '</h4><div class="price">' + c.price + '</div>' +
-      '<p>' + item.band.note + '</p><p>' + c.reason + '</p></div>';
+      '<h4>' + conceptNameHtml(c) + '</h4><div class="price">' + fmtRange(c.priceMin, c.priceMax) + '</div>' +
+      '<p>' + (state.lang === "en" ? item.band.noteEn : item.band.noteZh) + '</p>' +
+      '<p>' + fillPrices(pick(c, "reason")) + '</p></div>';
   }).join("");
   var vetoedTop = active.filter(function(r){ return isVetoed(r.concept); })[0];
-  document.getElementById("line-foot").textContent =
-    "v1 默认推荐为：入门 曲廊集章长卷 ¥29–49 · 主力 月洞门书立 ¥69–129 · 礼品 借景桌面屏风 ¥199–249。" +
-    (vetoedTop ? " 注意：" + vetoedTop.concept.name + "（" + vetoedTop.total.toFixed(1) + " 分）虽排名靠前，但触发生产/风险否决项，不进入产品线。" : "");
+  document.getElementById("line-foot").textContent = fillPrices(t("lineFootDefault")) +
+    (vetoedTop ? t("lineFootVeto").replace("{name}", conceptNamePlain(vetoedTop.concept)).replace("{score}", vetoedTop.total.toFixed(1)) : "");
 
-  /* 排名 */
-  document.getElementById("rank-note").textContent =
-    "当前权重下共 " + active.length + " 个概念参与排名" + (excluded.length ? "，" + excluded.length + " 个被约束排除" : "") + "。分数为假设评分，待用户验证。";
+  document.getElementById("rank-note").textContent = t("rankNote")
+    .replace("{active}", active.length)
+    .replace("{excluded}", excluded.length ? t("rankNoteExcluded").replace("{n}", excluded.length) : "");
   document.getElementById("cards").innerHTML =
     active.map(function(r, i){ return cardHtml(r, i + 1, eff); }).join("");
   document.getElementById("excluded-zone").innerHTML = excluded.length
-    ? '<h3 class="excluded-head">被当前约束排除（仍显示分数供参考）</h3><div class="cards">' +
+    ? '<h3 class="excluded-head">' + t("excludedHead") + '</h3><div class="cards">' +
       excluded.map(function(r, i){ return cardHtml(r, active.length + i + 1, eff); }).join("") + '</div>'
     : "";
 
   document.querySelectorAll("[data-expand]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var name = btn.dataset.expand;
-      state.expanded[name] = !state.expanded[name];
+      var id = btn.dataset.expand;
+      state.expanded[id] = !state.expanded[id];
       renderResults();
     });
   });
 }
 
-/* ---------- 决策摘要：复制 / 下载 ---------- */
+function renderAll(){
+  renderStatic();
+  renderPresets();
+  renderWeightRows();
+  renderResults();
+}
+
+/* ---------- Decision summary: copy / download (current language + currency) ---------- */
 function summaryText(){
+  var en = state.lang === "en";
   var data = rankedConcepts();
   var eff = data.eff;
   var lines = [];
-  lines.push("# Culture-to-Product Lab 决策卡");
-  lines.push("演示案例：《借景：江南园林的植物与四季》（虚构展览）");
-  lines.push("说明：分数为基于 30 个案例研究的假设评分，尚未经过用户验证。");
+  lines.push(en ? "# Culture-to-Product Lab — Decision Card" : "# Culture-to-Product Lab 决策卡");
+  lines.push(en
+    ? "Demo case: Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons 《借景：江南园林的植物与四季》 (fictional exhibition)"
+    : "演示案例：《借景：江南园林的植物与四季》 Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons（虚构展览）");
+  lines.push(en
+    ? "Note: scores are hypotheses from 30-case research, not yet validated with users. Prices are China-market demo prices in CNY" +
+      (state.currency === "CNY" ? "." : ", converted to " + state.currency + " at a fixed indicative demo rate (not live FX).")
+    : "说明：分数为基于 30 个案例研究的假设评分，尚未经过用户验证。价格为中国市场演示价（人民币基准）" +
+      (state.currency === "CNY" ? "。" : "，已按固定指示汇率换算为 " + state.currency + "（非实时汇率）。"));
   lines.push("");
-  lines.push("## 当前推荐产品线");
+  lines.push(en ? "## Recommended product line" : "## 当前推荐产品线");
   currentLine.forEach(function(item){
-    if (item.pick) lines.push("- " + item.band.role + "：" + item.pick.concept.name + " " + item.pick.concept.price + "（" + item.pick.total.toFixed(1) + " 分）— " + item.pick.concept.reason);
-    else lines.push("- " + item.band.role + "：暂无可选概念（约束下全部被否决/排除）");
+    var role = en ? item.band.roleEn : item.band.roleZh;
+    if (item.pick) lines.push("- " + role + (en ? ": " : "：") + conceptNamePlain(item.pick.concept) + " " +
+      fmtRange(item.pick.concept.priceMin, item.pick.concept.priceMax) +
+      " (" + item.pick.total.toFixed(1) + (en ? " pts) — " : " 分）— ") + fillPrices(pick(item.pick.concept, "reason")));
+    else lines.push("- " + role + (en ? ": no concept available (all vetoed/excluded under current constraints)" : "：暂无可选概念（约束下全部被否决/排除）"));
   });
   lines.push("");
-  lines.push("## 排名前五");
+  lines.push(en ? "## Top five" : "## 排名前五");
   data.rows.filter(function(r){ return !r.excluded; }).slice(0, 5).forEach(function(r, i){
-    lines.push((i + 1) + ". " + r.concept.name + " " + r.total.toFixed(1) + " 分 · " + r.concept.price + " · " + r.verdict.label);
+    lines.push((i + 1) + ". " + conceptNamePlain(r.concept) + " " + r.total.toFixed(1) + (en ? " pts · " : " 分 · ") +
+      fmtRange(r.concept.priceMin, r.concept.priceMax) + " · " + r.verdict.label);
   });
   lines.push("");
-  lines.push("## 当前权重（归一化）");
-  DIMENSIONS.forEach(function(d, i){ lines.push("- " + d.label + "：" + eff[i].toFixed(1) + "%"); });
+  lines.push(en ? "## Current weights (normalised)" : "## 当前权重（归一化）");
+  DIMENSIONS.forEach(function(d, i){
+    lines.push("- " + (en ? d.en : d.zh) + (en ? ": " : "：") + eff[i].toFixed(1) + "%");
+  });
   var cons = [];
-  if (state.noElectronics) cons.push("无电子件");
-  if (state.noLive) cons.push("无活体植物");
-  if (state.lowStock) cons.push("低库存风险优先");
+  if (state.noElectronics) cons.push(en ? "no electronics" : "无电子件");
+  if (state.noLive) cons.push(en ? "no living plants" : "无活体植物");
+  if (state.lowStock) cons.push(en ? "low inventory risk first" : "低库存风险优先");
   lines.push("");
-  lines.push("生产约束：" + (cons.length ? cons.join("、") : "无"));
-  lines.push("否决规则：生产可行性或低风险性 ≤2 分 → 有条件保留，不进入产品线。");
+  lines.push((en ? "Production constraints: " : "生产约束：") + (cons.length ? cons.join(en ? ", " : "、") : (en ? "none" : "无")));
+  lines.push(en
+    ? "Veto rule: production feasibility or low risk ≤2 → conditionally retained, kept out of the product line."
+    : "否决规则：生产可行性或低风险性 ≤2 分 → 有条件保留，不进入产品线。");
   return lines.join("\n");
 }
 document.getElementById("copy-summary").addEventListener("click", function(){
   var btn = this, text = summaryText();
-  function done(){ btn.textContent = "已复制 ✓"; setTimeout(function(){ btn.textContent = "复制决策摘要"; }, 1800); }
+  function done(){ btn.textContent = t("copied"); setTimeout(function(){ btn.textContent = t("copyBtn"); }, 1800); }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
   } else fallback();
@@ -835,7 +1282,7 @@ document.getElementById("copy-summary").addEventListener("click", function(){
     var ta = document.createElement("textarea");
     ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "复制失败，请用下载"; }
+    try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = t("copyFail"); }
     document.body.removeChild(ta);
   }
 });
@@ -843,12 +1290,13 @@ document.getElementById("download-summary").addEventListener("click", function()
   var blob = new Blob([summaryText()], { type:"text/markdown;charset=utf-8" });
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
-  a.href = url; a.download = "culture-to-product-lab-决策卡.md";
+  a.href = url;
+  a.download = state.lang === "en" ? "culture-to-product-lab-decision-card.md" : "culture-to-product-lab-决策卡.md";
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(url); }, 500);
 });
 
-/* ---------- 控件绑定 ---------- */
+/* ---------- Controls binding ---------- */
 function bindSelect(id, key){
   document.getElementById(id).addEventListener("change", function(){ state[key] = this.value; renderResults(); });
 }
@@ -867,11 +1315,28 @@ bindToggle("tg-no-elec", "tg-no-elec-wrap", "noElectronics");
 bindToggle("tg-no-live", "tg-no-live-wrap", "noLive");
 bindToggle("tg-low-stock", "tg-low-stock-wrap", "lowStock");
 
-/* ---------- 初始化：桌面展开权重，手机收起 ---------- */
+/* Keep the URL in sync (?lang=en&currency=AUD) so the link can go on a CV. */
+function syncUrl(){
+  try { window.history.replaceState(null, "", "?lang=" + state.lang + "&currency=" + state.currency); } catch (e) {}
+}
+function setLanguage(lang){
+  state.lang = lang;
+  if (!currencyExplicit) state.currency = lang === "en" ? "AUD" : "CNY";
+  syncUrl();
+  renderAll();
+}
+document.getElementById("lang-en").addEventListener("click", function(){ setLanguage("en"); });
+document.getElementById("lang-zh").addEventListener("click", function(){ setLanguage("zh"); });
+document.getElementById("currency").addEventListener("change", function(){
+  state.currency = this.value;
+  currencyExplicit = true;
+  syncUrl();
+  renderAll();
+});
+
+/* ---------- Init: weights open on desktop, collapsed on phones ---------- */
 if (window.innerWidth > 920) document.getElementById("weights-box").open = true;
-renderPresets();
-renderWeightRows();
-renderResults();
+renderAll();
 </script>
 </body>
 </html>
