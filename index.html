@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Culture-to-Product Lab 文化产品实验室：帮助小型博物馆、展览团队与独立文创品牌判断文化元素应该做成什么产品。演示案例《借景：江南园林的植物与四季》。" />
+<link rel="icon" href="data:," />
+<title>Culture-to-Product Lab｜文化产品实验室</title>
+<!--
+  Culture-to-Product Lab — 单文件静态原型
+  无后端、无构建步骤、无外部 CDN / 字体 / 图片 / API。
+  可直接以本地文件打开，也可部署到 GitHub Pages（相对路径，支持仓库子路径）。
+  结构：1) 样式  2) 页面骨架  3) 数据（12 个概念 / 10 个维度）  4) 评分与渲染逻辑
+-->
+<style>
+  /* ============ 1. 设计变量：墨绿 / 暖纸 / 哑金 ============ */
+  :root{
+    --paper:#f6f1e6; --paper-2:#efe6d4; --card:#fffdf7; --card-2:#faf5ea;
+    --ink:#22312a; --ink-2:#5c6d62; --ink-3:#8a968c;
+    --green:#1f4d3a; --green-2:#2e6b52; --green-soft:#e2ead9;
+    --gold:#a9823f; --gold-soft:#ecdfc2;
+    --line:#ddd0b8; --line-2:#e9dfca;
+    --red:#9c3d2e; --red-soft:#f3e0d9;
+    --amber:#8a5f0e; --amber-soft:#f1e6c8;
+    --shadow:0 1px 2px rgba(60,48,20,.06),0 8px 24px rgba(60,48,20,.07);
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#121e18; --paper-2:#18261f; --card:#1b2a22; --card-2:#16231c;
+      --ink:#ece4d0; --ink-2:#b3bfae; --ink-3:#84937f;
+      --green:#7fc7a4; --green-2:#9fd8ba; --green-soft:#22392c;
+      --gold:#d3ab63; --gold-soft:#3a3120;
+      --line:#33463a; --line-2:#2a3b31;
+      --red:#e8a08d; --red-soft:#3d2721;
+      --amber:#e3c07a; --amber-soft:#38301c;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,select,input{font-family:inherit}
+  button,select{min-height:40px}
+  a{color:var(--green-2)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3;margin:0}
+  .small{font-size:.86rem;color:var(--ink-2)}
+  .tiny{font-size:.78rem;color:var(--ink-3)}
+
+  /* ============ 2. 页眉 / Hero ============ */
+  .hero{border-bottom:1px solid var(--line);background:
+    radial-gradient(560px 300px at 88% -60px,var(--gold-soft),transparent 70%),
+    linear-gradient(180deg,var(--card-2),var(--paper));}
+  .hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:44px 0 36px}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.82rem;letter-spacing:.18em;font-weight:600}
+  .kicker::after{content:"";height:1px;width:52px;background:var(--gold);opacity:.6}
+  .hero h1{font-size:clamp(1.9rem,4.6vw,3rem);margin:12px 0 4px;color:var(--green)}
+  .hero h1 .en{display:block;font-size:.52em;letter-spacing:.06em;color:var(--ink-2);font-weight:600;margin-top:6px}
+  .hero .lede{font-size:1.05rem;max-width:36em;margin:14px 0 0}
+  .hero .lede strong{color:var(--green)}
+  .demo-tag{display:inline-flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .demo-tag span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:.85rem}
+  .demo-tag b{color:var(--green)}
+  .honest{margin-top:18px;border:1px solid var(--gold);background:var(--amber-soft);border-radius:12px;padding:12px 16px;font-size:.92rem;max-width:40em}
+  .honest b{color:var(--amber)}
+  .hero-art{display:flex;justify-content:center}
+  .hero-art svg{width:min(330px,80vw);height:auto}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;margin:0 0 34px}
+  .hero-stats div{background:var(--card);padding:14px 16px;text-align:center}
+  .hero-stats b{display:block;font-family:var(--serif);font-size:1.55rem;color:var(--green);line-height:1.2}
+  .hero-stats span{font-size:.82rem;color:var(--ink-2)}
+
+  /* ============ 3. 通用区块 ============ */
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-size:1.55rem;color:var(--green)}
+  .sec-head .no{font-family:var(--serif);color:var(--gold);font-size:1.05rem}
+  .sec-sub{color:var(--ink-2);max-width:46em;margin:0 0 20px}
+
+  /* ============ 4. 决策工作台布局 ============ */
+  .bench{display:grid;grid-template-columns:348px 1fr;gap:22px;align-items:start;padding-bottom:10px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .controls{position:sticky;top:14px;padding:20px}
+  .controls h3{font-size:1.08rem;color:var(--green);margin-bottom:2px}
+  .field{margin-top:16px}
+  .field label{display:block;font-size:.85rem;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+  .field select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card-2);color:var(--ink);font-size:.95rem}
+  .toggles{display:grid;gap:8px;margin-top:8px}
+  .toggle{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;background:var(--card-2);min-height:44px}
+  .toggle input{width:19px;height:19px;accent-color:var(--green-2);flex:none;margin:0}
+  .toggle span{font-size:.93rem;line-height:1.4}
+  .toggle small{display:block;color:var(--ink-3);font-size:.76rem}
+  .toggle.on{border-color:var(--gold);background:var(--amber-soft)}
+  .presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .chip{border:1px solid var(--line);background:var(--card-2);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:.86rem;cursor:pointer;min-height:38px}
+  .chip:hover{border-color:var(--gold)}
+  .chip.on{background:var(--green);border-color:var(--green);color:#f6f1e6}
+  @media (prefers-color-scheme:dark){.chip.on{color:#12211a}}
+  details.weights{margin-top:18px;border-top:1px solid var(--line-2);padding-top:14px}
+  details.weights summary{cursor:pointer;font-weight:600;color:var(--green);font-size:.95rem;min-height:38px;display:flex;align-items:center}
+  .wrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
+  .wrow:last-child{border-bottom:none}
+  .wrow .wl{font-size:.87rem;line-height:1.4}
+  .wrow .wv{font-size:.82rem;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wrow .wv b{color:var(--green);font-size:.9rem}
+  .wrow input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:var(--green-2);margin:0;cursor:pointer}
+  .w-note{font-size:.78rem;color:var(--ink-3);margin-top:10px;line-height:1.55}
+
+  /* ============ 5. 产品线推荐 ============ */
+  .line-panel{padding:20px;margin-bottom:20px}
+  .line-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .line-head h3{font-size:1.15rem;color:var(--green)}
+  .line-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:1px solid var(--green);background:var(--green);color:#f6f1e6;border-radius:10px;padding:8px 16px;font-size:.88rem;cursor:pointer;font-weight:600}
+  .btn.ghost{background:transparent;color:var(--green)}
+  .btn:hover{opacity:.88}
+  @media (prefers-color-scheme:dark){.btn{color:#12211a}.btn.ghost{color:var(--green)}}
+  .line-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .line-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card-2);position:relative}
+  .line-card .role{font-size:.8rem;letter-spacing:.14em;color:var(--gold);font-weight:700}
+  .line-card h4{font-family:var(--serif);font-size:1.22rem;margin:6px 0 2px;color:var(--ink)}
+  .line-card .price{color:var(--green);font-weight:700;font-size:1.02rem}
+  .line-card .score{position:absolute;top:14px;right:16px;font-family:var(--serif);font-size:1.35rem;color:var(--green)}
+  .line-card p{margin:8px 0 0;font-size:.88rem;color:var(--ink-2);line-height:1.6}
+  .line-foot{margin-top:14px;font-size:.84rem;color:var(--ink-2)}
+
+  /* ============ 6. 概念排名卡 ============ */
+  .rank-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 2px 12px}
+  .rank-head h3{font-size:1.15rem;color:var(--green)}
+  .cards{display:grid;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px}
+  .card.top{border-color:var(--gold)}
+  .card.excluded{opacity:.62;box-shadow:none;background:var(--card-2)}
+  .card-main{display:grid;grid-template-columns:44px 52px 1fr auto;gap:14px;align-items:start}
+  .rank-no{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.05rem;margin-top:2px}
+  .card.top .rank-no{background:var(--gold);color:#fffdf7}
+  .motif{width:52px;height:52px;border-radius:12px;background:var(--green-soft);display:flex;align-items:center;justify-content:center}
+  .motif svg{width:38px;height:38px}
+  .card h4{font-family:var(--serif);font-size:1.18rem;margin:0;line-height:1.35}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tag{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink-2);background:var(--card-2)}
+  .tag.fit{border-color:var(--green-2);color:var(--green);background:var(--green-soft);font-weight:600}
+  .tag.warn{border-color:var(--red);color:var(--red);background:var(--red-soft);font-weight:600}
+  .reason{margin:9px 0 0;font-size:.93rem}
+  .risk{margin:5px 0 0;font-size:.87rem;color:var(--ink-2)}
+  .risk b{color:var(--red);font-weight:600}
+  .score-box{text-align:right;min-width:86px}
+  .score-box .num{font-family:var(--serif);font-size:1.9rem;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
+  .score-box .of{font-size:.74rem;color:var(--ink-3)}
+  .verdict{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 11px}
+  .v-priority{background:var(--green-soft);color:var(--green);border:1px solid var(--green-2)}
+  .v-watch{background:var(--gold-soft);color:var(--amber);border:1px solid var(--gold)}
+  .v-veto{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+  .v-hold{background:var(--card-2);color:var(--ink-3);border:1px solid var(--line)}
+  .price-line{margin-top:7px;font-weight:700;color:var(--ink);font-size:.95rem}
+  .expand-btn{margin-top:12px;border:1px solid var(--line);background:var(--card-2);color:var(--green);border-radius:10px;padding:8px 16px;font-size:.88rem;cursor:pointer;font-weight:600;width:100%}
+  .expand-btn:hover{border-color:var(--gold)}
+  .detail{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+  .detail[hidden]{display:none}
+  .bars{display:grid;grid-template-columns:1fr 1fr;gap:7px 26px}
+  .bar-row{display:grid;grid-template-columns:1fr auto;gap:1px 8px;font-size:.83rem}
+  .bar-row .bl{color:var(--ink-2)}
+  .bar-row .bv{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  .bar-row .bv b{color:var(--ink)}
+  .bar-track{grid-column:1/-1;height:7px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green-2),var(--gold));transition:width .35s ease}
+  .bar-fill.low{background:var(--red)}
+  .next-step{margin-top:14px;background:var(--green-soft);border-radius:12px;padding:11px 15px;font-size:.9rem}
+  .next-step b{color:var(--green)}
+  .excluded-head{margin:22px 2px 10px;font-family:var(--serif);color:var(--ink-2);font-size:1.02rem}
+
+  /* ============ 7. 研究洞察 ============ */
+  .insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .insight{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .insight .big{font-family:var(--serif);font-size:1.7rem;color:var(--green);line-height:1.25}
+  .insight h3{font-size:1.02rem;margin:6px 0 6px}
+  .insight p{margin:0;font-size:.9rem;color:var(--ink-2)}
+  .price-panel{margin-top:14px;padding:20px}
+  .price-panel h3{color:var(--green);font-size:1.08rem;margin-bottom:4px}
+  .gradient{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px;margin-top:16px}
+  .gradient div{border-radius:12px;padding:14px;text-align:center}
+  .gradient .g1{background:var(--green-soft)} .gradient .g2{background:var(--gold-soft)} .gradient .g3{background:var(--red-soft)}
+  .gradient b{display:block;font-family:var(--serif);font-size:1.18rem;color:var(--ink)}
+  .gradient span{font-size:.83rem;color:var(--ink-2)}
+  .translate-list{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
+  .translate-list li{font-size:.92rem;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--card-2)}
+  .translate-list b{color:var(--green)}
+  .translate-list .lvl{float:right;font-size:.78rem;color:var(--gold);font-weight:700}
+
+  /* ============ 8. 方法与决策日志 ============ */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .step .no{font-family:var(--serif);color:var(--gold);font-size:1.3rem}
+  .step h3{font-size:1.02rem;margin:4px 0 6px}
+  .step p{margin:0;font-size:.89rem;color:var(--ink-2)}
+  .step.pending{border-style:dashed;box-shadow:none;background:var(--card-2)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .box{padding:20px}
+  .box h3{color:var(--green);font-size:1.08rem;margin-bottom:8px}
+  .box ul{margin:0;padding-left:1.15em;font-size:.92rem;color:var(--ink-2)}
+  .box li{margin:5px 0}
+  .box li b{color:var(--ink)}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-2);font-size:.88rem}
+  footer .sig{font-family:var(--serif);color:var(--green);font-size:1rem}
+
+  /* ============ 9. 响应式 ============ */
+  @media (max-width:920px){
+    .hero-in{grid-template-columns:1fr;padding-top:32px}
+    .hero-art{order:-1;justify-content:flex-start}
+    .hero-art svg{width:210px}
+    .bench{grid-template-columns:1fr}
+    .controls{position:static}
+    .line-grid,.insight-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .two-col,.translate-list{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    .card-main{grid-template-columns:36px 1fr auto;gap:10px}
+    .motif{display:none}
+    .rank-no{width:34px;height:34px;font-size:.95rem}
+    .score-box{min-width:70px}
+    .score-box .num{font-size:1.55rem}
+    .bars{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .gradient{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 页眉：工具定位 + 演示案例 ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-in">
+      <div>
+        <div class="kicker">文创开发决策助手 · 原型 v1</div>
+        <h1>文化产品实验室
+          <span class="en">Culture-to-Product Lab</span>
+        </h1>
+        <p class="lede">文创开发不缺想法，难的是判断：<strong>哪个文化元素值得做、做成什么品类、定价多少、会不会压库存。</strong>这个工具把文化理解、用户场景、价格、生产可行性与风险结构化，帮助小型博物馆、展览团队、独立文创品牌和 IP 周边开发者，在打样和投入库存之前先算清楚。它不是 AI 图片生成器，AI 也不做最终裁判。</p>
+        <div class="demo-tag">
+          <span>演示案例 <b>《借景：江南园林的植物与四季》</b>（虚构展览）</span>
+          <span>核心元素：漏窗 · 月洞门 · 曲廊 · 太湖石 · 四季植物</span>
+        </div>
+        <div class="honest"><b>先说清：</b>页面里的分数是基于 30 个真实案例研究建立的<b>假设评分，尚未经过用户验证</b>。验证问卷已设计完成、暂缓发放；排名用来讨论和校准，不是市场结论。</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- 月洞门 + 漏窗 + 曲廊 线描母题（内联 SVG，无外部图片） -->
+        <svg viewBox="0 0 320 300" fill="none" stroke-linecap="round">
+          <circle cx="252" cy="52" r="26" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5"/>
+          <circle cx="140" cy="150" r="104" stroke="var(--green)" stroke-width="3"/>
+          <circle cx="140" cy="150" r="88" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 6"/>
+          <path d="M52 254 L228 254" stroke="var(--green)" stroke-width="3"/>
+          <path d="M70 254 L86 196 L118 220 L140 168 L168 214 L196 184 L212 254" stroke="var(--green-2)" stroke-width="2" fill="var(--green-soft)" fill-opacity=".45"/>
+          <path d="M140 168 q-4-34 14-52 M140 168 q-22-24-44-26 M154 116 q14-4 20-18 M154 116 q-16-10-18-26" stroke="var(--green-2)" stroke-width="2"/>
+          <circle cx="174" cy="98" r="5" fill="var(--gold)"/><circle cx="136" cy="90" r="4" fill="var(--gold)"/><circle cx="96" cy="142" r="4" fill="var(--gold)"/>
+          <g stroke="var(--gold)" stroke-width="1.6">
+            <rect x="238" y="128" width="58" height="78" rx="4"/>
+            <path d="M238 154 H296 M238 180 H296 M257 128 V206 M277 128 V206"/>
+            <circle cx="267" cy="167" r="9"/>
+          </g>
+          <path d="M20 282 q30-12 60 0 t60 0 t60 0 t60 0 t40 0" stroke="var(--gold)" stroke-width="1.6" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><b>30</b><span>个真实文创案例研究</span></div>
+      <div><b>12</b><span>个候选产品概念</span></div>
+      <div><b>10</b><span>个评分维度（含否决项）</span></div>
+      <div><b>3</b><span>级价格梯度 ¥29–249</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 决策工作台 ================= -->
+  <section aria-labelledby="bench-title">
+    <div class="sec-head"><span class="no">壹</span><h2 id="bench-title">决策工作台</h2></div>
+    <p class="sec-sub">调整受众、渠道、生产约束和维度权重，右侧排名与推荐产品线会实时重算。权重自动归一化为 100；生产可行性或低风险性 ≤2 分的概念触发否决项，无论总分多高都只能「有条件保留」。</p>
+
+    <div class="bench">
+      <!-- 左：输入与控制 -->
+      <aside class="panel controls" aria-label="输入与控制">
+        <h3>输入条件</h3>
+        <p class="small" style="margin:0">展览主题已锁定为演示案例《借景》；以下条件可自由调整。</p>
+
+        <div class="field">
+          <label for="audience">目标人群</label>
+          <select id="audience">
+            <option value="all">综合平衡（不限定）</option>
+            <option value="visitor">博物馆 / 展览游客</option>
+            <option value="stationery">文具与手账用户</option>
+            <option value="home">家居与桌面用户</option>
+            <option value="gift">礼赠人群</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="priceFocus">价格带侧重</label>
+          <select id="priceFocus">
+            <option value="all">三级梯度全覆盖</option>
+            <option value="entry">入门款 ¥29–49</option>
+            <option value="main">主力款 ¥69–129</option>
+            <option value="gift">礼品款 ¥199–249</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="channel">销售渠道</label>
+          <select id="channel">
+            <option value="all">不限定渠道</option>
+            <option value="onsite">馆内 / 展览商店</option>
+            <option value="online">线上电商</option>
+          </select>
+        </div>
+        <p class="tiny" style="margin:8px 0 0">人群、价格与渠道用于标注适配概念，不改变模型分；真正改变排名的是下面的约束与权重。</p>
+
+        <div class="field">
+          <label>生产约束（开启后排除相关概念）</label>
+          <div class="toggles">
+            <label class="toggle" id="tg-no-elec-wrap">
+              <input type="checkbox" id="tg-no-elec" />
+              <span>无电子件<small>排除漏窗光影夜灯（灯具 / 发热 / 维护）</small></span>
+            </label>
+            <label class="toggle" id="tg-no-live-wrap">
+              <input type="checkbox" id="tg-no-live" />
+              <span>无活体植物<small>排除古树礼盒、青苔微景观材料包</small></span>
+            </label>
+            <label class="toggle" id="tg-low-stock-wrap">
+              <input type="checkbox" id="tg-low-stock" />
+              <span>低库存风险优先<small>排除低风险性 ≤3 分的概念</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>权重预设</label>
+          <div class="presets" id="presets"></div>
+        </div>
+
+        <details class="weights" id="weights-box">
+          <summary>调整 10 个维度权重</summary>
+          <div id="weight-rows"></div>
+          <p class="w-note">滑杆为原始权重，右侧百分比为归一化后的实际权重（合计 100%）。v1 默认权重来自 30 个案例研究的启示：文化辨识度与结构转译最高，生产与风险主要作否决项。</p>
+        </details>
+      </aside>
+
+      <!-- 右：产品线 + 排名 -->
+      <div>
+        <div class="panel line-panel" aria-label="推荐产品线">
+          <div class="line-head">
+            <div>
+              <h3>当前推荐产品线</h3>
+              <p class="small" style="margin:2px 0 0">每个价格带取未被否决、未被约束排除的最高分概念，随权重与约束实时更新。</p>
+            </div>
+            <div class="line-actions">
+              <button class="btn ghost" id="copy-summary" type="button">复制决策摘要</button>
+              <button class="btn" id="download-summary" type="button">下载决策卡 .md</button>
+            </div>
+          </div>
+          <div class="line-grid" id="line-grid"></div>
+          <p class="line-foot" id="line-foot"></p>
+        </div>
+
+        <div class="rank-head">
+          <h3>12 个候选概念排名</h3>
+          <span class="small" id="rank-note"></span>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div id="excluded-zone"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 研究洞察 ================= -->
+  <section aria-labelledby="research-title">
+    <div class="sec-head"><span class="no">贰</span><h2 id="research-title">30 个案例研究洞察</h2></div>
+    <p class="sec-sub">评分模型不是拍脑袋：先研究了 30 个博物馆、园林、植物园与 IP 文创真实产品（6 类各 5 个，全部经来源核实存在；17 个核实到价格，未核实项不做推测填充），再把发现转成维度与权重。</p>
+
+    <div class="insight-grid">
+      <article class="insight">
+        <div class="big">冰箱贴 ×6 · 毛绒 ×5</div>
+        <h3>默认品类最同质化</h3>
+        <p>30 个案例里冰箱贴出现 6 次、毛绒 5 次，是当前博物馆文创的「默认品类」——进入门槛低，但同质化也最严重，甚至出现同一运营品牌跨园复制。评分模型因此单独惩罚「换个图案就能卖」的概念。</p>
+      </article>
+      <article class="insight">
+        <div class="big">结构 / 动作转译</div>
+        <h3>拉开差距的不是品类</h3>
+        <p>真正出圈的案例靠结构与动作：天宫藻井冰箱贴可拆层、衡山杯「手起杯落如盖印」、考古盲盒动手挖掘。文化元素进入使用动作，而非停留在表面图案——这是权重第二高的维度来源。</p>
+      </article>
+      <article class="insight">
+        <div class="big">真实个体叙事</div>
+        <h3>稀缺性来自故事</h3>
+        <p>宝华玉兰的近十年保育、文徵明手植紫藤、红山动物园「杜杜」——绑定一株植物或一个个体的真实故事，叙事不可复制。加上集章护照式的仪式设计，构成另外两条强转译路径。</p>
+      </article>
+    </div>
+
+    <div class="panel price-panel">
+      <h3>价格带：核实价 ¥19–550，主力带 ¥40–129</h3>
+      <p class="small" style="margin:0">已核实的人民币价格从 ¥19（镂空金属书签）到 ¥550（千里江山收纳盒，孤例高客单）。¥40 以下为入门文具与小毛绒，¥40–90 为盲盒、毛绒与功能冰箱贴主力带，¥100–180 为杯具、香氛与结构冰箱贴，¥249 属桌面家居礼品带。据此建议《借景》做三级梯度，避免全线挤在冰箱贴价格带：</p>
+      <div class="gradient">
+        <div class="g1"><b>¥29–49</b><span>入门款 · 游览纪念 / 集章仪式</span></div>
+        <div class="g2"><b>¥69–129</b><span>主力款 · 日常使用 / 桌面场景</span></div>
+        <div class="g3"><b>¥199–249</b><span>礼品款 · 审美与叙事溢价</span></div>
+      </div>
+
+      <h3 style="margin-top:24px">六种文化转译方式（由强到弱）</h3>
+      <ul class="translate-list">
+        <li><span class="lvl">最强</span><b>结构 / 动作转译</b>——可拆层、开窗、盖印、挖掘，文化进入使用动作</li>
+        <li><span class="lvl">强</span><b>真实个体 / 保育故事</b>——绑定一株古树、一个个体的不可复制叙事</li>
+        <li><span class="lvl">强</span><b>仪式 / 任务转译</b>——集章护照、御朱印帐、购买过程本身是任务</li>
+        <li><span class="lvl">中</span><b>季节 / 时令绑定</b>——花季限定、四季编辑、季节香型制造购买理由</li>
+        <li><span class="lvl">中</span><b>拟人 / 萌化转译</b>——胖宝剑、青铜啾，把严肃对象软化成陪伴角色</li>
+        <li><span class="lvl">最弱</span><b>纹样直贴</b>——辨识度只靠图案独占性，最容易被替代</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 方法与决策日志 ================= -->
+  <section aria-labelledby="method-title">
+    <div class="sec-head"><span class="no">叁</span><h2 id="method-title">方法与决策日志</h2></div>
+    <p class="sec-sub">这个原型展示的是完整决策流程，而不是一组孤立分数。每一步都保留了记录，包括还没做的那一步。</p>
+
+    <div class="steps">
+      <article class="step">
+        <div class="no">一</div><h3>案例研究</h3>
+        <p>30 个真实文创产品，记录品类、价格、材质、场景、文化元素与渠道；归纳同质化问题与六种转译方式。</p>
+      </article>
+      <article class="step">
+        <div class="no">二</div><h3>评分模型 v1</h3>
+        <p>10 个维度加权评分，生产可行性与低风险性设为否决项。12 个《借景》候选概念打分，月洞门书立 90.0 居首，漏窗夜灯 84.4 被否决项拦下。</p>
+      </article>
+      <article class="step">
+        <div class="no">三</div><h3>网页原型（本页）</h3>
+        <p>把研究、概念与模型做成可调权重、可加约束、能看排名变化的工具，并输出三级价格梯度的产品线建议。</p>
+      </article>
+      <article class="step pending">
+        <div class="no">四</div><h3>用户验证 · 暂缓</h3>
+        <p>5 分钟异步问卷已设计完成（6 个概念的排序、价格意愿与文化出处识别），判断规则已预注册；计划在原型之后通过问卷平台招募陌生人执行，尚未发放。</p>
+      </article>
+    </div>
+
+    <div class="two-col">
+      <div class="panel box">
+        <h3>验证时将检验什么（预注册规则）</h3>
+        <ul>
+          <li>模型前两名若都不进用户排序前三 → 下调「结构转译 / 文化辨识度」权重并记录原因；</li>
+          <li>购买意愿均分 ≥4 且价格意愿中位数落在建议带内 → 进入第一版产品线；</li>
+          <li>漏窗夜灯若最受欢迎但撑不起 ¥199–249 → 维持否决（喜欢 ≠ 值得做）；</li>
+          <li>文化出处识别率 &lt;50% 的概念 → 下调辨识度分数，不靠文案硬救。</li>
+        </ul>
+      </div>
+      <div class="panel box">
+        <h3>贡献与署名</h3>
+        <ul>
+          <li><b>陆丹丹负责：</b>文化研究、用户问题定义、品类研究、评分维度与权重、审美判断、测试与迭代；</li>
+          <li><b>AI 辅助：</b>概念发散、文案整理、代码原型与视觉草案；</li>
+          <li>不把 AI 生成内容包装成完全独立手作；外部素材均确认来源与可用范围。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">「我不是靠灵感爆发做产品的人，我更擅长发现问题、拆解问题，再把一个想法一步步推进到落地。」</p>
+    <p>Culture-to-Product Lab · 陆丹丹（Dandan Lu）— 景观建筑与信息系统背景，研究型产品人。演示案例为虚构展览，概念与分数为 v1 假设，待用户验证校准。本页为单文件静态原型，无后端与外部依赖，可直接部署至 GitHub Pages。</p>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   Culture-to-Product Lab — 数据与评分逻辑（纯前端，无外部依赖）
+   数据来源：concept-scores-v1.csv（12 个概念 × 10 个维度，1–5 分）
+   ================================================================ */
+
+/* ---------- 10 个评分维度与 v1 默认权重（合计 100） ---------- */
+var DIMENSIONS = [
+  { key:"culture",   label:"文化辨识度与叙事独占性",        weight:18 },
+  { key:"structure", label:"动作 / 结构转译强度",          weight:16 },
+  { key:"utility",   label:"日常实用性",                    weight:14 },
+  { key:"aesthetic", label:"审美差异化",                    weight:10 },
+  { key:"seasonal",  label:"季节延展性",                    weight:8  },
+  { key:"offsite",   label:"离开原址后的叙事存活度",        weight:8  },
+  { key:"pricefit",  label:"价格带契合度",                  weight:8  },
+  { key:"share",     label:"传播与分享性",                  weight:6  },
+  { key:"production",label:"生产可行性（否决项）",          weight:6  },
+  { key:"lowrisk",   label:"低风险性 · 库存/版权/准确性（否决项）", weight:6 }
+];
+
+/* ---------- 权重预设 ---------- */
+var PRESETS = [
+  { name:"v1 默认",     weights:[18,16,14,10,8,8,8,6,6,6] },
+  { name:"实用优先",    weights:[10,10,26,8,6,8,12,6,8,6] },
+  { name:"文化叙事优先",weights:[28,22,6,12,8,12,4,4,2,2] },
+  { name:"生产稳健",    weights:[12,10,14,8,6,8,12,4,14,12] },
+  { name:"传播优先",    weights:[14,14,10,12,8,8,8,20,3,3] }
+];
+
+/* ---------- 12 个候选概念（分数顺序与 DIMENSIONS 一致） ----------
+   band: entry 入门 / main 主力 / gift 礼品
+   flags: electronics 电子件 / live 活体植物（供生产约束排除） */
+var CONCEPTS = [
+  { name:"月洞门书立", price:"¥69–129", band:"main", element:"月洞门 · 借景", category:"桌面书房",
+    translate:"结构转译", audience:["home","gift"], channel:["onsite","online"], motif:"gate",
+    scores:[5,5,4,5,3,5,4,4,4,5],
+    reason:"书脊成为门洞中的景，借景进入日常使用动作；结构简单、叙事离开园林仍成立。",
+    risk:"需证明承重与稳定性，避免只是一块月洞门造型板。",
+    next:"做承重样机（纸板 / 3D 打印）测稳定性，再测 ¥79 / ¥99 / ¥139 三档价格意愿。" },
+  { name:"曲廊集章长卷", price:"¥29–49", band:"entry", element:"曲廊 · 植物季相", category:"纸品集章",
+    translate:"仪式 / 路线转译", audience:["visitor","stationery"], channel:["onsite"], motif:"corridor",
+    scores:[5,5,3,4,5,3,5,5,4,5],
+    reason:"沿曲廊路线展开风琴折长卷，集章与植物季相知识结合，仪式感强。",
+    risk:"离开真实游览路线后叙事变弱，集章品类已有较多先例。",
+    next:"用纸模模拟游览动线，测无讲解时能否看懂路线与植物季相的对应关系。" },
+  { name:"漏窗光影夜灯", price:"¥199–249", band:"gift", element:"漏窗 · 光影框景", category:"家居灯具",
+    translate:"结构 / 光影转译", audience:["home","gift"], channel:["online","onsite"], motif:"lattice",
+    flags:["electronics"], scores:[5,5,4,5,3,4,3,5,2,4],
+    reason:"把漏窗纹样投射到墙面，光影本身就是框景，结构转译强。",
+    risk:"电子件、发热与维护风险高，且须避开现成的流麻发光窗组合。",
+    next:"先验证用户想要的程度与价格上限，再决定是否投入电子方案打样；维持否决直到成本可控。" },
+  { name:"太湖石可拼搭摆件", price:"¥69–129", band:"main", element:"太湖石 · 叠石", category:"拼搭摆件",
+    translate:"结构 / 动手转译", audience:["home","gift","visitor"], channel:["online","onsite"], motif:"stone",
+    scores:[5,5,3,5,2,5,3,5,3,5],
+    reason:"把叠石做成可拼搭过程，借鉴天宫藻井的可拆结构与考古盲盒的动手体验。",
+    risk:"模具与拼搭稳定性成本较高，静态摆件实用性有限。",
+    next:"用低成本材料做拼搭原型，测拼搭乐趣与成品稳定性，再估模具成本。" },
+  { name:"借景桌面屏风", price:"¥199–249", band:"gift", element:"框景 · 四季植物", category:"家居摆件",
+    translate:"框景转译", audience:["home","gift"], channel:["online","onsite"], motif:"screen",
+    scores:[5,4,3,5,4,5,3,4,3,5],
+    reason:"用可更换的四季植物画面与框景结构把园林带到桌面，审美与叙事都强。",
+    risk:"体积、包装与价格门槛较高，日常实用性弱于书立和手账。",
+    next:"做等比例纸模测桌面占地与包装体积，测礼赠人群对 ¥229 的接受度。" },
+  { name:"四季植物日历手账", price:"¥69–129", band:"main", element:"四季植物", category:"文具手账",
+    translate:"时令编辑转译", audience:["stationery"], channel:["online","onsite"], motif:"calendar",
+    scores:[4,3,5,4,5,4,4,4,4,5],
+    reason:"把园林四季编辑成全年使用的日历手账，实用频率高，季节延展天然成立。",
+    risk:"内容编辑工作量大，年份绑定会带来库存时效风险。",
+    next:"先做一个月样章测内容吸引力；评估改成无年份版以消除库存时效。" },
+  { name:"园林四季明信片集章本", price:"¥29–49", band:"entry", element:"四季植物", category:"纸品集章",
+    translate:"仪式转译", audience:["visitor","stationery"], channel:["onsite"], motif:"postcard",
+    scores:[4,3,3,4,5,3,5,4,5,5],
+    reason:"生产最容易、价格友好，四季内容完整。",
+    risk:"与曲廊集章长卷功能重叠，明信片品类本身同质化严重。",
+    next:"与曲廊长卷做二选一测试，避免产品线内功能重叠。" },
+  { name:"四季植物刺绣冰箱贴", price:"¥29–49", band:"entry", element:"四季植物", category:"冰箱贴",
+    translate:"纹样 / 工艺转译", audience:["visitor","home"], channel:["onsite","online"], motif:"magnet",
+    scores:[4,2,3,4,5,3,5,4,4,5],
+    reason:"价格门槛低、四季系列完整，工艺表现细腻。",
+    risk:"品类已被植物园占满，没有具体古树或园林故事会被同质化惩罚。",
+    next:"除非绑定具体园林故事（如一株有名古树），否则不进入打样。" },
+  { name:"芭蕉叶桌面收纳", price:"¥69–129", band:"main", element:"芭蕉", category:"桌面收纳",
+    translate:"形态转译", audience:["home"], channel:["online"], motif:"leaf",
+    scores:[3,3,5,4,2,4,4,3,4,5],
+    reason:"日常实用性强，适合桌面场景。",
+    risk:"容易退化为叶形贴图，文化辨识度与叙事独占性弱。",
+    next:"先证明收纳结构（分区 / 承重）而非叶形外观，再测文化出处识别率。" },
+  { name:"有名古树植物礼盒", price:"¥199–249", band:"gift", element:"有名古树", category:"植物礼盒",
+    translate:"真实个体叙事", audience:["gift","visitor"], channel:["onsite"], motif:"tree",
+    flags:["live"], scores:[5,3,3,4,4,3,3,4,2,3],
+    reason:"绑定一株真实古树的保育故事，叙事独占性最强。",
+    risk:"虚构展览没有真实古树与合作机构时不成立；活体植物还有养护与运输风险。",
+    next:"仅在有真实合作园林与古树授权时重启；当前演示案例下保持有条件保留。" },
+  { name:"园林植物香氛", price:"¥69–129", band:"main", element:"桂 · 荷 · 梅", category:"家居香氛",
+    translate:"时令转译", audience:["home","gift"], channel:["online","onsite"], motif:"scent",
+    scores:[3,2,4,4,5,4,4,4,3,4],
+    reason:"四季香型延展性好，桂花、荷、梅都有明确季节联想。",
+    risk:"香气主观、持久度难控，文化元素容易只剩命名。",
+    next:"小样盲测四季香型辨识度；载体走纸花 / 扩香石等低成本方案。" },
+  { name:"青苔微景观材料包", price:"¥69–129", band:"main", element:"青苔 · 微缩园林", category:"DIY 材料包",
+    translate:"动手 / 活体转译", audience:["home","visitor"], channel:["online","onsite"], motif:"moss",
+    flags:["live"], scores:[4,4,3,4,3,4,3,4,2,3],
+    reason:"动手组装过程有体验感，连接园林微缩景观。",
+    risk:"活体养护失败、发芽率与季节限制会直接伤害体验。",
+    next:"先做养护失败率小样本测试；预期管理做不到则维持否决。" }
+];
+
+var AUDIENCE_LABEL = { visitor:"游客", stationery:"文具手账", home:"家居桌面", gift:"礼赠" };
+var CHANNEL_LABEL  = { onsite:"馆内商店", online:"线上电商" };
+var BAND_LABEL     = { entry:"入门款", main:"主力款", gift:"礼品款" };
+
+/* ---------- 概念线描母题（内联 SVG） ---------- */
+var MOTIFS = {
+  gate:'<circle cx="24" cy="24" r="15"/><path d="M6 42 H42 M18 42 V30 M30 42 V30"/>',
+  corridor:'<path d="M6 38 L16 38 L16 26 L28 26 L28 14 L42 14"/><circle cx="6" cy="38" r="2.4"/><circle cx="42" cy="14" r="2.4"/>',
+  lattice:'<rect x="11" y="7" width="26" height="34" rx="2"/><path d="M11 18 H37 M11 30 H37 M24 7 V41"/><circle cx="24" cy="24" r="4.5"/>',
+  stone:'<path d="M14 40 q-4-14 6-20 q2-9 10-8 q9 1 8 10 q7 6 2 18 Z"/><circle cx="24" cy="24" r="3.4"/><circle cx="31" cy="33" r="2.2"/>',
+  screen:'<rect x="7" y="10" width="15" height="28"/><rect x="26" y="10" width="15" height="28"/><path d="M11 32 q4-8 7 0 M30 30 q4-10 7-2"/>',
+  calendar:'<rect x="9" y="11" width="30" height="29" rx="2"/><path d="M9 19 H39 M17 7 V14 M31 7 V14 M15 27 h5 M24 27 h5 M15 34 h5"/>',
+  postcard:'<rect x="6" y="13" width="36" height="24" rx="2"/><path d="M6 15 L24 27 L42 15"/><rect x="33" y="17" width="6" height="7"/>',
+  magnet:'<circle cx="24" cy="19" r="6"/><path d="M24 25 V40 M15 33 q9-6 18 0 M18 13 q-5-4-9-2 M30 13 q5-4 9-2"/>',
+  leaf:'<path d="M24 42 C10 34 8 16 14 6 C28 8 38 18 36 32 C34 40 28 43 24 42 Z"/><path d="M24 42 C22 30 20 18 15 8"/>',
+  tree:'<path d="M24 42 V26 M24 30 q-8-2-11-10 M24 27 q8-3 10-11"/><circle cx="13" cy="17" r="6"/><circle cx="34" cy="13" r="6"/><circle cx="24" cy="10" r="6"/>',
+  scent:'<rect x="17" y="20" width="14" height="20" rx="3"/><path d="M21 20 v-5 h6 v5 M24 15 V9 M18 9 q3-3 6 0 q3 3 6 0"/>',
+  moss:'<path d="M8 40 h32 M12 40 q0-10 8-11 q1-8 9-7 q8 0 8 9 q5 2 3 9"/><circle cx="20" cy="33" r="1.8"/><circle cx="29" cy="30" r="1.8"/>'
+};
+function motifSvg(key){
+  return '<svg viewBox="0 0 48 48" fill="none" stroke="var(--green-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (MOTIFS[key] || MOTIFS.gate) + '</svg>';
+}
+
+/* ---------- 状态 ---------- */
+var state = {
+  weights: PRESETS[0].weights.slice(),
+  preset: 0,
+  audience: "all", priceFocus: "all", channel: "all",
+  noElectronics: false, noLive: false, lowStock: false,
+  expanded: {}
+};
+
+/* ---------- 评分 ---------- */
+function effectiveWeights(){
+  var sum = state.weights.reduce(function(a,b){ return a + b; }, 0);
+  if (sum <= 0) sum = 1;
+  return state.weights.map(function(w){ return w / sum * 100; });
+}
+function scoreOf(concept, eff){
+  var total = 0;
+  for (var i = 0; i < DIMENSIONS.length; i++) total += concept.scores[i] / 5 * eff[i];
+  return Math.round(total * 10) / 10;
+}
+function isVetoed(concept){
+  /* 生产可行性（下标 8）或低风险性（下标 9）≤2 触发否决项 */
+  return concept.scores[8] <= 2 || concept.scores[9] <= 2;
+}
+function verdictOf(concept, total){
+  if (isVetoed(concept)) return { label:"有条件保留（触发否决项）", cls:"v-veto" };
+  if (total >= 80) return { label:"优先验证", cls:"v-priority" };
+  if (total >= 70) return { label:"保留观察", cls:"v-watch" };
+  return { label:"暂缓", cls:"v-hold" };
+}
+function exclusionReason(concept){
+  var flags = concept.flags || [];
+  if (state.noElectronics && flags.indexOf("electronics") >= 0) return "约束排除 · 含电子件";
+  if (state.noLive && flags.indexOf("live") >= 0) return "约束排除 · 含活体植物";
+  if (state.lowStock && concept.scores[9] <= 3) return "约束排除 · 低风险性 ≤3";
+  return null;
+}
+function rankedConcepts(){
+  var eff = effectiveWeights();
+  var rows = CONCEPTS.map(function(c){
+    var total = scoreOf(c, eff);
+    return { concept:c, total:total, verdict:verdictOf(c, total), excluded:exclusionReason(c) };
+  });
+  rows.sort(function(a,b){ return b.total - a.total; });
+  return { eff:eff, rows:rows };
+}
+
+/* ---------- 渲染：权重滑杆 ---------- */
+var weightRowsEl = document.getElementById("weight-rows");
+function renderWeightRows(){
+  var eff = effectiveWeights();
+  weightRowsEl.innerHTML = DIMENSIONS.map(function(d, i){
+    return '<div class="wrow">' +
+      '<span class="wl">' + d.label + '</span>' +
+      '<span class="wv">原始 <b>' + state.weights[i] + '</b> · 实际 <b>' + eff[i].toFixed(1) + '%</b></span>' +
+      '<input type="range" min="0" max="30" step="1" value="' + state.weights[i] + '" data-w="' + i + '" aria-label="' + d.label + '权重" />' +
+    '</div>';
+  }).join("");
+  var sliders = weightRowsEl.querySelectorAll("input[type=range]");
+  sliders.forEach(function(s){
+    s.addEventListener("input", function(){
+      state.weights[Number(s.dataset.w)] = Number(s.value);
+      state.preset = -1;
+      renderPresets(); renderWeightRows(); renderResults();
+    });
+  });
+}
+
+/* ---------- 渲染：预设按钮 ---------- */
+var presetsEl = document.getElementById("presets");
+function renderPresets(){
+  presetsEl.innerHTML = PRESETS.map(function(p, i){
+    return '<button type="button" class="chip' + (state.preset === i ? " on" : "") + '" data-p="' + i + '">' + p.name + '</button>';
+  }).join("");
+  presetsEl.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = Number(b.dataset.p);
+      state.preset = i;
+      state.weights = PRESETS[i].weights.slice();
+      renderPresets(); renderWeightRows(); renderResults();
+    });
+  });
+}
+
+/* ---------- 渲染：产品线 + 排名 ---------- */
+function fitTags(c){
+  var tags = [];
+  if (state.audience !== "all" && c.audience.indexOf(state.audience) >= 0)
+    tags.push('<span class="tag fit">适配 · ' + AUDIENCE_LABEL[state.audience] + '</span>');
+  if (state.priceFocus !== "all" && c.band === state.priceFocus)
+    tags.push('<span class="tag fit">' + BAND_LABEL[c.band] + '价格带</span>');
+  if (state.channel !== "all" && c.channel.indexOf(state.channel) >= 0)
+    tags.push('<span class="tag fit">适配 · ' + CHANNEL_LABEL[state.channel] + '</span>');
+  return tags.join("");
+}
+function cardHtml(row, rank, eff){
+  var c = row.concept;
+  var open = !!state.expanded[c.name];
+  var bars = DIMENSIONS.map(function(d, i){
+    var s = c.scores[i];
+    return '<div class="bar-row"><span class="bl">' + d.label + '</span>' +
+      '<span class="bv"><b>' + s + '</b>/5 · 权重 ' + eff[i].toFixed(1) + '%</span>' +
+      '<span class="bar-track"><span class="bar-fill' + (s <= 2 ? " low" : "") + '" style="width:' + (s / 5 * 100) + '%"></span></span></div>';
+  }).join("");
+  return '<article class="card' + (rank <= 3 && !row.excluded ? " top" : "") + (row.excluded ? " excluded" : "") + '">' +
+    '<div class="card-main">' +
+      '<div class="rank-no">' + rank + '</div>' +
+      '<div class="motif">' + motifSvg(c.motif) + '</div>' +
+      '<div>' +
+        '<h4>' + c.name + '</h4>' +
+        '<div class="meta">' +
+          '<span class="tag">' + c.element + '</span>' +
+          '<span class="tag">' + c.category + '</span>' +
+          '<span class="tag">' + c.translate + '</span>' +
+          fitTags(c) +
+          (row.excluded ? '<span class="tag warn">' + row.excluded + '</span>' : '') +
+        '</div>' +
+        '<p class="reason">' + c.reason + '</p>' +
+        '<p class="risk"><b>主要风险：</b>' + c.risk + '</p>' +
+      '</div>' +
+      '<div class="score-box">' +
+        '<div class="num">' + row.total.toFixed(1) + '</div><div class="of">/ 100 分</div>' +
+        '<span class="verdict ' + row.verdict.cls + '">' + row.verdict.label + '</span>' +
+        '<div class="price-line">' + c.price + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<button type="button" class="expand-btn" data-expand="' + c.name + '" aria-expanded="' + open + '">' +
+      (open ? "收起维度明细" : "查看维度明细与下一步验证") + '</button>' +
+    '<div class="detail"' + (open ? "" : " hidden") + '>' +
+      '<div class="bars">' + bars + '</div>' +
+      '<div class="next-step"><b>下一步验证：</b>' + c.next + '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+var currentLine = [];
+function renderResults(){
+  var data = rankedConcepts();
+  var eff = data.eff, rows = data.rows;
+  var active = rows.filter(function(r){ return !r.excluded; });
+  var excluded = rows.filter(function(r){ return r.excluded; });
+
+  /* 产品线：每个价格带取未否决、未排除的最高分 */
+  var bands = [
+    { key:"entry", role:"入门款 · 游览纪念", note:"低门槛承接游客流量，用仪式感建立品牌记忆。" },
+    { key:"main",  role:"主力款 · 日常使用", note:"进入书桌与日常动作，是产品线的销量与口碑核心。" },
+    { key:"gift",  role:"礼品款 · 审美溢价", note:"以框景与四季叙事承接礼赠，拉高客单与品牌形象。" }
+  ];
+  currentLine = bands.map(function(b){
+    var pick = active.filter(function(r){ return r.concept.band === b.key && !isVetoed(r.concept); })[0] || null;
+    return { band:b, pick:pick };
+  });
+  document.getElementById("line-grid").innerHTML = currentLine.map(function(item){
+    if (!item.pick) return '<div class="line-card"><div class="role">' + item.band.role + '</div><h4>暂无可选概念</h4><p>当前约束下该价格带概念全部被否决或排除，请放宽约束或调整权重。</p></div>';
+    var c = item.pick.concept;
+    return '<div class="line-card"><div class="role">' + item.band.role + '</div>' +
+      '<div class="score">' + item.pick.total.toFixed(1) + '</div>' +
+      '<h4>' + c.name + '</h4><div class="price">' + c.price + '</div>' +
+      '<p>' + item.band.note + '</p><p>' + c.reason + '</p></div>';
+  }).join("");
+  var vetoedTop = active.filter(function(r){ return isVetoed(r.concept); })[0];
+  document.getElementById("line-foot").textContent =
+    "v1 默认推荐为：入门 曲廊集章长卷 ¥29–49 · 主力 月洞门书立 ¥69–129 · 礼品 借景桌面屏风 ¥199–249。" +
+    (vetoedTop ? " 注意：" + vetoedTop.concept.name + "（" + vetoedTop.total.toFixed(1) + " 分）虽排名靠前，但触发生产/风险否决项，不进入产品线。" : "");
+
+  /* 排名 */
+  document.getElementById("rank-note").textContent =
+    "当前权重下共 " + active.length + " 个概念参与排名" + (excluded.length ? "，" + excluded.length + " 个被约束排除" : "") + "。分数为假设评分，待用户验证。";
+  document.getElementById("cards").innerHTML =
+    active.map(function(r, i){ return cardHtml(r, i + 1, eff); }).join("");
+  document.getElementById("excluded-zone").innerHTML = excluded.length
+    ? '<h3 class="excluded-head">被当前约束排除（仍显示分数供参考）</h3><div class="cards">' +
+      excluded.map(function(r, i){ return cardHtml(r, active.length + i + 1, eff); }).join("") + '</div>'
+    : "";
+
+  document.querySelectorAll("[data-expand]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var name = btn.dataset.expand;
+      state.expanded[name] = !state.expanded[name];
+      renderResults();
+    });
+  });
+}
+
+/* ---------- 决策摘要：复制 / 下载 ---------- */
+function summaryText(){
+  var data = rankedConcepts();
+  var eff = data.eff;
+  var lines = [];
+  lines.push("# Culture-to-Product Lab 决策卡");
+  lines.push("演示案例：《借景：江南园林的植物与四季》（虚构展览）");
+  lines.push("说明：分数为基于 30 个案例研究的假设评分，尚未经过用户验证。");
+  lines.push("");
+  lines.push("## 当前推荐产品线");
+  currentLine.forEach(function(item){
+    if (item.pick) lines.push("- " + item.band.role + "：" + item.pick.concept.name + " " + item.pick.concept.price + "（" + item.pick.total.toFixed(1) + " 分）— " + item.pick.concept.reason);
+    else lines.push("- " + item.band.role + "：暂无可选概念（约束下全部被否决/排除）");
+  });
+  lines.push("");
+  lines.push("## 排名前五");
+  data.rows.filter(function(r){ return !r.excluded; }).slice(0, 5).forEach(function(r, i){
+    lines.push((i + 1) + ". " + r.concept.name + " " + r.total.toFixed(1) + " 分 · " + r.concept.price + " · " + r.verdict.label);
+  });
+  lines.push("");
+  lines.push("## 当前权重（归一化）");
+  DIMENSIONS.forEach(function(d, i){ lines.push("- " + d.label + "：" + eff[i].toFixed(1) + "%"); });
+  var cons = [];
+  if (state.noElectronics) cons.push("无电子件");
+  if (state.noLive) cons.push("无活体植物");
+  if (state.lowStock) cons.push("低库存风险优先");
+  lines.push("");
+  lines.push("生产约束：" + (cons.length ? cons.join("、") : "无"));
+  lines.push("否决规则：生产可行性或低风险性 ≤2 分 → 有条件保留，不进入产品线。");
+  return lines.join("\n");
+}
+document.getElementById("copy-summary").addEventListener("click", function(){
+  var btn = this, text = summaryText();
+  function done(){ btn.textContent = "已复制 ✓"; setTimeout(function(){ btn.textContent = "复制决策摘要"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "复制失败，请用下载"; }
+    document.body.removeChild(ta);
+  }
+});
+document.getElementById("download-summary").addEventListener("click", function(){
+  var blob = new Blob([summaryText()], { type:"text/markdown;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = "culture-to-product-lab-决策卡.md";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 500);
+});
+
+/* ---------- 控件绑定 ---------- */
+function bindSelect(id, key){
+  document.getElementById(id).addEventListener("change", function(){ state[key] = this.value; renderResults(); });
+}
+bindSelect("audience", "audience");
+bindSelect("priceFocus", "priceFocus");
+bindSelect("channel", "channel");
+function bindToggle(id, wrapId, key){
+  var el = document.getElementById(id);
+  el.addEventListener("change", function(){
+    state[key] = el.checked;
+    document.getElementById(wrapId).classList.toggle("on", el.checked);
+    renderResults();
+  });
+}
+bindToggle("tg-no-elec", "tg-no-elec-wrap", "noElectronics");
+bindToggle("tg-no-live", "tg-no-live-wrap", "noLive");
+bindToggle("tg-low-stock", "tg-low-stock-wrap", "lowStock");
+
+/* ---------- 初始化：桌面展开权重，手机收起 ---------- */
+if (window.innerWidth > 920) document.getElementById("weights-box").open = true;
+renderPresets();
+renderWeightRows();
+renderResults();
+</script>
+</body>
+</html>
