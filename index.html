@@ -86,18 +86,10 @@
   /* ============ 3. Hero — exhibition poster ============ */
   .hero{border-bottom:1px solid var(--line);overflow:hidden}
   .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:stretch;padding:64px 0 56px}
-  .kicker{display:flex;align-items:center;gap:14px;color:var(--pine);font-size:.68rem;letter-spacing:.34em;font-weight:700;text-transform:uppercase}
-  .kicker::before{content:"";width:9px;height:9px;background:var(--pine);flex:none}
   .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.08;letter-spacing:-.01em;margin:26px 0 0;color:var(--ink)}
   .hero h1 .en{display:block;font-family:var(--serif);font-size:.3em;font-weight:600;letter-spacing:.3em;color:var(--ink-2);margin-top:20px}
   .hero .lede{font-size:1.02rem;line-height:1.95;color:var(--ink-2);max-width:35em;margin:30px 0 0}
   .hero .lede strong{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--pine)}
-  .demo-tag{margin-top:36px}
-  .demo-tag span{display:block;border-top:1px solid var(--line);padding:11px 0;font-size:.86rem;letter-spacing:.03em;color:var(--ink-2);line-height:1.75}
-  .demo-tag span:last-child{border-bottom:1px solid var(--line)}
-  .demo-tag b{color:var(--ink);font-family:var(--serif);font-size:.98rem}
-  .honest{margin-top:30px;border-top:2px solid var(--ink);padding-top:16px;font-size:.9rem;line-height:1.85;color:var(--ink-2);max-width:38em}
-  .honest b{color:var(--pine)}
 
   /* Moon-gate composition: circle as negative space, oversized 借景, seal */
   .hero-art{position:relative;min-height:580px}
@@ -114,20 +106,11 @@
     writing-mode:vertical-rl;letter-spacing:.22em;text-align:center;transform:rotate(-2deg)}
   @media (prefers-color-scheme:dark){.hero-seal{color:#1b130e}}
   .water-lines{position:absolute;right:11%;bottom:9%;width:min(300px,52%);height:auto}
-  .hero-caption{position:absolute;right:9%;bottom:2%;text-align:right;font-size:.66rem;letter-spacing:.3em;
-    text-transform:uppercase;color:var(--ink-3);line-height:2}
   .lattice-strip{position:absolute;left:22%;bottom:0;width:104px;height:150px;opacity:.5;
     background:
       repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 26px),
       repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 26px);
     border:1px solid var(--line)}
-
-  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 8px}
-  .hero-stats div{padding:24px 24px 26px 0}
-  .hero-stats div + div{border-left:1px solid var(--line-2);padding-left:24px}
-  .hero-stats b{display:block;font-family:var(--display);font-weight:400;font-size:3.4rem;line-height:1;color:var(--ink)}
-  .hero-stats div:first-child b{color:var(--pine)}
-  .hero-stats span{display:block;margin-top:10px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);line-height:1.8}
 
   /* Task path: five steps, legible at a glance, each an anchor */
   .journey{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);margin-bottom:8px}
@@ -218,6 +201,10 @@
   .card{background:transparent;border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:32px 0}
   .cards .card:last-child{border-bottom:1px solid var(--line)}
   .card.excluded{opacity:.52}
+  .card.off-brief .card-main{opacity:.5}
+  .card.off-brief:hover .card-main,.card.off-brief:focus-visible .card-main{opacity:1}
+  .tag.off{color:var(--ink-3);font-weight:700}
+  .brief-note{margin-top:12px}
   .card-main{display:grid;grid-template-columns:88px 58px minmax(0,1fr) 138px;gap:26px;align-items:start}
   .rank-no{font-family:var(--display);font-size:3.6rem;line-height:.95;color:transparent;
     -webkit-text-stroke:1.2px var(--ink-3);margin-top:2px}
@@ -244,13 +231,6 @@
   .v-veto{background:var(--seal);color:#f8f1e0;border-top:none;padding:5px 10px 4px}
   .v-hold{color:var(--ink-3)}
   .price-line{margin-top:14px;font-weight:700;color:var(--ink);font-size:1rem;letter-spacing:.05em;white-space:nowrap}
-  .expand-btn{margin:20px 0 0 172px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--ink-3);
-    border-radius:0;padding:6px 0;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
-  .expand-btn::after{content:"  +";color:var(--pine);font-size:.9rem}
-  .expand-btn[aria-expanded="true"]::after{content:"  –"}
-  .expand-btn:hover{color:var(--pine);border-bottom-color:var(--pine)}
-  .detail{margin:24px 0 4px 172px;border:1px solid var(--line);background:var(--inset);padding:28px 30px}
-  .detail[hidden]{display:none}
   .bars{display:grid;grid-template-columns:1fr 1fr;gap:16px 44px}
   .bar-row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.82rem}
   .bar-row .bl{color:var(--ink-2);line-height:1.6}
@@ -259,32 +239,7 @@
   .bar-track{grid-column:1/-1;height:2px;background:var(--line-2);overflow:hidden}
   .bar-fill{height:100%;background:var(--ink);transition:width .35s ease;display:block}
   .bar-fill.low{background:var(--pine)}
-  .next-step{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;font-family:var(--serif);font-size:.95rem;line-height:1.9;color:var(--ink-2)}
-  .next-step b{font-family:var(--sans);color:var(--pine);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
   .excluded-head{margin:56px 0 0;font-family:var(--serif);font-style:italic;color:var(--ink-3);font-size:1.15rem;font-weight:600}
-
-  /* ============ 8. Research insights — columns divided by hairlines ============ */
-  .insight-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
-  .insight{padding:32px 30px 10px 0}
-  .insight + .insight{border-left:1px solid var(--line-2);padding-left:30px}
-  .insight .big{font-family:var(--serif);font-size:1.85rem;font-weight:600;color:var(--ink);line-height:1.4}
-  .insight:first-child .big{color:var(--pine)}
-  .insight h3{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin:22px 0 12px;color:var(--ink)}
-  .insight p{margin:0;font-size:.92rem;color:var(--ink-2);line-height:1.95}
-  .price-panel{margin-top:76px;padding:0}
-  .price-panel h3{font-size:1.7rem;color:var(--ink);margin-bottom:12px}
-  .price-panel .small{line-height:1.95;max-width:52em}
-  .gradient{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;margin-top:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-  .gradient div{padding:26px 26px 28px 0;text-align:left}
-  .gradient div + div{border-left:1px solid var(--line-2);padding-left:26px}
-  .gradient b{display:block;font-family:var(--display);font-weight:400;font-size:2.5rem;line-height:1.1;color:var(--ink)}
-  .gradient .g2 b{color:var(--pine)}
-  .gradient span{display:block;margin-top:10px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);line-height:1.9}
-  .fx-note{margin-top:16px;font-size:.78rem;color:var(--ink-3);line-height:1.8}
-  .translate-list{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-  .translate-list li{font-size:.92rem;line-height:1.85;color:var(--ink-2);padding:17px 0;border-bottom:1px solid var(--line-2)}
-  .translate-list b{color:var(--ink);font-family:var(--serif);font-size:1.02rem}
-  .translate-list .lvl{float:right;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pine);font-weight:700;margin:4px 0 0 16px}
 
   /* ============ 9. Method & decision log ============ */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
@@ -293,9 +248,6 @@
   .step .no{font-family:var(--display);color:var(--pine);font-size:2.7rem;line-height:1}
   .step h3{font-size:1.22rem;margin:18px 0 10px;color:var(--ink)}
   .step p{margin:0;font-size:.9rem;color:var(--ink-2);line-height:1.95}
-  .step.pending .no{color:transparent;-webkit-text-stroke:1.2px var(--ink-3)}
-  .step.pending h3{color:var(--ink-3)}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:72px}
   .box{border-top:1px solid var(--line);padding-top:26px}
   .box h3{font-size:1.35rem;color:var(--ink);margin-bottom:10px}
   .box ul{margin:0;padding:0;list-style:none;font-size:.92rem;color:var(--ink-2);line-height:1.9}
@@ -304,9 +256,6 @@
   .box li b{color:var(--ink)}
   footer.site-footer{margin-top:72px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-3);font-size:.82rem;letter-spacing:.04em}
   footer.site-footer p{margin:0}
-  footer .sig{font-family:var(--serif);color:var(--ink);font-size:clamp(1.45rem,2.8vw,2.05rem);line-height:1.65;max-width:27em;margin:0}
-  footer .sig::before{content:"借景";display:inline-block;vertical-align:6px;background:var(--seal);color:#f8f1e0;
-    font-size:.72rem;font-weight:600;letter-spacing:.3em;padding:7px 6px 6px 10px;margin-right:18px;transform:rotate(-2deg)}
   footer p:last-child{max-width:54em;line-height:1.95;margin-top:30px;color:var(--ink-3)}
 
   /* ============ 10. Responsive ============ */
@@ -314,7 +263,6 @@
     .bench{grid-template-columns:260px 1fr;gap:44px}
     .card-main{grid-template-columns:68px 1fr 118px;gap:22px}
     .motif{display:none}
-    .expand-btn,.detail{margin-left:90px}
   }
   @media (max-width:920px){
     .wrap{padding:0 22px}
@@ -324,22 +272,14 @@
     .moon-gate{right:12%}
     .bench{grid-template-columns:1fr;gap:48px}
     .controls{position:static;border-right:none;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:36px}
-    .line-grid,.insight-grid{grid-template-columns:1fr}
+    .line-grid{grid-template-columns:1fr}
     .line-card{padding:26px 0 28px}
     .line-card + .line-card{border-left:none;border-top:1px solid var(--line-2);padding-left:0}
     .line-card .score{right:0}
-    .insight{padding:28px 0 6px}
-    .insight + .insight{border-left:none;border-top:1px solid var(--line-2);padding-left:0}
     .steps{grid-template-columns:1fr 1fr}
     .step{padding:26px 22px 20px 0}
     .step + .step{padding-left:22px}
     .step:nth-child(3){border-left:none;padding-left:0}
-    .two-col,.translate-list{grid-template-columns:1fr;gap:0}
-    .two-col{gap:44px}
-    .hero-stats{grid-template-columns:1fr 1fr}
-    .hero-stats div:nth-child(3){border-left:none;padding-left:0}
-    .hero-stats div{border-top:1px solid var(--line-2)}
-    .hero-stats div:nth-child(-n+2){border-top:none}
     .sec-sub{padding-left:0}
     .tb-note{display:none}
     section{padding-top:68px}
@@ -360,9 +300,7 @@
     .hero-vertical{font-size:.8rem;letter-spacing:.44em}
     .hero-seal{width:44px;font-size:1.1rem;bottom:14%}
     .lattice-strip{display:none}
-    .hero-caption{display:none}
     .water-lines{bottom:4%}
-    .hero-stats b{font-size:2.6rem}
     .card{padding:26px 0}
     .card-main{grid-template-columns:50px minmax(0,1fr) 96px;gap:14px}
     .rank-no{font-size:2.5rem}
@@ -373,48 +311,12 @@
     .tb-label{display:none}
     .topbar-in{gap:4px 28px}
     .price-line{font-size:.9rem}
-    .expand-btn,.detail{margin-left:0}
-    .detail{padding:20px 18px}
     .bars{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
     .step{padding:24px 0 8px}
     .step + .step{border-left:none;border-top:1px solid var(--line-2);padding-left:0}
-    .gradient{grid-template-columns:1fr}
-    .gradient div{padding:22px 0}
-    .gradient div + div{border-left:none;border-top:1px solid var(--line-2);padding-left:0}
     .line-head{align-items:flex-start;flex-direction:column}
   }
-
-  /* ============ 11. Evidence is typography, not cards ============
-     Design rule: research/method content is credibility evidence, not
-     interactive objects. It is set as an editorial ledger — numbered
-     findings, a small price table, a method log — with hairline rules.
-     Rows/affordances are reserved for what the user acts on: concepts
-     to rank and inspect, constraints to set, the line to export. */
-
-  /* 30-case findings: numbered ledger rows */
-  .insight-grid{display:block;border-top:2px solid var(--ink);counter-reset:finding}
-  .insight{display:grid;grid-template-columns:300px 1fr;column-gap:56px;
-    grid-template-areas:"big title" "big body";
-    padding:34px 0 34px 76px;border-bottom:1px solid var(--line);position:relative;counter-increment:finding}
-  .insight + .insight{border-left:none;padding-left:76px}
-  .insight::before{content:counter(finding,decimal-leading-zero);position:absolute;left:0;top:38px;
-    font-family:var(--display);font-size:1.25rem;color:var(--pine)}
-  .insight .big{grid-area:big;font-size:1.7rem;align-self:start}
-  .insight h3{grid-area:title;margin:6px 0 10px}
-  .insight p{grid-area:body;max-width:46em}
-
-  /* Price bands: a small table, one row per tier */
-  .gradient{display:block;border-top:2px solid var(--ink);border-bottom:none}
-  .gradient div{display:flex;align-items:baseline;gap:40px;padding:20px 0;border-bottom:1px solid var(--line-2)}
-  .gradient div + div{border-left:none;padding-left:0}
-  .gradient b{width:230px;flex:none;font-size:2.1rem}
-  .gradient span{margin-top:0}
-
-  /* Translation methods: single-column ledger */
-  .translate-list{grid-template-columns:1fr;gap:0}
-  .translate-list li{display:flex;align-items:baseline;gap:32px}
-  .translate-list .lvl{float:none;order:2;margin:0 0 0 auto;flex:none;width:110px;text-align:right}
 
   /* Method log: ledger rows — number / stage / what happened */
   .steps{display:block;border-top:2px solid var(--ink)}
@@ -424,29 +326,15 @@
   .step .no{font-size:2.2rem}
   .step h3{margin:0}
   .step p{max-width:48em}
-
-  /* Validation rules & attribution: stacked ledger, not side-by-side boxes */
-  .two-col{grid-template-columns:1fr;gap:52px;margin-top:64px}
   .box ul{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
   .box li{padding:13px 0}
 
   @media (max-width:920px){
-    .insight{grid-template-columns:1fr;grid-template-areas:"big" "title" "body";padding:28px 0 28px 56px}
-    .insight + .insight{padding-left:56px}
-    .insight::before{top:32px}
-    .insight h3{margin-top:16px}
     .step{grid-template-columns:64px 1fr;grid-template-areas:"no title" "no body";row-gap:8px}
     .step .no{grid-area:no}.step h3{grid-area:title}.step p{grid-area:body}
     .box ul{grid-template-columns:1fr}
   }
   @media (max-width:560px){
-    .insight{padding-left:44px}
-    .insight + .insight{padding-left:44px}
-    .insight .big{font-size:1.45rem}
-    .gradient div{gap:20px}
-    .gradient b{width:140px;font-size:1.7rem}
-    .translate-list li{gap:16px}
-    .translate-list .lvl{width:76px}
     .step{grid-template-columns:48px 1fr;column-gap:18px}
   }
 
@@ -474,7 +362,6 @@
   .btn.primary{padding:15px 26px;font-size:.78rem}
   .btn.big{padding:17px 32px;font-size:.82rem}
   .start-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:34px 0 8px}
-  .start-hint{font-size:.82rem;color:var(--ink-3);font-family:var(--serif)}
   /* living hero */
   .hero-art{--px:0;--py:0}
   .moon-gate{transform:translate(calc(var(--px)*10px),calc(var(--py)*8px));transition:transform .6s ease-out;border-color:var(--season)}
@@ -494,12 +381,6 @@
   .season-caption{font-family:var(--serif);color:var(--ink-2);font-size:.95rem;margin-left:auto}
   .drift{animation:drift 9s ease-in-out infinite alternate}
   @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-14px)}}
-  /* constraints screen */
-  .screen-constraints .controls{position:static;border-right:none;padding-right:0;max-width:880px;margin:0 auto;
-    display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-  .screen-constraints .controls>.step-marker,.screen-constraints .controls>h3,
-  .screen-constraints .controls>.small,.screen-constraints .controls>.tiny,
-  .screen-constraints .controls>.field-wide,.screen-constraints .controls>details{grid-column:1/-1}
   .choice-summary{grid-column:1/-1;border-top:2px solid var(--ink);margin-top:38px;padding-top:18px}
   .choice-summary h4{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--pine);margin:0 0 8px}
   .choice-summary p{margin:0;font-family:var(--serif);font-size:1.05rem;line-height:1.9;color:var(--ink)}
@@ -532,27 +413,10 @@
   .screen.active .line-card:nth-child(3){animation-delay:.28s}
   @keyframes assemble{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
   .shelf{height:2px;background:var(--ink);margin-top:6px}
-  /* research data moment */
-  .data-moment{margin:64px 0 8px;border-top:2px solid var(--ink);padding-top:28px}
-  .data-moment h3{font-size:1.5rem;margin-bottom:8px}
-  .dm-row{display:grid;grid-template-columns:250px 1fr 64px;gap:22px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line-2)}
-  .dm-row .dm-lab{font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
-  .dm-track{height:10px;background:var(--line-2);position:relative;overflow:hidden}
-  .dm-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--pine);transition:width 1.2s cubic-bezier(.22,.8,.3,1)}
-  .dm-row.alt .dm-fill{background:var(--ink)}
-  .data-moment.in .dm-fill{width:var(--w)}
-  .dm-num{font-family:var(--display);font-size:1.7rem;color:var(--pine);text-align:right}
-  .price-scale{margin-top:34px}
-  .ps-track{position:relative;height:2px;background:var(--line);margin:26px 0 12px}
-  .ps-core{position:absolute;top:-5px;height:12px;background:var(--pine);width:0;transition:width 1.2s cubic-bezier(.22,.8,.3,1) .2s}
-  .data-moment.in .ps-core{width:var(--w)}
-  .ps-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-3);letter-spacing:.06em}
-  .ps-core-lab{color:var(--pine);font-weight:700}
   /* scroll reveal — 移步换景 */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.3,1)}
   .reveal.in{opacity:1;transform:none}
   @media (max-width:920px){
-    .screen-constraints .controls{grid-template-columns:1fr}
     .concept-hero{grid-template-columns:1fr;gap:26px}
     .concept-motif{width:140px;height:140px}.concept-motif svg{width:88px;height:88px}
     .concept-score{text-align:left}
@@ -564,8 +428,6 @@
   @media (max-width:560px){
     .card .open-hint{margin-left:0}
     .seal-mark{right:78px;top:22px;font-size:.8rem}
-    .dm-row{grid-template-columns:118px 1fr 44px;gap:12px}
-    .dm-row .dm-lab{font-size:.92rem}
     .screen-nav .btn{flex:1;text-align:center}
     .start-actions .btn{flex:1;text-align:center}
     .season-caption{margin-left:0;width:100%}
@@ -580,23 +442,17 @@
   @media (prefers-reduced-motion:reduce){
     .screen.active,.screen.active .line-card,.drift{animation:none!important}
     .reveal{opacity:1;transform:none;transition:none}
-    .season-layer,.bar-fill,.dm-fill,.ps-core{transition:none}
+    .season-layer,.bar-fill{transition:none}
     .moon-gate,.big-char,.lattice-strip,.water-lines,.hero-seal{transform:none;transition:none}
     .hero-seal{transform:rotate(-2deg)}
   }
-
 
   /* ============ 13. Exhibition: chapters, element wall, methods, gallery ============ */
   .route-preview{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin:44px 0 8px}
   .route-preview button{border:none;border-bottom:1px solid var(--line-2);background:transparent;cursor:pointer;text-align:left;
     padding:20px 24px 20px 0;color:var(--ink-2);display:grid;grid-template-columns:52px 1fr;gap:6px 14px;align-items:baseline}
   .route-preview button:nth-child(3n+2),.route-preview button:nth-child(3n){border-left:1px solid var(--line-2);padding-left:24px}
-  .route-preview .rp-no{font-family:var(--serif);font-size:1.5rem;color:var(--pine);grid-row:span 2}
-  .route-preview .rp-t{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--ink)}
-  .route-preview .rp-d{font-size:.84rem;line-height:1.75}
-  .route-preview button:hover .rp-t{color:var(--pine)}
   .chapter-intro{max-width:46em;color:var(--ink-2);line-height:1.95;margin:0 0 40px;padding-left:64px;font-size:.98rem}
-  .wall-note{font-family:var(--serif);color:var(--ink-2);border-top:1px solid var(--line);padding-top:16px;margin:0 0 8px;max-width:46em;line-height:1.9}
   .element-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}
   .element-label{border-top:2px solid var(--ink);padding:28px 0 30px;position:relative}
   .element-label.collected{border-top-color:var(--pine)}
@@ -604,7 +460,6 @@
   .el-motif{width:104px;height:104px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
   .element-label.collected .el-motif{border-color:var(--pine);border-width:1.5px}
   .el-motif svg{width:66px;height:66px}
-  .el-no{font-family:var(--display);font-size:1.6rem;color:var(--ink-3)}
   .element-label h3{font-size:1.45rem;margin:20px 0 2px}
   .el-pin{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
   .el-row{margin-top:16px;font-size:.9rem;line-height:1.85;color:var(--ink-2)}
@@ -625,13 +480,10 @@
   .tray-clear:hover{color:var(--seal)}
   .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}
   .method-panel{border-top:2px solid var(--ink);padding:28px 0 30px}
-  .method-panel .m-no{font-family:var(--display);font-size:1.6rem;color:var(--pine)}
   .method-panel h3{font-size:1.4rem;margin:14px 0 4px}
   .m-strength{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
   .method-panel p{font-size:.92rem;line-height:1.9;color:var(--ink-2);margin:16px 0 0}
   .chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;font-family:var(--serif);font-size:.95rem;color:var(--ink)}
-  .chain .node{border:1px solid var(--line);padding:7px 12px;line-height:1.5}
-  .chain .node.method{border-color:var(--pine);color:var(--pine);font-weight:600}
   .chain .arrow{color:var(--pine)}
   .lab-panel{border-top:2px solid var(--ink);margin-top:64px;padding-top:30px}
   .lab-panel h3{font-size:1.6rem}
@@ -662,7 +514,6 @@
   .work .w-motif{width:92px;height:92px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center}
   .work.from-tray .w-motif{border-color:var(--pine);border-width:1.5px}
   .work .w-motif svg{width:58px;height:58px}
-  .work .w-no{position:absolute;top:28px;right:0;font-family:var(--display);font-size:1.3rem;color:var(--ink-3)}
   .work h4{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin:20px 0 0;line-height:1.4;color:var(--ink)}
   .lineage{margin-top:16px;font-size:.84rem;line-height:1.95;color:var(--ink-2)}
   .lineage b{color:var(--pine);font-weight:600}
@@ -702,7 +553,6 @@
     .tray{bottom:150px}
   }
 
-
   /* ============ 14. 一步一景 — named scenes, plaque tabs, winding route ============ */
   .journey-index{position:relative;gap:8px;padding:10px 0 12px;align-items:stretch}
   .journey-index::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line);z-index:0}
@@ -717,16 +567,11 @@
   .route-preview{position:relative}
   .route-preview::before{content:"";position:absolute;left:26px;right:26px;top:38px;border-top:1px dashed var(--line);z-index:0}
   .route-preview button{position:relative;z-index:1;grid-template-columns:1fr}
-  .route-preview .rp-no{font-size:1.45rem;letter-spacing:.14em;background:var(--paper);justify-self:start;padding-right:14px}
-  .route-preview .rp-t{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--pine)}
-  .el-no,.method-panel .m-no,.work .w-no{display:none}
-  .scene-tease{font-family:var(--serif);color:var(--ink-3);font-size:.95rem}
   @media (max-width:920px){
     .journey-index{gap:6px}
     .journey-index button{padding:8px 10px 7px;font-size:.66rem;letter-spacing:.06em}
     .route-preview::before{display:none}
   }
-
 
   /* ============ 15. Diagram-first: flowcharts & animated diagrams ============ */
   .label-details{margin-top:14px}
@@ -793,21 +638,6 @@
   .card .lineage-chain .lc-ring{width:42px;height:42px}
   .card .lineage-chain .lc-ring svg{width:28px;height:28px}
   .card .lineage-chain .flow-arrow{margin-top:20px}
-  .score-flow{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:28px 0 30px;margin:0 0 48px}
-  .score-flow h3{font-size:1.35rem;margin-bottom:6px}
-  .sf-grid{display:grid;grid-template-columns:minmax(0,1.5fr) 54px minmax(0,.62fr) 54px minmax(0,.62fr) 54px minmax(0,.62fr);align-items:center;gap:0 6px;margin-top:24px}
-  .sf-dims{display:grid;grid-template-columns:1fr 1fr;gap:9px 30px}
-  .sf-dim{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 10px;font-size:.76rem;color:var(--ink-2);line-height:1.5}
-  .sf-dim .sf-track{grid-column:1/-1;height:7px;background:var(--line-2);position:relative;overflow:hidden}
-  .sf-dim .sf-fill{position:absolute;inset:0 auto 0 0;background:var(--pine);width:0;transition:width 1s cubic-bezier(.22,.8,.3,1)}
-  .sf-dim.veto-dim .sf-fill{background:var(--seal)}
-  .sf-dim .sf-w{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;text-align:right}
-  .sf-stage{text-align:center;padding:0 4px}
-  .sf-stage .sf-big{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--pine)}
-  .sf-stage .sf-lab{font-family:var(--serif);font-size:1rem;color:var(--ink);margin-top:10px;line-height:1.55}
-  .sf-stage .sf-cap{font-size:.76rem;color:var(--ink-3);line-height:1.75;margin-top:6px}
-  .sf-gate{display:inline-block;background:var(--seal);color:#f8f1e0;font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.3em;padding:12px 10px 11px 16px;transform:rotate(-2deg)}
-  .sf-grid .flow-arrow{justify-self:center}
   .line-card .shelf-motif{width:104px;height:104px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:20px 0 4px;background:var(--paper)}
   .line-card .shelf-motif svg{width:66px;height:66px}
   .decision-mock{margin-top:52px;display:grid;grid-template-columns:minmax(0,820px);align-items:start}
@@ -825,37 +655,7 @@
   .mock-weights .mw-track{grid-column:1/-1;height:5px;background:var(--line-2);position:relative;overflow:hidden}
   .mock-weights .mw-fill{position:absolute;inset:0 auto 0 0;background:var(--pine)}
   .mock-note{font-size:.76rem;color:var(--ink-3);line-height:1.85;margin:16px 0 0}
-  .strip-plot{margin-top:40px;border-top:1px solid var(--line);padding-top:26px}
-  .strip-plot h4{font-family:var(--serif);font-size:1.2rem;margin:0 0 6px;color:var(--ink)}
-  .sp-track{position:relative;height:96px;margin:26px 8px 8px;border-bottom:2px solid var(--ink)}
-  .sp-core{position:absolute;top:0;bottom:0;background:var(--pine);opacity:.13}
-  .sp-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--pine);border:2px solid var(--paper);transform:translate(-50%,0)}
-  .sp-dot.outlier{background:var(--seal)}
-  .sp-dot.converted{background:var(--paper);border-color:var(--pine)}
-  .sp-range{position:absolute;height:5px;border-radius:3px;background:var(--pine);opacity:.55;transform:translateY(4px)}
-  .sp-axis{display:flex;justify-content:space-between;font-size:.76rem;color:var(--ink-3);margin:0 8px}
-  .strength-bars{display:grid;gap:0;margin-top:8px}
-  .sb-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.8fr) 92px;gap:14px 28px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line-2)}
-  .sb-row .sb-name{font-family:var(--serif);font-size:1.02rem;color:var(--ink);line-height:1.55}
-  .sb-row .sb-track{height:10px;background:var(--line-2);position:relative;overflow:hidden}
-  .sb-row .sb-fill{position:absolute;inset:0 auto 0 0;background:var(--pine);width:0;transition:width 1.1s cubic-bezier(.22,.8,.3,1)}
-  .sb-row.weak .sb-fill{background:var(--ink-3)}
-  .sb-row .sb-lvl{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--pine);text-align:right}
-  .sb-row .label-details{grid-column:1/-1;margin-top:0}
-  .method-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0 36px;position:relative;border-top:none;padding-top:34px}
-  .method-timeline::before{content:"";position:absolute;left:0;right:0;top:12px;border-top:2px solid var(--ink)}
-  .method-timeline .step{display:block;border-bottom:none;padding:0;position:relative}
-  .method-timeline .step::before{content:"";position:absolute;top:-29px;left:0;width:13px;height:13px;border-radius:50%;background:var(--pine);border:2px solid var(--paper)}
-  .method-timeline .step.pending::before{background:var(--paper);border-color:var(--ink-3)}
-  .method-timeline .step .no{font-size:1.5rem}
-  .method-timeline .step h3{margin:12px 0 4px;font-size:1.12rem}
-  .ifthen{display:grid;gap:0;border-top:2px solid var(--ink);margin-top:8px}
-  .ifthen-row{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;gap:6px;padding:18px 0;border-bottom:1px solid var(--line-2)}
-  .ifthen-row .it-if{font-family:var(--serif);color:var(--ink);line-height:1.75;font-size:.98rem}
-  .ifthen-row .it-then{color:var(--ink-2);line-height:1.75;font-size:.94rem}
-  .ifthen-row .it-tag{display:block;font-size:.64rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--pine);margin-bottom:5px}
-  .chart-caption{font-size:.8rem;color:var(--ink-3);line-height:1.85;max-width:52em}
-  @media (max-width:1020px){.sf-grid{grid-template-columns:minmax(0,1.3fr) 40px minmax(0,.6fr) 40px minmax(0,.6fr) 40px minmax(0,.6fr)}.sf-dims{grid-template-columns:1fr}.decision-mock{grid-template-columns:1fr;gap:40px}}
+  @media (max-width:1020px){.decision-mock{grid-template-columns:1fr;gap:40px}}
   @media (max-width:920px){
     .rd-nodes{grid-template-columns:1fr;gap:0;max-width:430px;margin:0 auto}
     .route-diagram .rd-path{display:none}
@@ -863,28 +663,15 @@
     .rd-node:nth-child(even){transform:none}
     .rd-node .rd-ring{width:60px;height:60px;flex:none}.rd-node .rd-ring svg{width:38px;height:38px}
     .rd-node .rd-cap{max-width:none}.route-diagram{margin-bottom:26px}
-    .sf-grid{grid-template-columns:1fr;gap:18px}
-    .sf-grid .flow-arrow{transform:rotate(90deg);margin:4px auto}
-    .sf-dims{grid-template-columns:1fr 1fr}
-    .method-timeline{grid-template-columns:1fr;gap:30px;padding:0 0 0 34px}
-    .method-timeline::before{left:6px;right:auto;top:0;bottom:0;border-top:none;border-left:2px solid var(--ink)}
-    .method-timeline .step::before{top:6px;left:-34px}
-    .ifthen-row{grid-template-columns:1fr;gap:10px}
-    .ifthen-row .flow-arrow{transform:rotate(90deg);margin:2px 0 2px 8px}
-    .sb-row{grid-template-columns:minmax(0,1fr) 84px}
-    .sb-row .sb-track{grid-column:1/-1;order:3}
   }
-  @media (max-width:560px){
-    .sf-dims{grid-template-columns:1fr}.method-flow .flow-arrow{width:26px}
+  @media (max-width:560px){.method-flow .flow-arrow{width:26px}
     .flow-node .fn-ring{width:62px;height:62px}.flow-node .fn-ring svg{width:40px;height:40px}
     .mock-doc{padding:24px 20px 20px}.mock-line{flex-wrap:wrap}.mock-line .ml-role{width:100%}
-    .mock-weights{grid-template-columns:1fr}.sp-track{height:84px}
+    .mock-weights{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
     .flow-arrow::before,.el-motif .ripple,.anim-sway svg,.anim-shadow svg,.anim-drift svg,.anim-breathe svg,.screen.active .route-diagram .rd-path .rd-draw{animation:none!important}
-    .sf-dim .sf-fill,.sb-row .sb-fill{transition:none}
   }
-
 
   /* ============ 16. Identity: only this garden, only this person ============
      粉墙 warm white · 黛瓦 blue-black · 石青 stone blue-grey · 松绿 pine ·
@@ -943,7 +730,6 @@
     background:radial-gradient(circle at 50% 0, transparent 17px, var(--stone-blue) 18px, transparent 19.5px);
     background-size:44px 26px;background-repeat:repeat-x}
   .hero h1{font-family:var(--serif);font-weight:600}
-  .kicker{color:var(--osmanthus)} .kicker::before{background:var(--seal)}
   .rd-node .rd-verb{color:var(--osmanthus)}
   .rd-node:nth-child(odd) .rd-ring{border-color:var(--stone-blue)}
   /* Light and shade: full-bleed colour fields per court */
@@ -1002,7 +788,6 @@
   .btn.primary:hover{background:var(--seal-deep);border-color:var(--seal-deep)}
   .rank-no{font-family:var(--serif)}
   .card.top .rank-no{color:var(--osmanthus)}
-  .sf-stage .sf-big{color:var(--osmanthus)}
   @media (max-width:920px){
     .screen::after{display:none}
     .screen[data-screen="methods"],.screen[data-screen="judging"],
@@ -1130,7 +915,7 @@
   <!-- ================= Chapter 1: collecting elements ================= -->
   <section class="screen" data-screen="elements" aria-labelledby="elements-title">
     <div class="sec-head"><span class="no" data-i18n="ch1No">Gathering Views</span><h2 id="elements-title" data-i18n="ch1Title">Collecting elements</h2></div>
-    <p class="chapter-intro" data-i18n="ch1Intro"></p>
+    <p class="chapter-intro" data-i18n="ch1Intro">Gather what you would make from. Your tray travels with you.</p>
     <div class="element-wall" id="element-wall"></div>
     <div class="tray" id="tray"></div>
     <nav class="screen-nav">
@@ -1143,11 +928,11 @@
   <!-- ================= Chapter 2: translation approaches ================= -->
   <section class="screen" data-screen="methods" aria-labelledby="methods-title">
     <div class="sec-head"><span class="no" data-i18n="ch2No">Transforming Views</span><h2 id="methods-title" data-i18n="ch2Title">Translation approaches</h2></div>
-    <p class="chapter-intro" data-i18n="ch2Intro"></p>
+    <p class="chapter-intro" data-i18n="ch2Intro">An element is not yet an idea — try how meaning travels from garden to shelf.</p>
     <div class="method-grid" id="method-grid"></div>
     <div class="lab-panel" id="translation-lab"></div>
     <nav class="screen-nav">
-      <button type="button" class="btn ghost" data-go="elements" data-i18n="backElements">← Collecting elements</button>
+      <button type="button" class="btn ghost" data-go="elements" data-i18n="backElements">← Gathering Views</button>
       <span class="spacer"></span>
       <button type="button" class="btn primary" data-go="gallery" data-i18n="toGallery">Through the moon gate → Becoming Objects</button>
     </nav>
@@ -1156,10 +941,10 @@
   <!-- ================= Chapter 3: concepts in the gallery ================= -->
   <section class="screen" data-screen="gallery" aria-labelledby="gallery-title">
     <div class="sec-head"><span class="no" data-i18n="ch3No">Becoming Objects</span><h2 id="gallery-title" data-i18n="ch3Title">Concepts in the gallery</h2></div>
-    <p class="chapter-intro" data-i18n="ch3Intro"></p>
+    <p class="chapter-intro" data-i18n="ch3Intro">Works hung by source element. Judgement comes next.</p>
     <div id="gallery-groups"></div>
     <nav class="screen-nav">
-      <button type="button" class="btn ghost" data-go="methods" data-i18n="backMethods">← Translation approaches</button>
+      <button type="button" class="btn ghost" data-go="methods" data-i18n="backMethods">← Transforming Views</button>
       <span class="spacer"></span>
       <button type="button" class="btn primary" data-go="judging" data-i18n="toJudging">Into the quiet room → Connoisseurship</button>
     </nav>
@@ -1168,13 +953,12 @@
   <!-- ================= Chapter 4: judging ================= -->
   <section class="screen screen-judging" data-screen="judging" aria-labelledby="bench-title">
     <div class="sec-head"><span class="no" data-i18n="benchNo">Connoisseurship</span><h2 id="bench-title" data-i18n="benchTitle">Judging: curatorial selection</h2></div>
-    <p class="sec-sub" data-i18n="benchSub">Work through the steps: set constraints (01), read the ranking (02), inspect the scores (03), then take the product line (04). Everything recalculates live as you adjust audience, channel, production limits and dimension weights. Weights are normalised to 100. Any concept scoring 2 or below on production feasibility or low risk trips the veto gate: however high its total, it can only be “conditionally retained”.</p>
+    <p class="sec-sub" data-i18n="benchSub">Set the brief; the ranking moves live.</p>
 
     <div class="judging-grid">
       <!-- Left: inputs & controls -->
       <aside class="panel controls" id="step-constraints" aria-label="Inputs and controls">
-        <p class="step-marker" data-i18n="marker1">Step 01 · Set constraints</p>
-        <h3 data-i18n="controlsTitle">Inputs</h3>
+        <h3 data-i18n="controlsTitle">Set the brief</h3>
 
         <div class="field">
           <label for="audience" data-i18n="audienceLabel">Target audience</label>
@@ -1205,9 +989,10 @@
             <option value="online" data-i18n="chanOnline">Online retail</option>
           </select>
         </div>
+        <p class="w-note brief-note" data-i18n="controlsNote">These three mark which works fit your brief; they don’t change scores. Constraints and weights below move the ranking.</p>
 
         <div class="field field-wide">
-          <label data-i18n="constraintsLabel">Production constraints (switching one on excludes related concepts)</label>
+          <label data-i18n="constraintsLabel">Production constraints</label>
           <div class="toggles">
             <label class="toggle" id="tg-no-elec-wrap">
               <input type="checkbox" id="tg-no-elec" />
@@ -1232,7 +1017,7 @@
         <details class="weights" id="weights-box">
           <summary data-i18n="weightsSummary">Adjust dimension weights</summary>
           <div id="weight-rows"></div>
-          <p class="w-note" data-i18n="weightsNote">Sliders are raw weights; the percentage is the normalised weight actually used (totalling 100%). By default, cultural recognisability and structural translation weigh most; production and risk act mainly as veto gates.</p>
+          <p class="w-note" data-i18n="weightsNote">Percentages are normalised to total 100%.</p>
         </details>
         <div class="choice-summary"><h4 data-i18n="summaryTitle">Your current brief</h4><p id="choice-summary"></p></div>
       </aside>
@@ -1241,7 +1026,7 @@
           <div>
             <p class="step-marker" data-i18n="marker2">The selection, ranked — and why</p>
             <h3 data-i18n="rankTitle">Ranked works</h3>
-            <p class="small" style="margin:8px 0 0" data-i18n="marker3">Open any concept to inspect its dimension-by-dimension scores and next step.</p>
+            <p class="small" style="margin:8px 0 0" data-i18n="marker3">Open any work to see its scores.</p>
           </div>
           <span class="small" id="rank-note"></span>
         </div>
@@ -1250,7 +1035,7 @@
       </div>
     </div>
     <nav class="screen-nav">
-      <button type="button" class="btn ghost" data-go="gallery" data-i18n="backGallery">← Concepts in the gallery</button>
+      <button type="button" class="btn ghost" data-go="gallery" data-i18n="backGallery">← Becoming Objects</button>
       <span class="spacer"></span>
       <button type="button" class="btn primary" data-go="shop" data-i18n="toLine">Out through the shop → The Collection</button>
     </nav>
@@ -1259,12 +1044,12 @@
     <div class="concept-wrap" id="concept-detail"></div>
   </section>
   <section class="screen" data-screen="shop" aria-label="Exhibition shop">
-    <div class="sec-head"><span class="no" data-i18n="ch5No">The Collection</span><h2 data-i18n="ch5Title">The collection · exhibition shop</h2></div>
-    <p class="chapter-intro" data-i18n="ch5Intro"></p>
+    <div class="sec-head"><span class="no" data-i18n="ch5No">The Collection</span><h2 data-i18n="ch5Title">The exhibition shop</h2></div>
+    <p class="chapter-intro" data-i18n="ch5Intro">Take the decision card with you.</p>
         <div class="panel line-panel" id="step-line">
           <div class="line-head">
             <div>
-              <h3 data-i18n="lineTitle">On the shelf: the recommended line</h3>
+              <h3 data-i18n="lineTitle">The recommended line</h3>
             </div>
             <div class="line-actions">
               <button class="btn ghost" id="copy-summary" type="button" data-i18n="copyBtn">Copy decision summary</button>
@@ -1278,7 +1063,7 @@
           <p class="shop-tray" id="shop-tray"></p>
         </div>
     <nav class="screen-nav">
-      <button type="button" class="btn ghost" data-go="judging" data-i18n="backJudging">← Back to judging</button>
+      <button type="button" class="btn ghost" data-go="judging" data-i18n="backJudging">← Connoisseurship</button>
       <span class="spacer"></span>
       <button type="button" class="btn primary" data-go="elements" data-i18n="restartDecision">Walk the exhibition again →</button>
     </nav>
@@ -1310,73 +1095,100 @@ var CURRENCIES = {
   HKD: { symbol:"HK$", rate:1.09, roundTo:1  }
 };
 
-/* ---------- Static UI strings ----------
+/* ---------- UI strings (single source: one dictionary per language) ----------
    {29-49} / {249} tokens are CNY base prices, replaced with the
    selected currency at render time. */
 var I18N = {
 en: {
   docTitle:"Culture-to-Product Lab",
   docDesc:"Culture-to-Product Lab: a decision-support prototype that helps small museums, exhibition teams and independent cultural brands decide what a cultural element should become as a product. Demo: Borrowed Scenery — Jiangnan Gardens, Plants and the Four Seasons.",
-  topLang:"Language", topCurrency:"Currency",
+  topLang:"Language",
+  topCurrency:"Currency",
   fxNoteShort:"Prices are China-market demo prices in CNY, converted at fixed indicative rates — not live FX.",
-  kicker:"CULTURAL PRODUCT DECISION TOOL · PROTOTYPE V1",
-  heroTitle:'Culture-to-Product Lab<span class="en">Cultural-Creative Products &amp; Museum Merchandise</span>',
-  lede:"Cultural product development rarely lacks ideas. The hard part is judgement: <strong>which cultural element is worth making, in what category, at what price, and without ending up with dead stock.</strong> This tool structures cultural meaning, user context, pricing, production feasibility and risk, so small museums, exhibition teams, independent cultural brands and IP merchandise developers can work it through before prototyping or committing to inventory. It is not an AI image generator, and AI is not the final judge.",
-  demoTag1:"Demo case: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> (a fictional exhibition). “Borrowed scenery” — <i>jiejing</i> — is the classical garden principle of framing a distant view as part of the garden; the vermilion seal in the composition carries the two characters.",
-  demoTag2:"Core elements: openwork (lattice) windows · moon gates · winding covered corridors · Taihu stone · seasonal plants",
-  benchNo:"Steps 01–04", benchTitle:"Decision bench",
-      marker1:"Step 01 · Set constraints", marker2:"Step 02 · Ranked concepts — and why",
-  marker3:"Step 03 · Open any concept to inspect its dimension-by-dimension scores and next step.",
-  marker4:"Step 04 · Product line & decision card",
-  benchSub:"设定简报，排名实时移动。",
-  controlsTitle:"Inputs",
-  controlsSub:"The exhibition theme is locked to the Borrowed Scenery demo case; everything below is adjustable.",
-  audienceLabel:"Target audience", audAll:"Balanced (no single audience)",
-  audVisitor:"Museum / exhibition visitors", audStationery:"Stationery & planner users",
-  audHome:"Home & desk users", audGift:"Gift buyers",
-  priceLabel:"Price-band focus", priceAll:"All price bands",
-  priceEntry:"Entry {29-49}", priceMain:"Core {69-129}", priceGift:"Gift {199-249}",
-  channelLabel:"Sales channel", chanAll:"No channel specified",
-  chanOnsite:"Museum / exhibition shop", chanOnline:"Online retail",
-  controlsNote:"Audience, price and channel tag the concepts that fit; they do not change model scores. Constraints and weights are what actually move the ranking.",
+  heroTitle:"Culture-to-Product Lab<span class=\"en\">Cultural-Creative Products &amp; Museum Merchandise</span>",
+  lede:"In <strong>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</strong> — collect an element, translate it, judge what it becomes, and leave through the shop.",
+  benchNo:"Connoisseurship",
+  benchTitle:"Judging: curatorial selection",
+  marker2:"The selection, ranked — and why",
+  marker3:"Open any work to see its scores.",
+  benchSub:"Set the brief; the ranking moves live.",
+  controlsTitle:"Set the brief",
+  audienceLabel:"Target audience",
+  audAll:"Balanced (no single audience)",
+  audVisitor:"Museum / exhibition visitors",
+  audStationery:"Stationery & planner users",
+  audHome:"Home & desk users",
+  audGift:"Gift buyers",
+  priceLabel:"Price-band focus",
+  priceAll:"All price bands",
+  priceEntry:"Entry {29-49}",
+  priceMain:"Core {69-129}",
+  priceGift:"Gift {199-249}",
+  channelLabel:"Sales channel",
+  chanAll:"No channel specified",
+  chanOnsite:"Museum / exhibition shop",
+  chanOnline:"Online retail",
+  controlsNote:"These three mark which works fit your brief; they don’t change scores. Constraints and weights below move the ranking.",
   constraintsLabel:"Production constraints",
-  tgElec:"No electronics", tgElecSmall:"Excludes the lattice-window lamp (lighting / heat / maintenance)",
-  tgLive:"No living plants", tgLiveSmall:"Excludes the ancient-tree gift box and moss kit",
-  tgStock:"Low inventory risk first", tgStockSmall:"Excludes concepts scoring 3 or below on low risk",
-  presetsLabel:"Weight presets", weightsSummary:"Adjust dimension weights",
+  tgElec:"No electronics",
+  tgElecSmall:"Excludes the lattice-window lamp (lighting / heat / maintenance)",
+  tgLive:"No living plants",
+  tgLiveSmall:"Excludes the ancient-tree gift box and moss kit",
+  tgStock:"Low inventory risk first",
+  tgStockSmall:"Excludes concepts scoring 3 or below on low risk",
+  presetsLabel:"Weight presets",
+  weightsSummary:"Adjust dimension weights",
   weightsNote:"Percentages are normalised to total 100%.",
-  lineTitle:"Recommended product line",
-  lineSub:"Each price tier takes its highest-scoring concept that is neither held by the veto gate nor excluded by constraints, updating live with weights and constraints.",
-  copyBtn:"Copy decision summary", downloadBtn:"Download decision card (.md)",
+  lineTitle:"The recommended line",
+  copyBtn:"Copy decision summary",
+  downloadBtn:"Download decision card (.md)",
   rankTitle:"Ranked works",
-                                fxNote:"Base prices are China-market demo prices in CNY. Other currencies are converted at fixed indicative demo rates (1 CNY ≈ 0.21 AUD ≈ 0.14 USD ≈ 0.13 EUR ≈ 0.11 GBP ≈ 21 JPY ≈ 1.09 HKD), rounded to whole numbers — not live FX.",
-                                                        footerBody:"Culture-to-Product Lab · Borrowed Scenery demo",
-  /* dynamic strings */
-  rawWeight:"raw", actualWeight:"actual", weightAria:"weight",
-  fitPrefix:"Fits · ", priceBandSuffix:" price band",
-  riskLabel:"Main risk: ", nextLabel:"Next step: ",
-  of100:"/ 100", expandOpen:"Hide dimension detail", expandClosed:"View dimension detail & next step",
-  weightWord:"weight", excludedHead:"Excluded by current constraints (scores still shown for reference)",
+  footerBody:"Culture-to-Product Lab · Borrowed Scenery demo",
+  rawWeight:"raw",
+  actualWeight:"actual",
+  weightAria:"weight",
+  fitPrefix:"Fits · ",
+  priceBandSuffix:" price band",
+  of100:"/ 100",
+  weightWord:"weight",
+  excludedHead:"Excluded by current constraints (scores still shown for reference)",
   noPickTitle:"No concept available",
   noPickBody:"Under the current constraints, every concept in this tier is held by the veto gate or excluded. Relax a constraint or adjust the weights.",
   lineFootVeto:" Note: {name} ({score}) ranks highly but trips the production/risk veto gate, so it stays out of the product line.",
-  rankNote:"Ranked under the current brief{excluded}.",
+  rankNote:"Ranked under the current brief{fit}{excluded}.",
+  rankNoteFit:" — {n} of {total} fit your audience / price / channel",
+  offBrief:"Outside your brief",
   rankNoteExcluded:", {n} excluded by constraints",
-  verdictVeto:"Conditionally retained (veto gate)", verdictPriority:"Top priority",
-  verdictWatch:"Keep under review", verdictHold:"On hold",
-  exclElectronics:"Excluded · contains electronics", exclLive:"Excluded · contains living plants",
+  verdictVeto:"Conditionally retained (veto gate)",
+  verdictPriority:"Top priority",
+  verdictWatch:"Keep under review",
+  verdictHold:"On hold",
+  exclElectronics:"Excluded · contains electronics",
+  exclLive:"Excluded · contains living plants",
   exclLowRisk:"Excluded · low-risk score ≤3",
-  copied:"Copied ✓", copyFail:"Copy failed — use download instead",
-  bandEntry:"Entry", bandMain:"Core", bandGift:"Gift",
-  navStart:"Entrance", navConstraints:"Constraints", navRanking:"Ranking", navConcept:"Concept",
-  navLine:"Product line",   startDecision:"Start a decision →",   startHint:"Five steps, about two minutes. Change your mind at any point — the ranking follows.",
-  backStart:"← Entrance", toRanking:"See the ranking →", backConstraints:"← Adjust constraints",
-  toLine:"Product line →", backRanking:"← Back to ranking", restartDecision:"Start another decision →",
-  prevConcept:"← Previous concept", nextConcept:"Next concept →",
-  seasonLabel:"Four seasons", seasonSpring:"Spring", seasonSummer:"Summer",
-  seasonAutumn:"Autumn", seasonWinter:"Winter",
-  seasonCap0:"Spring · plum blossom", seasonCap1:"Summer · lotus",
-  seasonCap2:"Autumn · osmanthus", seasonCap3:"Winter · bamboo",
+  copied:"Copied ✓",
+  copyFail:"Copy failed — use download instead",
+  bandEntry:"Entry",
+  bandMain:"Core",
+  bandGift:"Gift",
+  navStart:"Entrance",
+  navConcept:"One Work",
+  startDecision:"Enter the exhibition →",
+  backStart:"← Entrance",
+  toLine:"Out through the shop → The Collection",
+  backRanking:"← Back to the gallery",
+  restartDecision:"Walk the exhibition again →",
+  prevConcept:"← Previous concept",
+  nextConcept:"Next concept →",
+  seasonLabel:"Four seasons",
+  seasonSpring:"Spring",
+  seasonSummer:"Summer",
+  seasonAutumn:"Autumn",
+  seasonWinter:"Winter",
+  seasonCap0:"Spring · plum blossom",
+  seasonCap1:"Summer · lotus",
+  seasonCap2:"Autumn · osmanthus",
+  seasonCap3:"Winter · bamboo",
   summaryTitle:"Your current brief",
   summaryTpl:"For {audience}, focused on {price}, sold through {channel}. {constraints} Weights: {preset}.",
   summaryNoConstraints:"No production constraints switched on.",
@@ -1384,73 +1196,163 @@ en: {
   summaryCustomWeights:"custom (adjusted by hand)",
   openEvidence:"Open this work",
   holdSeal:"On hold",
-  detailDims:"Dimension by dimension", detailNotes:"Why it ranks here",
-  detailReason:"The case for it", detailRisk:"Main risk", detailNext:"Next step",
-  detailRank:"Ranked #{rank} of {total} under the current brief",
-        heroVertical:"Borrowed Scenery",
-  },
+  detailDims:"Dimension by dimension",
+  detailNotes:"Why it ranks here",
+  detailReason:"The case for it",
+  detailRisk:"Main risk",
+  detailNext:"Next step",
+  detailRank:"Ranked {rank} of {total} under the current brief",
+  heroVertical:"Borrowed Scenery",
+  navElements:"Gathering Views",
+  navMethods:"Transforming Views",
+  navGallery:"Becoming Objects",
+  navJudging:"Connoisseurship",
+  navShop:"The Collection",
+  routeStartT:"Entrance",
+  routeStartD:"What this lab does.",
+  routeElementsT:"Collecting elements",
+  routeElementsD:"Gather elements into your tray.",
+  routeMethodsT:"Translation approaches",
+  routeMethodsD:"Try an element against a method.",
+  routeGalleryT:"Concepts in the gallery",
+  routeGalleryD:"Works and their lineage.",
+  routeJudgingT:"Judging",
+  routeJudgingD:"Rank, veto, select.",
+  routeShopT:"The exhibition shop",
+  routeShopD:"The shelf, and a decision card.",
+  ch1No:"Gathering Views",
+  ch1Title:"Collecting elements",
+  ch1Intro:"Gather what you would make from. Your tray travels with you.",
+  elWhat:"What it is",
+  elMean:"What it means",
+  elBound:"Must not be distorted",
+  elRelated:"Grows into: ",
+  elNoConcept:"No concept yet — an open brief.",
+  collect:"Gather into tray",
+  collected:"In your tray ✓",
+  trayTitle:"Your collection tray",
+  trayEmpty:"Nothing gathered yet.",
+  trayClear:"Empty the tray",
+  trayCount:"{n} gathered",
+  toMethods:"Round the corridor → Transforming Views",
+  backElements:"← Gathering Views",
+  ch2No:"Transforming Views",
+  ch2Title:"Translation approaches",
+  ch2Intro:"An element is not yet an idea — try how meaning travels from garden to shelf.",
+  labTitle:"The translation bench",
+  labElement:"Element",
+  labMethod:"Method",
+  labResult:"What this pairing generates",
+  labNone:"No concept yet from this pairing — an open brief. Check the element’s boundary, then imagine the object.",
+  labOpen:"Open the work →",
+  backMethods:"← Transforming Views",
+  toGallery:"Through the moon gate → Becoming Objects",
+  ch3No:"Becoming Objects",
+  ch3Title:"Concepts in the gallery",
+  ch3Intro:"Works hung by source element. Judgement comes next.",
+  trayBadge:"● From your tray",
+  backGallery:"← Becoming Objects",
+  toJudging:"Into the quiet room → Connoisseurship",
+  backJudging:"← Connoisseurship",
+  ch5No:"The Collection",
+  ch5Title:"The exhibition shop",
+  ch5Intro:"Take the decision card with you.",
+  shopTray:"From your tray ({list}), the shelf holds: {names}.",
+  shopTrayNone:"Nothing from your tray reached the shelf under the current brief — return to Connoisseurship and change the weights, or gather differently.",
+  labelDetails:"Label details",
+  mockTitle:"Decision card",
+  mockSub:"Borrowed Scenery · recommended line, ranking basis and weights"
+},
 zh: {
   docTitle:"Culture-to-Product Lab｜文化产品实验室",
   docDesc:"Culture-to-Product Lab 文化产品实验室：帮助小型博物馆、展览团队与独立文创品牌判断文化元素应该做成什么产品。演示案例《借景：江南园林的植物与四季》。",
-  topLang:"Language / 语言", topCurrency:"币种",
+  topLang:"Language / 语言",
+  topCurrency:"币种",
   fxNoteShort:"价格为中国市场演示价（人民币基准），按固定指示汇率换算，非实时汇率。",
-  kicker:"文创开发决策助手 · 原型 v1",
-  heroTitle:'文化产品实验室<span class="en">Culture-to-Product Lab</span>',
-  lede:"文创开发不缺想法，难的是判断：<strong>哪个文化元素值得做、做成什么品类、定价多少、会不会压库存。</strong>这个工具把文化理解、用户场景、价格、生产可行性与风险结构化，帮助小型博物馆、展览团队、独立文创品牌和 IP 周边开发者，在打样和投入库存之前先算清楚。它不是 AI 图片生成器，AI 也不做最终裁判。",
-  demoTag1:"演示案例 <b>《借景：江南园林的植物与四季》</b> Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons（虚构展览）",
-  demoTag2:"核心元素：漏窗 · 月洞门 · 曲廊 · 太湖石 · 四季植物",
-  benchNo:"第一至四步", benchTitle:"决策工作台",
-      marker1:"第一步 · 设定约束", marker2:"第二步 · 概念排名与理由",
-  marker3:"第三步 · 展开任一概念，查看逐维度分数与下一步。",
-  marker4:"第四步 · 产品线与决策卡",
-  benchSub:"按步骤走：设定约束（第一步）、看排名（第二步）、查证据（第三步）、取产品线（第四步）。调整受众、渠道、生产约束和维度权重时，全部实时重算。权重自动归一化为 100；生产可行性或低风险性 ≤2 分的概念触发否决项，无论总分多高都只能「有条件保留」。",
-  controlsTitle:"输入条件",
-  controlsSub:"展览主题已锁定为演示案例《借景》；以下条件可自由调整。",
-  audienceLabel:"目标人群", audAll:"综合平衡（不限定）",
-  audVisitor:"博物馆 / 展览游客", audStationery:"文具与手账用户",
-  audHome:"家居与桌面用户", audGift:"礼赠人群",
-  priceLabel:"价格带侧重", priceAll:"全部价格带",
-  priceEntry:"入门款 {29-49}", priceMain:"主力款 {69-129}", priceGift:"礼品款 {199-249}",
-  channelLabel:"销售渠道", chanAll:"不限定渠道",
-  chanOnsite:"馆内 / 展览商店", chanOnline:"线上电商",
-  controlsNote:"人群、价格与渠道用于标注适配概念，不改变模型分；真正改变排名的是下面的约束与权重。",
+  heroTitle:"文化产品实验室<span class=\"en\">Culture-to-Product Lab</span>",
+  lede:"在<strong>《借景：江南园林的植物与四季》</strong>里，采集一个元素、转译它、判断它成为什么，最后从商店离开。",
+  benchNo:"品鉴",
+  benchTitle:"筛选判断 · 策展式选择",
+  marker2:"筛选结果 · 排名与理由",
+  marker3:"打开任意一件作品查看分数。",
+  benchSub:"设定简报，排名实时移动。",
+  controlsTitle:"设定简报",
+  audienceLabel:"目标人群",
+  audAll:"综合平衡（不限定）",
+  audVisitor:"博物馆 / 展览游客",
+  audStationery:"文具与手账用户",
+  audHome:"家居与桌面用户",
+  audGift:"礼赠人群",
+  priceLabel:"价格带侧重",
+  priceAll:"全部价格带",
+  priceEntry:"入门款 {29-49}",
+  priceMain:"主力款 {69-129}",
+  priceGift:"礼品款 {199-249}",
+  channelLabel:"销售渠道",
+  chanAll:"不限定渠道",
+  chanOnsite:"馆内 / 展览商店",
+  chanOnline:"线上电商",
+  controlsNote:"这三项只标出符合简报的作品，不改变分数；真正改变排名的是下面的生产约束与权重。",
   constraintsLabel:"生产约束",
-  tgElec:"无电子件", tgElecSmall:"排除漏窗光影夜灯（灯具 / 发热 / 维护）",
-  tgLive:"无活体植物", tgLiveSmall:"排除古树礼盒、青苔微景观材料包",
-  tgStock:"低库存风险优先", tgStockSmall:"排除低风险性 ≤3 分的概念",
-  presetsLabel:"权重预设", weightsSummary:"调整维度权重",
+  tgElec:"无电子件",
+  tgElecSmall:"排除漏窗光影夜灯（灯具 / 发热 / 维护）",
+  tgLive:"无活体植物",
+  tgLiveSmall:"排除古树礼盒、青苔微景观材料包",
+  tgStock:"低库存风险优先",
+  tgStockSmall:"排除低风险性 ≤3 分的概念",
+  presetsLabel:"权重预设",
+  weightsSummary:"调整维度权重",
   weightsNote:"百分比归一化后合计 100%。",
   lineTitle:"当前推荐产品线",
-  lineSub:"每个价格带取未被否决、未被约束排除的最高分概念，随权重与约束实时更新。",
-  copyBtn:"复制决策摘要", downloadBtn:"下载决策卡 .md",
+  copyBtn:"复制决策摘要",
+  downloadBtn:"下载决策卡 .md",
   rankTitle:"作品排名",
-                                fxNote:"基准价为中国市场演示价（人民币）。其他币种按固定指示汇率换算（1 CNY ≈ 0.21 AUD ≈ 0.14 USD ≈ 0.13 EUR ≈ 0.11 GBP ≈ 21 JPY ≈ 1.09 HKD），四舍五入到整数——非实时汇率。",
-                                                        footerBody:"Culture-to-Product Lab · 《借景》演示",
-  rawWeight:"原始", actualWeight:"实际", weightAria:"权重",
-  fitPrefix:"适配 · ", priceBandSuffix:"价格带",
-  riskLabel:"主要风险：", nextLabel:"下一步：",
-  of100:"/ 100 分", expandOpen:"收起维度明细", expandClosed:"查看维度明细与下一步",
-  weightWord:"权重", excludedHead:"被当前约束排除（仍显示分数供参考）",
+  footerBody:"Culture-to-Product Lab · 《借景》演示",
+  rawWeight:"原始",
+  actualWeight:"实际",
+  weightAria:"权重",
+  fitPrefix:"适配 · ",
+  priceBandSuffix:"价格带",
+  of100:"/ 100 分",
+  weightWord:"权重",
+  excludedHead:"被当前约束排除（仍显示分数供参考）",
   noPickTitle:"暂无可选概念",
   noPickBody:"当前约束下该价格带概念全部被否决或排除，请放宽约束或调整权重。",
   lineFootVeto:" 注意：{name}（{score} 分）虽排名靠前，但触发生产/风险否决项，不进入产品线。",
-  rankNote:"按当前简报排名{excluded}。",
+  rankNote:"按当前简报排名{fit}{excluded}。",
+  rankNoteFit:"，{total} 件中 {n} 件符合所选人群 / 价格带 / 渠道",
+  offBrief:"不在简报范围内",
   rankNoteExcluded:"，{n} 个被约束排除",
-  verdictVeto:"有条件保留（触发否决项）", verdictPriority:"优先入选",
-  verdictWatch:"保留观察", verdictHold:"暂缓",
-  exclElectronics:"约束排除 · 含电子件", exclLive:"约束排除 · 含活体植物",
+  verdictVeto:"有条件保留（触发否决项）",
+  verdictPriority:"优先入选",
+  verdictWatch:"保留观察",
+  verdictHold:"暂缓",
+  exclElectronics:"约束排除 · 含电子件",
+  exclLive:"约束排除 · 含活体植物",
   exclLowRisk:"约束排除 · 低风险性 ≤3",
-  copied:"已复制 ✓", copyFail:"复制失败，请用下载",
-  bandEntry:"入门款", bandMain:"主力款", bandGift:"礼品款",
-  navStart:"入口", navConstraints:"设定约束", navRanking:"排名", navConcept:"概念详情",
-  navLine:"产品线",   startDecision:"开始一次决策 →",   startHint:"五步走完，约两分钟。任何一步改主意，排名都会跟着变。",
-  backStart:"← 回到入口", toRanking:"查看排名 →", backConstraints:"← 返回调整约束",
-  toLine:"查看产品线 →", backRanking:"← 返回排名", restartDecision:"再做一次决策 →",
-  prevConcept:"← 上一个概念", nextConcept:"下一个概念 →",
-  seasonLabel:"四季", seasonSpring:"春", seasonSummer:"夏",
-  seasonAutumn:"秋", seasonWinter:"冬",
-  seasonCap0:"春 · 梅", seasonCap1:"夏 · 荷",
-  seasonCap2:"秋 · 桂", seasonCap3:"冬 · 竹",
+  copied:"已复制 ✓",
+  copyFail:"复制失败，请用下载",
+  bandEntry:"入门款",
+  bandMain:"主力款",
+  bandGift:"礼品款",
+  navStart:"入园 · 借景",
+  navConcept:"一器",
+  startDecision:"入园参观 →",
+  backStart:"← 回到入口",
+  toLine:"经商店而出 → 归藏",
+  backRanking:"← 返回成器",
+  restartDecision:"再走一遍展览 →",
+  prevConcept:"← 上一个概念",
+  nextConcept:"下一个概念 →",
+  seasonLabel:"四季",
+  seasonSpring:"春",
+  seasonSummer:"夏",
+  seasonAutumn:"秋",
+  seasonWinter:"冬",
+  seasonCap0:"春 · 梅",
+  seasonCap1:"夏 · 荷",
+  seasonCap2:"秋 · 桂",
+  seasonCap3:"冬 · 竹",
   summaryTitle:"当前决策简报",
   summaryTpl:"面向{audience}，侧重{price}，渠道为{channel}。{constraints}权重：{preset}。",
   summaryNoConstraints:"未开启生产约束。",
@@ -1458,11 +1360,73 @@ zh: {
   summaryCustomWeights:"自定义（手动调整）",
   openEvidence:"打开这件作品",
   holdSeal:"暂缓",
-  detailDims:"逐维度评分", detailNotes:"为什么排在这里",
-  detailReason:"入选理由", detailRisk:"主要风险", detailNext:"下一步",
+  detailDims:"逐维度评分",
+  detailNotes:"为什么排在这里",
+  detailReason:"入选理由",
+  detailRisk:"主要风险",
+  detailNext:"下一步",
   detailRank:"当前简报下排名第 {rank} / {total}",
-        heroVertical:"江南园林 · 植物与四季",
-  }
+  heroVertical:"江南园林 · 植物与四季",
+  navElements:"采景",
+  navMethods:"化景",
+  navGallery:"成器",
+  navJudging:"品鉴",
+  navShop:"归藏",
+  routeStartT:"序厅 · 策展陈述",
+  routeStartD:"这个实验室做什么。",
+  routeElementsT:"采集元素",
+  routeElementsD:"把元素采进采集篮。",
+  routeMethodsT:"转译思路",
+  routeMethodsD:"元素配方法，看它生成什么。",
+  routeGalleryT:"概念陈列",
+  routeGalleryD:"作品与它们的谱系。",
+  routeJudgingT:"筛选判断",
+  routeJudgingD:"排名、否决、筛选。",
+  routeShopT:"展览商店",
+  routeShopD:"货架与一张决策卡。",
+  ch1No:"采景",
+  ch1Title:"采集元素",
+  ch1Intro:"把想用来创作的元素采进篮里，采集篮会陪你走完全程。",
+  elWhat:"是什么",
+  elMean:"意味着什么",
+  elBound:"不可歪曲之处",
+  elRelated:"生长为：",
+  elNoConcept:"尚无概念——这是一个开放命题。",
+  collect:"采入篮中",
+  collected:"已在篮中 ✓",
+  trayTitle:"你的采集篮",
+  trayEmpty:"篮子还是空的。",
+  trayClear:"清空采集篮",
+  trayCount:"已采集 {n} 件",
+  toMethods:"转过曲廊 → 化景",
+  backElements:"← 采景",
+  ch2No:"化景",
+  ch2Title:"转译思路",
+  ch2Intro:"元素还不是想法——试试意义如何从园林抵达货架。",
+  labTitle:"转译工作台",
+  labElement:"元素",
+  labMethod:"方法",
+  labResult:"这个组合生成什么",
+  labNone:"这个组合还没有概念——一个开放命题。看看元素的边界，再想象那件器物。",
+  labOpen:"打开这件作品 →",
+  backMethods:"← 化景",
+  toGallery:"穿过月洞门 → 成器",
+  ch3No:"成器",
+  ch3Title:"概念陈列",
+  ch3Intro:"按来源元素悬挂。判断在下一景。",
+  trayBadge:"● 来自你的采集篮",
+  backGallery:"← 成器",
+  toJudging:"步入静室 → 品鉴",
+  backJudging:"← 品鉴",
+  ch5No:"归藏",
+  ch5Title:"展览商店",
+  ch5Intro:"带走决策卡。",
+  shopTray:"你的采集篮（{list}）中，登上货架的是：{names}。",
+  shopTrayNone:"在当前简报下，你篮中的元素没有一件登上货架——回到品鉴调整权重，或重新采集。",
+  labelDetails:"展签详情",
+  mockTitle:"决策卡",
+  mockSub:"《借景》· 推荐产品线、排名依据与权重"
+}
 };
 
 
@@ -1667,148 +1631,6 @@ function conceptById(id){ return CONCEPTS.filter(function(c){return c.id===id;})
 function lineageOf(c){ return LINEAGE[c.id] || {elements:[],methods:[]}; }
 function fromTray(c){ return lineageOf(c).elements.some(function(id){ return state.collected.indexOf(id)>=0; }); }
 
-/* Scene names & exhibition copy (overrides the earlier step-based wording) */
-Object.assign(I18N.en, {
-  kicker:"A WALK-THROUGH EXHIBITION · CULTURAL-CREATIVE PRODUCT LAB",
-  lede:"This is an exhibition you walk through, and the route is the method. <strong>Collect cultural elements, choose how to translate them, meet the concepts they become, judge which deserve to be made, and leave through the shop.</strong> It is built for small museums, exhibition teams, independent cultural brands and IP merchandise developers — and it is not an AI image generator, nor is AI the final judge.",
-  demoTag1:"The exhibition: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> (fictional). “Borrowed scenery” — <i>jiejing</i> — is the classical principle of framing a distant view as part of the garden; the vermilion seal carries the two characters.",
-  demoTag2:"On the walls: moon gates · openwork windows · winding corridors · Taihu stone · whitewashed walls and dark tiles · plum, lotus, osmanthus, bamboo",
-  startDecision:"Enter the exhibition →",   startHint:"A new view at every step. Collect what catches your eye — your tray travels with you.",
-  navStart:"Entrance", navElements:"Gathering Views", navMethods:"Transforming Views",
-  navGallery:"Becoming Objects", navJudging:"Connoisseurship", navConcept:"One Work",
-  navShop:"The Collection",   routeStartT:"Entrance", routeStartD:"The curatorial statement: what this lab does, and the fictional exhibition it walks through.",
-  routeElementsT:"Collecting elements", routeElementsD:"An element wall from the garden. Read each label, then gather what you would make from into your tray.",
-  routeMethodsT:"Translation approaches", routeMethodsD:"Try an element against a method and see what it generates.",
-  routeGalleryT:"Concepts in the gallery", routeGalleryD:"Works grouped by source element, each showing its lineage: element, method, object.",
-  routeJudgingT:"Judging", routeJudgingD:"Curatorial selection: set constraints and weights, watch the ranking move, and see what the veto gate holds back.",
-  routeShopT:"The exhibition shop", routeShopD:"The shelf, and a decision card to take away.",
-    ch1No:"Gathering Views", ch1Title:"Collecting elements",
-  ch1Intro:"Every cultural-creative product begins before the product: with an element noticed, understood and gathered. Walk the wall slowly. Each label says what the element is, what it means, and — just as important — what must not be distorted when it becomes an object. Gather the elements you would make from; your tray travels through the rest of the exhibition and marks the works that grow from them.",
-  ch1Note:"A note on honesty: some elements on this wall have no concept yet. That is the point of collecting first — the wall is wider than the current product line.",
-  elWhat:"What it is", elMean:"What it means", elBound:"Must not be distorted",
-  elRelated:"Grows into: ", elNoConcept:"No concept yet — an open brief.",
-  collect:"Gather into tray", collected:"In your tray ✓",
-  trayTitle:"Your collection tray", trayEmpty:"Nothing gathered yet.",
-  trayClear:"Empty the tray", trayCount:"{n} gathered",
-  toMethods:"Round the corridor → Transforming Views", backElements:"← Gathering Views",
-  ch2No:"Transforming Views", ch2Title:"Translation approaches",
-  ch2Intro:"元素还不是想法——试试意义如何从园林抵达货架。",
-  labTitle:"The translation bench", labElement:"Element", labMethod:"Method",
-  labResult:"What this pairing generates",
-  labNone:"No concept yet from this pairing — an open brief. Check the element’s boundary, then imagine the object.",
-  labOpen:"Open the work →",
-  backMethods:"← Transforming Views", toGallery:"Through the moon gate → Becoming Objects",
-  ch3No:"Becoming Objects", ch3Title:"Concepts in the gallery",
-  ch3Intro:"按来源元素悬挂。判断在下一景。",
-  trayBadge:"● From your tray",
-  backGallery:"← Becoming Objects", toJudging:"Into the quiet room → Connoisseurship",
-  benchNo:"Connoisseurship", benchTitle:"Judging: curatorial selection",
-  benchSub:"Set the brief; the ranking moves live.",
-  marker1:"The brief", marker2:"The selection, ranked — and why",
-  marker3:"Open any work to see its scores.",
-  controlsTitle:"Set the brief",
-  controlsSub:"The exhibition is fixed; the brief is yours. Everything below is adjustable.",
-  rankTitle:"Ranked works",
-  backJudging:"← Connoisseurship", toLine:"Out through the shop → The Collection",
-  ch5No:"The Collection", ch5Title:"The exhibition shop",
-  ch5Intro:"带走决策卡。",
-  marker4:"On the shelf", lineTitle:"The recommended line",
-  backShop:"← The Collection", restartDecision:"Walk the exhibition again →",
-  shopTray:"From your tray ({list}), the shelf holds: {names}.",
-  shopTrayNone:"Nothing from your tray reached the shelf under the current brief — return to Connoisseurship and change the weights, or gather differently.",
-      backRanking:"← Back to the gallery", detailRank:"Ranked {rank} of {total} under the current brief",
-  summaryTitle:"Your current brief",
-        });
-Object.assign(I18N.zh, {
-  kicker:"一座可以走完的展览 · 文创开发决策助手",
-  lede:"这是一座可以走完的展览，而路线本身就是方法。<strong>采集文化元素、选择转译方式、遇见它们变成的概念、判断哪些值得做，最后从商店离开。</strong>它为小型博物馆、展览团队、独立文创品牌与 IP 周边开发者而作——它不是 AI 图片生成器，AI 也不做最终裁判。",
-  demoTag1:"展览 <b>《借景：江南园林的植物与四季》</b> Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons（虚构展览）。借景是把远景框进园内的经典原则，朱砂印章上正是这两个字。",
-  demoTag2:"墙上陈列：月洞门 · 漏窗 · 曲廊 · 太湖石 · 粉墙黛瓦 · 梅、荷、桂、竹",
-  startDecision:"入园参观 →",   startHint:"一步一景。把看中的元素采进篮里——采集篮会陪你走完整个展览。",
-  navStart:"入园 · 借景", navElements:"采景", navMethods:"化景",
-  navGallery:"成器", navJudging:"品鉴", navConcept:"一器",
-  navShop:"归藏",   routeStartT:"序厅 · 策展陈述", routeStartD:"这个实验室做什么，以及我们将走完的这座虚构展览。",
-  routeElementsT:"采集元素", routeElementsD:"一面园林元素墙。读每张展签，把想用来做文创的元素采进采集篮。",
-  routeMethodsT:"转译思路", routeMethodsD:"任选一个元素配一种方法，看它生成什么。",
-  routeGalleryT:"概念陈列", routeGalleryD:"按来源元素分组，每件都标明谱系：元素、方法、器物。",
-  routeJudgingT:"筛选判断", routeJudgingD:"策展式筛选：设定约束与权重，看排名移动，看否决项拦下什么。",
-  routeShopT:"展览商店", routeShopD:"货架，和一张可以带走的决策卡。",
-    ch1No:"采景", ch1Title:"采集元素",
-  ch1Intro:"每一件文创都始于产品之前：始于一个被注意到、被理解、被采集的元素。请慢慢走过这面墙。每张展签写明元素是什么、意味着什么——以及同样重要的，做成器物时什么不可歪曲。把你想用来创作的元素采进篮里；采集篮会陪你走完后面的展览，并标出由它们生长出的作品。",
-  ch1Note:"先说清：墙上有几个元素还没有对应的概念。这正是先采集的意义——元素墙比当前的产品线更宽。",
-  elWhat:"是什么", elMean:"意味着什么", elBound:"不可歪曲之处",
-  elRelated:"生长为：", elNoConcept:"尚无概念——这是一个开放命题。",
-  collect:"采入篮中", collected:"已在篮中 ✓",
-  trayTitle:"你的采集篮", trayEmpty:"篮子还是空的。",
-  trayClear:"清空采集篮", trayCount:"已采集 {n} 件",
-  toMethods:"转过曲廊 → 化景", backElements:"← 采景",
-  ch2No:"化景", ch2Title:"转译思路",
-  ch2Intro:"元素还不是想法——试试意义如何从园林抵达货架。",
-  labTitle:"转译工作台", labElement:"元素", labMethod:"方法",
-  labResult:"这个组合生成什么",
-  labNone:"这个组合还没有概念——一个开放命题。看看元素的边界，再想象那件器物。",
-  labOpen:"打开这件作品 →",
-  backMethods:"← 化景", toGallery:"穿过月洞门 → 成器",
-  ch3No:"成器", ch3Title:"概念陈列",
-  ch3Intro:"按来源元素悬挂。判断在下一景。",
-  trayBadge:"● 来自你的采集篮",
-  backGallery:"← 成器", toJudging:"步入静室 → 品鉴",
-  benchNo:"品鉴", benchTitle:"筛选判断 · 策展式选择",
-  benchSub:"设定简报，排名实时移动。",
-  marker1:"设定简报", marker2:"筛选结果 · 排名与理由",
-  marker3:"打开任意一件作品查看分数。",
-  controlsTitle:"设定简报",
-  controlsSub:"展览是固定的，简报是你的。以下条件可自由调整。",
-  rankTitle:"作品排名",
-  backJudging:"← 品鉴", toLine:"经商店而出 → 归藏",
-  ch5No:"归藏", ch5Title:"展览商店",
-  ch5Intro:"带走决策卡。",
-  marker4:"货架之上", lineTitle:"当前推荐产品线",
-  backShop:"← 归藏", restartDecision:"再走一遍展览 →",
-  shopTray:"你的采集篮（{list}）中，登上货架的是：{names}。",
-  shopTrayNone:"在当前简报下，你篮中的元素没有一件登上货架——回到品鉴调整权重，或重新采集。",
-      backRanking:"← 返回成器", detailRank:"当前简报下排名第 {rank} / {total}",
-  summaryTitle:"当前决策简报",
-        });
-
-
-/* ---------- Diagram-first layer: one-line captions, detail on tap ---------- */
-Object.assign(I18N.en, {
-  labelDetails:"Label details",
-  lede:"In <strong>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</strong> — collect an element, translate it, judge what it becomes, and leave through the shop.",
-  demoTag1:"Demo exhibition: <b>Borrowed Scenery: Jiangnan Gardens, Plants and the Four Seasons</b> (fictional).",
-  demoTag2:"Moon gates · openwork windows · corridors · Taihu stone · plum, lotus, osmanthus, bamboo",
-    ch1Intro:"Gather what you would make from. Your tray travels with you.",
-  ch1Note:"Some elements have no concept yet — the wall is wider than the product line.",
-  ch2Intro:"An element is not yet an idea — try how meaning travels from garden to shelf.",
-  ch3Intro:"Works hung by source element. Judgement comes next.",
-  benchSub:"Set the brief; the ranking moves live.",
-  ch5Intro:"Take the decision card with you.",
-        routeStartD:"What this lab does.", routeElementsD:"Gather elements into your tray.",
-  routeMethodsD:"Try an element against a method.", routeGalleryD:"Works and their lineage.",
-  routeJudgingD:"Rank, veto, select.", routeShopD:"The shelf, and a decision card.",
-  mockTitle:"Decision card", mockSub:"Borrowed Scenery · recommended line, ranking basis and weights",
-                footerBody:"Culture-to-Product Lab · Borrowed Scenery demo",
-  labNone:"No concept yet from this pairing — an open brief. Check the element’s boundary, then imagine the object."
-});
-Object.assign(I18N.zh, {
-  labelDetails:"展签详情",
-  lede:"在<strong>《借景：江南园林的植物与四季》</strong>里，采集一个元素、转译它、判断它成为什么，最后从商店离开。",
-  demoTag1:"演示展览 <b>《借景：江南园林的植物与四季》</b>（虚构）。",
-  demoTag2:"月洞门 · 漏窗 · 曲廊 · 太湖石 · 梅、荷、桂、竹",
-    ch1Intro:"把想用来创作的元素采进篮里，采集篮会陪你走完全程。",
-  ch1Note:"有几个元素还没有概念——元素墙比产品线更宽。",
-  ch2Intro:"元素还不是想法——试试意义如何从园林抵达货架。",
-  ch3Intro:"按来源元素悬挂。判断在下一景。",
-  benchSub:"设定简报，排名实时移动。",
-  ch5Intro:"带走决策卡。",
-        routeStartD:"这个实验室做什么。", routeElementsD:"把元素采进采集篮。",
-  routeMethodsD:"元素配方法，看它生成什么。", routeGalleryD:"作品与它们的谱系。",
-  routeJudgingD:"排名、否决、筛选。", routeShopD:"货架与一张决策卡。",
-  mockTitle:"决策卡", mockSub:"《借景》· 推荐产品线、排名依据与权重",
-                footerBody:"Culture-to-Product Lab · 《借景》演示",
-  labNone:"这个组合还没有概念——一个开放命题。看看元素的边界，再想象那件器物。"
-});
 var ELEMENT_SHORT = {
  "moon-gate":{en:"A round doorway that frames the view beyond.",zh:"圆形门洞，把门外的景框成一幅画。",anim:"anim-breathe"},
  "openwork-window":{en:"A perforated wall; light and glimpses leak through.",zh:"镂空的墙，光与景从纹样里漏过来。",anim:"anim-shadow"},
@@ -2255,6 +2077,16 @@ function renderPresets(){
 }
 
 /* ---------- Render: product line + ranking ---------- */
+/* Audience, price band and channel do not change scores: they mark
+   which works fit the brief. Works outside it are dimmed, not removed. */
+function briefActive(){
+  return state.audience !== "all" || state.priceFocus !== "all" || state.channel !== "all";
+}
+function fitsBrief(c){
+  return (state.audience === "all" || c.audience.indexOf(state.audience) >= 0) &&
+    (state.priceFocus === "all" || c.band === state.priceFocus) &&
+    (state.channel === "all" || c.channel.indexOf(state.channel) >= 0);
+}
 function fitTags(c){
   var tags = [];
   if (state.audience !== "all" && c.audience.indexOf(state.audience) >= 0)
@@ -2274,7 +2106,7 @@ function cardHtml(row, rank, eff){
       '<span class="bv"><b>' + s + '</b>/5 · ' + t("weightWord") + ' ' + eff[i].toFixed(1) + '%</span>' +
       '<span class="bar-track"><span class="bar-fill' + (s <= 2 ? " low" : "") + '" style="width:' + (s / 5 * 100) + '%"></span></span></div>';
   }).join("");
-  return '<article class="card' + (rank <= 3 && !row.excluded ? " top" : "") + (row.excluded ? " excluded" : "") + (isVetoed(c) ? " vetoed" : "") + (fromTray(c) ? " from-tray" : "") + '" data-card="' + c.id + '" tabindex="0" role="button" aria-label="' + conceptNamePlain(c) + '">' +
+  return '<article class="card' + (rank <= 3 && !row.excluded ? " top" : "") + (row.excluded ? " excluded" : "") + (briefActive() && !fitsBrief(c) ? " off-brief" : "") + (isVetoed(c) ? " vetoed" : "") + (fromTray(c) ? " from-tray" : "") + '" data-card="' + c.id + '" tabindex="0" role="button" aria-label="' + conceptNamePlain(c) + '">' +
     (isVetoed(c) ? '<span class="seal-mark" aria-hidden="true">' + t("holdSeal") + '</span>' : '') +
     '<div class="card-main">' +
       '<div class="rank-no">' + rank + '</div>' +
@@ -2286,6 +2118,7 @@ function cardHtml(row, rank, eff){
           '<span class="tag">' + pick(c, "category") + '</span>' +
           '<span class="tag">' + pick(c, "translate") + '</span>' +
           fitTags(c) +
+          (briefActive() && !fitsBrief(c) ? '<span class="tag off">' + t("offBrief") + '</span>' : '') +
           (row.excluded ? '<span class="tag warn">' + row.excluded + '</span>' : '') +
         '</div>' +
         lineageHtml(c) +
@@ -2335,7 +2168,9 @@ function renderResults(){
 
   renderShopTray(); renderDecisionMock();
   document.getElementById("rank-note").textContent = t("rankNote")
-    .replace("{active}", active.length)
+    .replace("{fit}", briefActive() ? t("rankNoteFit")
+      .replace("{n}", active.filter(function(r){ return fitsBrief(r.concept); }).length)
+      .replace("{total}", active.length) : "")
     .replace("{excluded}", excluded.length ? t("rankNoteExcluded").replace("{n}", excluded.length) : "");
   document.getElementById("cards").innerHTML =
     active.map(function(r, i){ return cardHtml(r, i + 1, eff); }).join("");
